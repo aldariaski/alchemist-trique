@@ -1,0 +1,83 @@
+stages:
+  - analyze
+  - build
+  - deploy
+
+SonarScanner Analysis:
+  image: addianto/sonar-scanner-cli:latest
+  stage: analyze
+  script:
+    - cd functions
+    # Obtain the host and token from GitLab CI environment variables
+    - sonar-scanner
+      -Dsonar.host.url=$SONARQUBE_HOST
+      -Dsonar.login=$SONARQUBE_TOKEN
+  only:
+    - merge_requests
+    - main
+
+eslint:
+  image: node:latest
+  stage: analyze
+  before_script:
+    - cd functions
+    - npm install -g eslint
+    - npm install eslint-plugin-react@latest --save-dev
+  script:
+    - eslint src/**/*.ts
+
+build:
+  image: andreysenov/firebase-tools:latest
+  stage: build
+  only:
+    - main
+    - staging
+    - development
+  script:
+    - cd functions
+    - npm cache clean --force
+    - rm -rf node_modules
+    - npm install
+    - npm run build
+
+
+deploy_prod:
+  image: andreysenov/firebase-tools:latest
+  stage: deploy
+  only:
+    - main
+  script:
+    - cd functions
+    - npm install
+    - npm run build
+    - cd ..
+    - firebase use $FIREBASE_APP_PROD --token $FIREBASE_TOKEN
+    - firebase deploy --only functions -m "Pipeline $CI_PIPELINE_ID Build $CI_BUILD_ID" --token $FIREBASE_TOKEN
+
+
+deploy_stg:
+  image: andreysenov/firebase-tools:latest
+  stage: deploy
+  only:
+    - main
+  script:
+    - cd functions
+    - npm install
+    - npm run build
+    - cd ..
+    - firebase use $FIREBASE_APP_STG --token $FIREBASE_TOKEN
+    - firebase deploy --only functions -m "Pipeline $CI_PIPELINE_ID Build $CI_BUILD_ID" --token $FIREBASE_TOKEN
+
+
+deploy_dev:
+  image: andreysenov/firebase-tools:latest
+  stage: deploy
+  only:
+    - main
+  script:
+    - cd functions
+    - npm install
+    - npm run build
+    - cd ..
+    - firebase use $FIREBASE_APP_DEV --token $FIREBASE_TOKEN
+    - firebase deploy --only functions -m "Pipeline $CI_PIPELINE_ID Build $CI_BUILD_ID" --token $FIREBASE_TOKEN
