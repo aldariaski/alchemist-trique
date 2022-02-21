@@ -13,8 +13,8 @@ SonarScanner Analysis:
       -Dsonar.host.url=$SONARQUBE_HOST
       -Dsonar.login=$SONARQUBE_TOKEN
   only:
-    - merge_requests
     - main
+    - merge_requests
 
 eslint:
   image: node:latest
