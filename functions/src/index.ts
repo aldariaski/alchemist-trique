@@ -7,7 +7,8 @@ import cors from "cors";
 import xss from "xss-clean";
 import compression from "compression";
 
-const projectId = process.env.GCP_PROJECT
+const projectId = process.env.GCLOUD_PROJECT
+functions.logger.log("projectId", projectId)
 const isDevelopment = projectId === config.DEV_PROJECT_ID;
 const isStaging = projectId === config.STG_PROJECT_ID;
 const isProduction = projectId === config.PROD_PROJECT_ID;
