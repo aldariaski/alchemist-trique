@@ -6,6 +6,11 @@ import helmet from "helmet";
 import cors from "cors";
 import xss from "xss-clean";
 import compression from "compression";
+import { validateFirebaseIdToken } from "./middleware/validate.firebase";
+import v1Routes from "./routes/v1";
+import { ApiError } from "./commons";
+import httpStatus from "http-status";
+import { errorHandler } from "./middleware/error";
 
 const projectId = process.env.GCLOUD_PROJECT
 functions.logger.log("projectId", projectId)
@@ -51,5 +56,19 @@ app.use(cors({origin: true}))
 app.get("/", (_, res) => {
     res.send(`Welcome to Trique Zeus Service (${isDevelopment ? "Development" : isStaging ? "Staging" : isProduction ? "Production" : "Local"} playground)`);
 });
+
+// validate id token
+app.use(validateFirebaseIdToken);
+
+// v1 api routes
+app.use("/v1", v1Routes);
+
+// send back a 404 error for any unknown api request
+app.use((_req, _res, next) => {
+    next(new ApiError(httpStatus.NOT_FOUND, "Not found", true));
+  });
+  
+// handle error
+app.use(errorHandler);
 
 exports.api = functions.https.onRequest(app)
