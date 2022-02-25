@@ -11,7 +11,7 @@ const AuthenticationController = {
         next: NextFunction,
         ) => {try {
             await AuthenticationService.signUp(req.body)
-            res.status(httpStatus.CREATED).json(Http.response(true, 'Successfully sign up', null));
+            res.status(httpStatus.CREATED).json(Http.response(true, "Successfully sign up", null));
         } catch (error) {
             console.log(error)
             next(error)

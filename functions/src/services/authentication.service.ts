@@ -1,5 +1,5 @@
 import axios from "axios";
-import httpStatus, { _MESSAGE } from "http-status";
+import httpStatus from "http-status";
 import { ApiError } from "../commons";
 import config from "../config/config";
 import { IAuthController } from "../definitions";
@@ -20,8 +20,7 @@ const AuthenticationService = {
                     config.FIREBASE_SERVICE_API_KEY}`,
                     {
                         email: data.email,
-                        password: data.password,
-                        displayName: data.name
+                        password: data.password
                     })
 
             await db.users.add({
