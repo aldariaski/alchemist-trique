@@ -2,15 +2,6 @@ import * as functions from "firebase-functions";
 import * as admin from "firebase-admin";
 import express, { Application } from "express";
 import config from "./config/config";
-import helmet from "helmet";
-import cors from "cors";
-import xss from "xss-clean";
-import compression from "compression";
-import { validateFirebaseIdToken } from "./middleware/validate.firebase";
-import v1Routes from "./routes/v1";
-import { ApiError } from "./commons";
-import httpStatus from "http-status";
-import { errorHandler } from "./middleware/error";
 
 const projectId = process.env.GCLOUD_PROJECT
 functions.logger.log("projectId", projectId)
@@ -31,6 +22,16 @@ if (isDevelopment) {
 }
 
 admin.initializeApp(firebaseConfig);
+
+import helmet from "helmet";
+import cors from "cors";
+import xss from "xss-clean";
+import compression from "compression";
+import { validateFirebaseIdToken } from "./middleware/validate.firebase";
+import v1Routes from "./routes/v1";
+import { ApiError } from "./commons";
+import httpStatus from "http-status";
+import { errorHandler } from "./middleware/error";
 
 const app: Application = express();
 
