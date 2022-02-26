@@ -1,7 +1,16 @@
 stages:
+  - preparation
   - test
   - build
   - deploy
+
+preparation:
+  image: node:latest
+  stage: preparation
+  before_script:
+    - cd functions
+  script:
+    - npm install
 
 SonarScanner Analysis:
   image: 
