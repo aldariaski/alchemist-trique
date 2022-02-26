@@ -8,8 +8,6 @@ SonarScanner Analysis:
     name: sonarsource/sonar-scanner-cli:4.6
     entrypoint: [""]
   stage: test
-  needs:
-    - eslint
   script:
     - cd functions
     # Obtain the host and token from GitLab CI environment variables
