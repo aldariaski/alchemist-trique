@@ -15,9 +15,6 @@ SonarScanner Analysis:
       -Dsonar.host.url=$SONARQUBE_HOST
       -Dsonar.login=$SONARQUBE_TOKEN
       -Dsonar.branch.name=$CI_COMMIT_REF_NAME
-      -Dsonar.pullrequest.key=
-  only:
-    - main
   
 SonarScanner Analysis Merge Request:
   image:
@@ -29,9 +26,10 @@ SonarScanner Analysis Merge Request:
     - sonar-scanner
       -Dsonar.host.url=$SONARQUBE_HOST
       -Dsonar.login=$SONARQUBE_TOKEN
+      -Dsonar.branch.name=$CI_COMMIT_REF_NAME
       -Dsonar.pullrequest.key=$CI_MERGE_REQUEST_IID
       -Dsonar.pullrequest.branch=$CI_COMMIT_REF_NAME
-      -Dsonar.pullrequest.base=$CI_MERGE_REQUEST_TARGET_BRANCH_NAME
+      -Dsonar.pullrequest.base=main
   only:
     - merge_requests
 
