@@ -5,7 +5,7 @@ stages:
 
 SonarScanner Analysis:
   image: 
-    name: sonarsource/sonar-scanner-cli:4.6
+    name: sonarsource/sonar-scanner-cli:4.7
     entrypoint: [""]
   stage: test
   script:
@@ -18,7 +18,7 @@ SonarScanner Analysis:
   
 SonarScanner Analysis Merge Request:
   image:
-    name: sonarsource/sonar-scanner-cli:4.6
+    name: sonarsource/sonar-scanner-cli:4.7
     entrypoint: [""]
   stage: test
   script:
