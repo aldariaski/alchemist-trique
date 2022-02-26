@@ -8,6 +8,7 @@ SonarScanner Analysis:
   stage: analyze
   script:
     - cd functions
+    - npm install
     # Obtain the host and token from GitLab CI environment variables
     - sonar-scanner
       -Dsonar.host.url=$SONARQUBE_HOST
