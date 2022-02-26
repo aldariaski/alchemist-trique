@@ -15,8 +15,24 @@ SonarScanner Analysis:
       -Dsonar.host.url=$SONARQUBE_HOST
       -Dsonar.login=$SONARQUBE_TOKEN
       -Dsonar.branch.name=$CI_COMMIT_REF_NAME
+      -Dsonar.pullrequest.key=
   only:
     - main
+  
+SonarScanner Analysis Merge Request:
+  image:
+    name: sonarsource/sonar-scanner-cli:4.6
+    entrypoint: [""]
+  stage: test
+  script:
+    - cd functions
+    - sonar-scanner
+      -Dsonar.host.url=$SONARQUBE_HOST
+      -Dsonar.login=$SONARQUBE_TOKEN
+      -Dsonar.pullrequest.key=$CI_MERGE_REQUEST_IID
+      -Dsonar.pullrequest.branch=$CI_COMMIT_REF_NAME
+      -Dsonar.pullrequest.base=$CI_MERGE_REQUEST_TARGET_BRANCH_NAME
+  only:
     - merge_requests
 
 eslint:
