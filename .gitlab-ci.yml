@@ -11,6 +11,8 @@ preparation:
     - cd functions
   script:
     - npm install
+  only:
+    - merge_requests
 
 SonarScanner Analysis:
   image: 
