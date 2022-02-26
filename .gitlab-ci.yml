@@ -12,7 +12,7 @@ SonarScanner Analysis:
     - cd functions
     # Obtain the host and token from GitLab CI environment variables
     - sonar-scanner
-      -Dsonar.projectKey=ppl-fasilkom-ui_2022_Kelas-B_bismillah-a_alchemist_AX8ZCCDQmTzPxwcer_p-
+      -Dsonar.projectKey=ppl2022-b-bismillah_alchemist
       -Dsonar.host.url=$SONARQUBE_HOST
       -Dsonar.login=$SONARQUBE_TOKEN
       -Dsonar.branch.name=$CI_COMMIT_REF_NAME
@@ -25,16 +25,16 @@ SonarScanner Analysis Merge Request:
   script:
     - cd functions
     - sonar-scanner
-      -Dsonar.projectKey=ppl-fasilkom-ui_2022_Kelas-B_bismillah-a_alchemist_AX8ZCCDQmTzPxwcer_p-
+      -Dsonar.projectKey=ppl2022-b-bismillah_alchemist
       -Dsonar.host.url=$SONARQUBE_HOST
       -Dsonar.login=$SONARQUBE_TOKEN
-      # -Dsonar.branch.name=$CI_COMMIT_REF_NAME
-      # -Dsonar.pullrequest.base=$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
-      # -Dsonar.pullrequest.branch=$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
-      # -Dsonar.pullrequest.gitlab.instanceUrl=$CI_API_V4_URL 
-      # -Dsonar.pullrequest.gitlab.projectId=$CI_PROJECT_PATH 
-      # -Dsonar.pullrequest.gitlab.projectUrl=$CI_MERGE_REQUEST_PROJECT_URL 
-      # -Dcom.github.mc1arke.sonarqube.plugin.branch.pullrequest.gitlab.pipelineId=$CI_PIPELINE_ID
+      -Dsonar.branch.name=$CI_COMMIT_REF_NAME
+      -Dsonar.pullrequest.base=$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
+      -Dsonar.pullrequest.branch=$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
+      -Dsonar.pullrequest.gitlab.instanceUrl=$CI_API_V4_URL 
+      -Dsonar.pullrequest.gitlab.projectId=$CI_PROJECT_PATH 
+      -Dsonar.pullrequest.gitlab.projectUrl=$CI_MERGE_REQUEST_PROJECT_URL 
+      -Dcom.github.mc1arke.sonarqube.plugin.branch.pullrequest.gitlab.pipelineId=$CI_PIPELINE_ID
   only:
     - merge_requests
 
