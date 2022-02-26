@@ -12,7 +12,7 @@ SonarScanner Analysis:
     - cd functions
     # Obtain the host and token from GitLab CI environment variables
     - sonar-scanner
-      -Dsonar.projectKey=ppl2022-b-bismillah_alchemist
+      -Dsonar.projectKey=ppl-fasilkom-ui_2022_Kelas-B_bismillah-a_alchemist_AX8ZCCDQmTzPxwcer_p-
       -Dsonar.host.url=$SONARQUBE_HOST
       -Dsonar.login=$SONARQUBE_TOKEN
       -Dsonar.branch.name=$CI_COMMIT_REF_NAME
@@ -25,7 +25,7 @@ SonarScanner Analysis Merge Request:
   script:
     - cd functions
     - sonar-scanner
-      -Dsonar.projectKey=ppl2022-b-bismillah_alchemist
+      -Dsonar.projectKey=ppl-fasilkom-ui_2022_Kelas-B_bismillah-a_alchemist_AX8ZCCDQmTzPxwcer_p-
       -Dsonar.host.url=$SONARQUBE_HOST
       -Dsonar.login=$SONARQUBE_TOKEN
       -Dsonar.branch.name=$CI_COMMIT_REF_NAME
