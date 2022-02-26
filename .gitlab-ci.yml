@@ -27,7 +27,7 @@ SonarScanner Analysis Merge Request:
       -Dsonar.host.url=$SONARQUBE_HOST
       -Dsonar.login=$SONARQUBE_TOKEN
       -Dsonar.branch.name=$CI_COMMIT_REF_NAME
-      -Dsonar.pullrequest.base=main
+      -Dsonar.pullrequest.base=$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
       -Dsonar.pullrequest.branch=$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
       -Dsonar.pullrequest.gitlab.instanceUrl=$CI_API_V4_URL 
       -Dsonar.pullrequest.gitlab.projectId=$CI_PROJECT_PATH 
