@@ -13,6 +13,7 @@ preparation:
   script:
     - npm install -g typescript
     - set NODE_PATH %AppData%\npm\node_modules
+    - npm install
     - ls -a
   only:
     - merge_requests
