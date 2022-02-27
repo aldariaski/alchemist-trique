@@ -43,7 +43,7 @@ SonarScanner Analysis Merge Request:
   before_script:
     - ls -a
     - apk update
-    - apk add
+    - apk add --no-cache nginx
     - apt-get install nodejs
     - npm install
   script:
