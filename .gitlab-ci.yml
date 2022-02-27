@@ -27,14 +27,12 @@ SonarScanner Analysis Merge Request:
     entrypoint: [""]
   stage: test
   before_script:
-    - ls -a
     - apk update
     - apk add --no-cache nginx
     - apk add --update nodejs npm
     - cd functions
     - npm install
   script:
-    - ls -a
     - sonar-scanner
       -Dsonar.projectKey=$SONARQUBE_PROJECT_KEY
       -Dsonar.host.url=$SONARQUBE_HOST
