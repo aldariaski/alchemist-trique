@@ -1,22 +1,22 @@
 stages:
-  - preparation
+  # - preparation
   - test
   - build
   - deploy
 
-preparation:
-  image: node:latest
-  stage: preparation
-  before_script:
-    - cd functions
-    - ls -a
-  script:
-    - npm install -g typescript
-    - set NODE_PATH %AppData%\npm\node_modules
-    - npm install
-    - ls -a
-  only:
-    - merge_requests
+# preparation:
+#   image: node:latest
+#   stage: preparation
+#   before_script:
+#     - cd functions
+#     - ls -a
+#   script:
+#     - npm install -g typescript
+#     - set NODE_PATH %AppData%\npm\node_modules
+#     - npm install
+#     - ls -a
+#   only:
+#     - merge_requests
 
 SonarScanner Analysis:
   image: 
@@ -42,6 +42,8 @@ SonarScanner Analysis Merge Request:
   stage: test
   before_script:
     - ls -a
+    - apt install nodejs
+    - npm install
   script:
     - cd functions
     - ls -a
