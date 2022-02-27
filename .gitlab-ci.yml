@@ -44,7 +44,7 @@ SonarScanner Analysis Merge Request:
     - ls -a
     - apk update
     - apk add --no-cache nginx
-    - apt-get install nodejs
+    - apk add --update nodejs npm
     - npm install
   script:
     - cd functions
