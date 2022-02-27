@@ -45,9 +45,9 @@ SonarScanner Analysis Merge Request:
     - apk update
     - apk add --no-cache nginx
     - apk add --update nodejs npm
+    - cd functions
     - npm install
   script:
-    - cd functions
     - ls -a
     - sonar-scanner
       -Dsonar.projectKey=ppl2022-b-bismillah_alchemist
