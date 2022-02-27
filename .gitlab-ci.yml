@@ -1,22 +1,7 @@
 stages:
-  # - preparation
   - test
   - build
   - deploy
-
-# preparation:
-#   image: node:latest
-#   stage: preparation
-#   before_script:
-#     - cd functions
-#     - ls -a
-#   script:
-#     - npm install -g typescript
-#     - set NODE_PATH %AppData%\npm\node_modules
-#     - npm install
-#     - ls -a
-#   only:
-#     - merge_requests
 
 SonarScanner Analysis:
   image: 
@@ -24,13 +9,14 @@ SonarScanner Analysis:
     entrypoint: [""]
   stage: test
   before_script:
-    - ls -a
-  script:
+    - apk update
+    - apk add --no-cache nginx
+    - apk add --update nodejs npm
     - cd functions
-    - ls -a
-    # Obtain the host and token from GitLab CI environment variables
+    - npm install
+  script:
     - sonar-scanner
-      -Dsonar.projectKey=ppl2022-b-bismillah_alchemist
+      -Dsonar.projectKey=$SONARQUBE_PROJECT_KEY
       -Dsonar.host.url=$SONARQUBE_HOST
       -Dsonar.login=$SONARQUBE_TOKEN
       -Dsonar.branch.name=$CI_COMMIT_REF_NAME
@@ -50,7 +36,7 @@ SonarScanner Analysis Merge Request:
   script:
     - ls -a
     - sonar-scanner
-      -Dsonar.projectKey=ppl2022-b-bismillah_alchemist
+      -Dsonar.projectKey=$SONARQUBE_PROJECT_KEY
       -Dsonar.host.url=$SONARQUBE_HOST
       -Dsonar.login=$SONARQUBE_TOKEN
       -Dsonar.branch.name=$CI_COMMIT_REF_NAME
@@ -60,6 +46,7 @@ SonarScanner Analysis Merge Request:
       -Dsonar.pullrequest.gitlab.projectId=$CI_PROJECT_PATH 
       -Dsonar.pullrequest.gitlab.projectUrl=$CI_MERGE_REQUEST_PROJECT_URL 
       -Dcom.github.mc1arke.sonarqube.plugin.branch.pullrequest.gitlab.pipelineId=$CI_PIPELINE_ID
+      -Dcom.github.mc1arke.sonarqube.plugin.branch.pullrequest.gitlab.token=$SONARQUBE_ACCESS_TOKEN
   only:
     - merge_requests
 
