@@ -9,6 +9,7 @@ preparation:
   stage: preparation
   before_script:
     - cd functions
+    - ls -a
   script:
     - npm install -g typescript
     - set NODE_PATH %AppData%\npm\node_modules
@@ -20,8 +21,11 @@ SonarScanner Analysis:
     name: sonarsource/sonar-scanner-cli:4.7
     entrypoint: [""]
   stage: test
+  before_script:
+    - ls -a
   script:
     - cd functions
+    - ls -a
     # Obtain the host and token from GitLab CI environment variables
     - sonar-scanner
       -Dsonar.projectKey=ppl2022-b-bismillah_alchemist
