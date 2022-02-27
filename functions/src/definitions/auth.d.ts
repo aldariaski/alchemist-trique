@@ -20,6 +20,10 @@ declare namespace IAuthController {
     province: string;
     city: string;
   }
+  interface IPostSignInRequest {
+    email: string;
+    password: string;
+  }
 }
 
 export { IAuth, IAuthController };

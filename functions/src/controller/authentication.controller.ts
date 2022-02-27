@@ -15,6 +15,17 @@ const AuthenticationController = {
         } catch (error) {
             console.log(error)
             next(error)
+        }},
+    signIn: async(
+        req: Request<null, null, IAuthController.IPostSignUpRequest>, 
+        res: Response,
+        next: NextFunction,
+        ) => {try {
+            await AuthenticationService.signIn(req.body)
+            res.status(httpStatus.CREATED).json(Http.response(true, "Successfully sign in", null));
+        } catch (error) {
+            console.log(error)
+            next(error)
         }}
 }
 
