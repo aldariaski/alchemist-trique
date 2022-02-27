@@ -5,13 +5,13 @@ import config from "../config/config";
 import { IAuthController } from "../definitions";
 import { db } from "../utils/db";
 import fetch from "node-fetch";
+import functions from "firebase-functions";
 
 const axiosInstance = axios.create({
     headers: {
         "Content-Type": "Application/json"
     }
 })
-const functions = require("firebase-functions")
 
 const AuthenticationService = {
     signUp: async(
