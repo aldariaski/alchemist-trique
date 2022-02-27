@@ -11,6 +11,7 @@ preparation:
     - cd functions
   script:
     - npm install -g typescript
+    - setx NODE_PATH %AppData%\npm\node_modules
   only:
     - merge_requests
 
