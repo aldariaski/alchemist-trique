@@ -13,6 +13,7 @@ preparation:
   script:
     - npm install -g typescript
     - set NODE_PATH %AppData%\npm\node_modules
+    - ls -a
   only:
     - merge_requests
 
@@ -38,8 +39,11 @@ SonarScanner Analysis Merge Request:
     name: sonarsource/sonar-scanner-cli:4.7
     entrypoint: [""]
   stage: test
+  before_script:
+    - ls -a
   script:
     - cd functions
+    - ls -a
     - sonar-scanner
       -Dsonar.projectKey=ppl2022-b-bismillah_alchemist
       -Dsonar.host.url=$SONARQUBE_HOST
