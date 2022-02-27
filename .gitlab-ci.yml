@@ -10,7 +10,7 @@ preparation:
   before_script:
     - cd functions
   script:
-    - npm install
+    - npm install -g typescript
   only:
     - merge_requests
 
