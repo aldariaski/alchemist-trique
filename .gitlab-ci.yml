@@ -42,7 +42,7 @@ SonarScanner Analysis Merge Request:
   stage: test
   before_script:
     - ls -a
-    - apt install nodejs
+    - apt-get install nodejs
     - npm install
   script:
     - cd functions
