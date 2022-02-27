@@ -42,6 +42,8 @@ SonarScanner Analysis Merge Request:
   stage: test
   before_script:
     - ls -a
+    - apk update
+    - apk add
     - apt-get install nodejs
     - npm install
   script:
