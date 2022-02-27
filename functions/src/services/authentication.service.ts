@@ -45,9 +45,9 @@ const AuthenticationService = {
             `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${
                 config.FIREBASE_SERVICE_API_KEY}`,
                 {
-                    method: 'POST',
+                    method: "POST",
                     headers: {
-                    'Content-Type': 'application/json'
+                    "Content-Type": "application/json"
                     },
                     body: JSON.stringify({
                     email: data.email,
@@ -60,11 +60,11 @@ const AuthenticationService = {
             if (!response.ok) {
                 const errorResData = await response.json();
                 const errorId = errorResData.error.message;
-                let message = 'Something went wrong!';
-                if (errorId === 'EMAIL_NOT_FOUND') {
-                    message = 'This email could not be found!';
-                } else if (errorId === 'INVALID_PASSWORD') {
-                    message = 'This password is not valid!';
+                let message = "Something went wrong!";
+                if (errorId === "EMAIL_NOT_FOUND") {
+                    message = "This email could not be found!";
+                } else if (errorId === "INVALID_PASSWORD") {
+                    message = "This password is not valid!";
                 }
                 throw new Error(message);
             }
