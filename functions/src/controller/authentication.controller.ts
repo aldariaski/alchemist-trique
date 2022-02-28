@@ -3,6 +3,7 @@ import httpStatus from "http-status";
 import { Http } from "../commons/http";
 import { IAuthController } from "../definitions";
 import { AuthenticationService } from "../services/authentication.service";
+import functions from "firebase-functions";
 
 const AuthenticationController = {
     signUp: async(
@@ -13,7 +14,7 @@ const AuthenticationController = {
             await AuthenticationService.signUp(req.body)
             res.status(httpStatus.CREATED).json(Http.response(true, "Successfully sign up", null));
         } catch (error) {
-            console.log(error)
+            functions.logger.log(error)
             next(error)
         }}
 }

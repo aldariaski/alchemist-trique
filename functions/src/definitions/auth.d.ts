@@ -19,6 +19,8 @@ declare namespace IAuthController {
     phoneNumber: string;
     province: string;
     city: string;
+    provinceCode: string;
+    cityCode: string;
   }
 }
 
