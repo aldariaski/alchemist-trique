@@ -1,3 +1,4 @@
+import {string} from "../validations/general.validation";
 
 declare namespace IAuth {
   interface IUserInformationData {
@@ -21,6 +22,21 @@ declare namespace IAuthController {
     city: string;
     provinceCode: string;
     cityCode: string;
+  }
+  interface IPostPASignUpRequest {
+    coname: string;
+    coemail: string;
+    password: string;
+    cophoneNumber: string;
+    province: string;
+    city: string;
+    provinceCode: string;
+    cityCode: string;
+    codoc: string;
+    npwp: string;
+    pername: string;
+    peremail: string;
+    perNumber: string;
   }
 }
 
