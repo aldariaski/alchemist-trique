@@ -18,7 +18,7 @@ const AuthenticationController = {
             next(error)
         }},
     signIn: async(
-        req: Request<null, null, IAuthController.IPostSignUpRequest>, 
+        req: Request<null, null, IAuthController.IPostSignInRequest>, 
         res: Response,
         next: NextFunction,
         ) => {try {
