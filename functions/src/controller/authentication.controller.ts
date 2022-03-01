@@ -22,7 +22,7 @@ const AuthenticationController = {
         res: Response,
         next: NextFunction,
     ) => {try {
-        await AuthenticationService.signUp(req.body)
+        await AuthenticationService.pasignUp(req.body)
         res.status(httpStatus.CREATED).json(Http.response(true, "Successfully sign up", null));
     } catch (error) {
         functions.logger.log(error)

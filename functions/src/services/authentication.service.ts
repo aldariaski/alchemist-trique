@@ -35,6 +35,49 @@ const AuthenticationService = {
         } catch (error) {
             console.log(error)
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+        }},
+
+    pasignUp: async(
+        data: IAuthController.IPostPASignUpRequest) => {
+        try {
+            await axiosInstance.post(
+                `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${
+                    config.FIREBASE_SERVICE_API_KEY}`,
+                {
+                    coname: data.coname,
+                    coemail: data.coemail,
+                    password: data.password,
+                    cophoneNumber: data.cophoneNumber,
+                    province: data.province,
+                    city: data.city,
+                    provinceCode: data.provinceCode,
+                    cityCode: data.cityCode,
+                    codoc: data.codoc,
+                    npwp: data.npwp,
+                    pername: data.pername,
+                    peremail: data.peremail,
+                    perNumber: data.perNumber,
+                })
+
+            await db.users.add({
+                coname: data.coname,
+                coemail: data.coemail,
+                password: data.password,
+                cophoneNumber: data.cophoneNumber,
+                province: data.province,
+                city: data.city,
+                provinceCode: data.provinceCode,
+                cityCode: data.cityCode,
+                codoc: data.codoc,
+                npwp: data.npwp,
+                pername: data.pername,
+                peremail: data.peremail,
+                perNumber: data.perNumber,
+            })
+            return
+        } catch (error) {
+            console.log(error)
+            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }}
 }
 

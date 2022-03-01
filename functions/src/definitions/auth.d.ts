@@ -1,5 +1,3 @@
-import {string} from "../validations/general.validation";
-
 declare namespace IAuth {
   interface IUserInformationData {
     uid: string;
