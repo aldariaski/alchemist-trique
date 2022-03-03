@@ -18,21 +18,6 @@ const AuthenticationController = {
             functions.logger.log(error)
             next(error)
         }}
-    /*
-    function signUps(
-        const req: Request<null, null, IAuthController.IPostSignUpRequest>, 
-        const res: Response,
-        const next: NextFunction
-    ): void {
-        try {
-            await AuthenticationService.signUp(req.body)
-            res.status(httpStatus.CREATED).json(Http.response(true, "Successfully sign up", null));
-        } catch (error) {
-            functions.logger.log(error)
-            next(error)
-        }
-    }
-    */
 }
 
 export { AuthenticationController }
