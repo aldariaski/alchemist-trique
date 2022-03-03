@@ -1,16 +1,8 @@
-import axios from "axios";
 import httpStatus from "http-status";
 import { ApiError } from "../commons";
-import config from "../config/config";
 import { IAuthController } from "../definitions";
 import { db } from "../utils/db";
 import * as admin from "firebase-admin"
-
-const axiosInstance = axios.create({
-    headers: {
-        "Content-Type": "Application/json"
-    }
-})
 
 const AuthenticationService = {
     signUp: async(
