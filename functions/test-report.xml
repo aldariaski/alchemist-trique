@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
   <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\app.spec.ts">
-    <testCase name="GET / responds with code 200" duration="40"/>
-    <testCase name="responds with code 404" duration="16"/>
+    <testCase name="GET / responds with code 200" duration="74"/>
+    <testCase name="responds with code 404" duration="43"/>
   </file>
   <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\auth.spec.ts">
-    <testCase name="POST /v1/authentication/signup responds with code 400" duration="78"/>
+    <testCase name="POST /v1/authentication/signup responds with code 400" duration="138"/>
   </file>
 </testExecutions>

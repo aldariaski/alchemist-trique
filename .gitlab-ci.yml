@@ -1,5 +1,6 @@
 stages:
   - test
+  - sonarqube
   - build
   - deploy
 
@@ -20,6 +21,7 @@ SonarScanner Analysis:
       -Dsonar.host.url=$SONARQUBE_HOST
       -Dsonar.login=$SONARQUBE_TOKEN
       -Dsonar.branch.name=$CI_COMMIT_REF_NAME
+      -Dsonar.
   
 SonarScanner Analysis Merge Request:
   image:
