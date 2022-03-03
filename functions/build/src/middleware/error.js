@@ -6,7 +6,7 @@ const axios_1 = (0, tslib_1.__importDefault)(require("axios"));
 const http_status_1 = (0, tslib_1.__importDefault)(require("http-status"));
 const commons_1 = require("../commons");
 // eslint-disable-next-line no-unused-vars
-const errorHandler = (err, _req, res) => {
+const errorHandler = (err, _req, res, next) => {
     var _a, _b, _c, _d, _e;
     let { statusCode = 500, message } = err;
     const { isOperational = false } = err;
@@ -22,6 +22,7 @@ const errorHandler = (err, _req, res) => {
     }
     console.error(err);
     res.status(statusCode).send(commons_1.Http.response(false, message));
+    next();
 };
 exports.errorHandler = errorHandler;
 //# sourceMappingURL=error.js.map

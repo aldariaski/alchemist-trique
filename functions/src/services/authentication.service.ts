@@ -1,8 +1,8 @@
 import httpStatus from "http-status";
 import { ApiError } from "../commons";
 import { IAuthController } from "../definitions";
-import { db } from "../utils/db";
 import * as admin from "firebase-admin"
+import { db } from "../utils/db";
 
 const AuthenticationService = {
     signUp: async(
