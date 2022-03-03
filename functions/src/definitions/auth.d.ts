@@ -11,4 +11,17 @@ declare namespace IAuth {
   }
 }
 
-export { IAuth };
+declare namespace IAuthController {
+  interface IPostSignUpRequest {
+    name: string;
+    email: string;
+    password: string;
+    phoneNumber: string;
+    province: string;
+    city: string;
+    provinceCode: string;
+    cityCode: string;
+  }
+}
+
+export { IAuth, IAuthController };

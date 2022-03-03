@@ -1,10 +1,10 @@
 import axios from "axios";
 import httpStatus from "http-status";
-import { Request, Response } from "express";
+import { NextFunction, Request, Response } from "express";
 import { Http } from "../commons";
 
 // eslint-disable-next-line no-unused-vars
-const errorHandler = (err: any, _req: Request, res: Response): void => {
+const errorHandler = (err: any, _req: Request, res: Response, next: NextFunction): void => {
   let { statusCode = 500, message } = err;
   const { isOperational = false } = err;
   if (!isOperational) {
@@ -20,6 +20,7 @@ const errorHandler = (err: any, _req: Request, res: Response): void => {
   console.error(err);
 
   res.status(statusCode).send(Http.response(false, message));
+  next()
 };
 
 export { errorHandler };
