@@ -1,10 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
-  <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\app.spec.ts">
-    <testCase name="GET / responds with code 200" duration="74"/>
-    <testCase name="responds with code 404" duration="43"/>
+  <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\app.spec.ts">
+    <testCase name="GET / responds with code 200" duration="39"/>
+    <testCase name="responds with code 404" duration="16"/>
+    <testCase name="api error" duration="28"/>
   </file>
-  <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\auth.spec.ts">
-    <testCase name="POST /v1/authentication/signup responds with code 400" duration="138"/>
+  <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\auth.spec.ts">
+    <testCase name="POST /v1/authentication/signup responds with code 400" duration="104"/>
+    <testCase name="POST /v1/authentication/signup responds with code 200" duration="5013">
+      <failure message="Error: Failed to determine project ID: Error while making request: getaddrinfo ENOTFOUND metadata.google.internal. Error code: ENOTFOUND"><![CDATA[Error: Failed to determine project ID: Error while making request: getaddrinfo ENOTFOUND metadata.google.internal. Error code: ENOTFOUND
+    at FirebaseAppError.FirebaseError [as constructor] (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\firebase-admin\lib\utils\error.js:44:28)
+    at FirebaseAppError.PrefixedFirebaseError [as constructor] (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\firebase-admin\lib\utils\error.js:90:28)
+    at new FirebaseAppError (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\firebase-admin\lib\utils\error.js:125:28)
+    at D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\firebase-admin\lib\app\credential-internal.js:185:19
+    at processTicksAndRejections (node:internal/process/task_queues:96:5)]]></failure>
+      <failure message="Error: thrown: &quot;Exceeded timeout of 5000 ms for a test."><![CDATA[Error: thrown: "Exceeded timeout of 5000 ms for a test.
+Use jest.setTimeout(newTimeout) to increase the timeout value, if this is a long-running test."
+    at D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\auth.spec.ts:13:5
+    at _dispatchDescribe (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\jest-circus\build\index.js:98:26)
+    at describe (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\jest-circus\build\index.js:60:5)
+    at Object.<anonymous> (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\auth.spec.ts:6:1)
+    at Runtime._execModule (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\jest-runtime\build\index.js:1646:24)
+    at Runtime._loadModule (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\jest-runtime\build\index.js:1185:12)
+    at Runtime.requireModule (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\jest-runtime\build\index.js:1009:12)
+    at jestAdapter (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\jest-circus\build\legacy-code-todo-rewrite\jestAdapter.js:79:13)
+    at processTicksAndRejections (node:internal/process/task_queues:96:5)
+    at runTestInternal (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\jest-runner\build\runTest.js:389:16)]]></failure>
+    </testCase>
+    <testCase name="POST /v1/authentication/signup responds with code BAD REQUEST" duration="6"/>
   </file>
 </testExecutions>
