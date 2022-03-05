@@ -8,7 +8,7 @@ SonarScanner Analysis:
   image: 
     name: sonarsource/sonar-scanner-cli:4.7
     entrypoint: [""]
-  stage: test
+  stage: sonarqube
   before_script:
     - apk update
     - apk add --no-cache nginx
@@ -27,7 +27,7 @@ SonarScanner Analysis Merge Request:
   image:
     name: sonarsource/sonar-scanner-cli:4.7
     entrypoint: [""]
-  stage: test
+  stage: sonarqube
   before_script:
     - apk update
     - apk add --no-cache nginx
@@ -60,6 +60,20 @@ eslint:
     - npm install eslint-plugin-react@latest --save-dev
   script:
     - eslint src/**/*.ts
+
+converage:
+  image: node:latest
+  stage: test
+  artifacts:
+    name: coverage
+    paths:
+      - $CI_PROJECT_DIR/coverage
+  coverage: 'Lines\s*:\s*(\d+.?\d*)%'
+  before_script:
+    - cd functions
+    - npm install
+  script:
+    - npm run test
 
 build:
   image: andreysenov/firebase-tools:latest

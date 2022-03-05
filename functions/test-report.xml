@@ -1,12 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
-  <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\app.spec.ts">
-    <testCase name="GET / responds with code 200" duration="68"/>
-    <testCase name="GET /test responds with code 401" duration="26"/>
-    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="37"/>
-  </file>
   <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\location.spec.ts">
-    <testCase name="GET /v1/location/province responds with code 200" duration="87">
+    <testCase name="GET /v1/location/province responds with code 200" duration="52">
       <failure message="Error: expected 200 &quot;OK&quot;, got 401 &quot;Unauthorized&quot;"><![CDATA[Error: expected 200 "OK", got 401 "Unauthorized"
     at C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\location.spec.ts:9:14
     at Generator.next (<anonymous>)
@@ -27,7 +22,7 @@
     at emitCloseNT (node:net:1681:8)
     at processTicksAndRejections (node:internal/process/task_queues:82:21)]]></failure>
     </testCase>
-    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="38">
+    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="11">
       <failure message="Error: expected 404 &quot;Not Found&quot;, got 401 &quot;Unauthorized&quot;"><![CDATA[Error: expected 404 "Not Found", got 401 "Unauthorized"
     at C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\location.spec.ts:17:14
     at Generator.next (<anonymous>)
@@ -48,7 +43,7 @@
     at emitCloseNT (node:net:1681:8)
     at processTicksAndRejections (node:internal/process/task_queues:82:21)]]></failure>
     </testCase>
-    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="50">
+    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="10">
       <failure message="Error: expected 200 &quot;OK&quot;, got 401 &quot;Unauthorized&quot;"><![CDATA[Error: expected 200 "OK", got 401 "Unauthorized"
     at C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\location.spec.ts:23:14
     at Generator.next (<anonymous>)
@@ -69,5 +64,10 @@
     at emitCloseNT (node:net:1681:8)
     at processTicksAndRejections (node:internal/process/task_queues:82:21)]]></failure>
     </testCase>
+  </file>
+  <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\app.spec.ts">
+    <testCase name="GET / responds with code 200" duration="47"/>
+    <testCase name="GET /test responds with code 401" duration="22"/>
+    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="23"/>
   </file>
 </testExecutions>

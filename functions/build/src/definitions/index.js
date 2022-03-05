@@ -4,5 +4,4 @@ const tslib_1 = require("tslib");
 (0, tslib_1.__exportStar)(require("./general"), exports);
 (0, tslib_1.__exportStar)(require("./image"), exports);
 (0, tslib_1.__exportStar)(require("./auth"), exports);
-(0, tslib_1.__exportStar)(require("./auth"), exports);
 //# sourceMappingURL=index.js.map

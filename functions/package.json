@@ -2,7 +2,7 @@
   "name": "functions",
   "scripts": {
     "lint": "eslint --ext .js,.ts .",
-    "test": "jest --colors --verbose --coverage",
+    "test": "jest --colors --verbose --coverage --testResultsProcessor=jest-sonar-reporter",
     "build": "tsc",
     "serve": "npm run build && firebase emulators:start --only functions",
     "shell": "npm run build && firebase functions:shell",
