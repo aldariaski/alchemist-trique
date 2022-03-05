@@ -71,7 +71,7 @@ converage:
     name: coverage
     paths:
       - $CI_PROJECT_DIR/coverage
-  coverage: 'Lines\s*:\s*(\d+.?\d*)%'
+  coverage: '/Lines\s*:\s*(\d+.?\d*)%/'
   before_script:
     - cd functions
     - npm install
