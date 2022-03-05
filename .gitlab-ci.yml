@@ -21,7 +21,10 @@ SonarScanner Analysis:
       -Dsonar.host.url=$SONARQUBE_HOST
       -Dsonar.login=$SONARQUBE_TOKEN
       -Dsonar.branch.name=$CI_COMMIT_REF_NAME
-      -Dsonar.
+      -Dsonar.tests=__tests__
+      -Dsonar.sources=src
+      -Dsonar.testExecutionReportPaths=test-report.xml
+      -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
   
 SonarScanner Analysis Merge Request:
   image:
