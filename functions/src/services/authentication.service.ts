@@ -10,7 +10,30 @@ const AuthenticationService = {
     signUp: async (
         data: IAuthController.IPostSignUpRequest) => {
         try {
-            await data
+            const city = await LocationService.getCityById(data.cityCode);
+            if (city.length === 0) {
+                throw new ApiError(httpStatus.BAD_REQUEST, "Cant find with that cityCode", true);
+            }
+
+            const province = await LocationService.getProvinceById(data.provinceCode);
+            if (province.length === 0) {
+                throw new ApiError(httpStatus.BAD_REQUEST, "Cant find with that provinceCode", true);
+            }
+
+            admin.auth().createUser({
+                email: data.email,
+                password: data.password,
+                emailVerified: false
+            })
+
+            await admin.firestore().collection(FirestoreCollections.USERS).add({
+                name: data.name,
+                email: data.email,
+                password: data.password,
+                phoneNumber: data.phoneNumber,
+                province: data.province,
+                city: data.city
+            })
             return
         }
         catch (error) {
