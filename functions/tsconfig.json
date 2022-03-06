@@ -18,7 +18,7 @@
     "noImplicitAny": false,
     "noImplicitThis": false,
     "strictNullChecks": false,
-    "outDir": "./build",
+    "outDir": "./lib",
     "baseUrl": ".",
     "paths": {
       "@config/*": ["src/config/*"],
@@ -40,5 +40,5 @@
     "resolveJsonModule": true
   },
   "include": ["src/**/*", "__tests__/**/*"],
-  "exclude": ["node_modules", "build"]
+  "exclude": ["node_modules", "lib"]
 }

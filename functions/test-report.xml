@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
+  <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\location.spec.ts">
+  </file>
   <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\app.spec.ts">
-    <testCase name="GET / responds with code 200" duration="28"/>
-    <testCase name="responds with code 404" duration="20"/>
-    <testCase name="api error" duration="19"/>
   </file>
   <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\auth.spec.ts">
-    <testCase name="POST /v1/authentication/signup responds with code 400" duration="66"/>
-    <testCase name="POST /v1/authentication/signup responds with code 201" duration="31"/>
-    <testCase name="POST /v1/authentication/signup responds with code BAD REQUEST" duration="10"/>
-    <testCase name="POST /v1/authentication/signup failed responds with code 401" duration="4"/>
   </file>
 </testExecutions>

@@ -4,31 +4,20 @@ import { IAuthController } from "../definitions";
 import * as admin from "firebase-admin"
 import * as functions from "firebase-functions"
 import { FirestoreCollections } from "@server/constants/firestore.collections";
+import { LocationService } from "./location.service";
 
 const AuthenticationService = {
-    signUp: async(
+    signUp: async (
         data: IAuthController.IPostSignUpRequest) => {
         try {
-            functions.logger.log("testing logger")
-            admin.auth().createUser({
-                email: data.email,
-                password: data.password,
-                emailVerified: false
-            })
-          
-            await admin.firestore().collection(FirestoreCollections.USERS).add({
-                name: data.name,
-                email: data.email,
-                password: data.password,
-                phoneNumber: data.phoneNumber,
-                province: data.province,
-                city: data.city
-            })
+            await data
             return
-        } catch (error) {
+        }
+        catch (error) {
             functions.logger.log(error)
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
-        }}
+        }
+    }
 }
 
 export { AuthenticationService }

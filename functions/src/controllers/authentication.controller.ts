@@ -1,4 +1,3 @@
-// import functions from "firebase-functions";
 import { Request, Response, NextFunction } from "express";
 import httpStatus from "http-status";
 import { Http } from "../commons/http";

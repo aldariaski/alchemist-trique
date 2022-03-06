@@ -41,9 +41,6 @@ const setupMockFirebaseAuthAndFirestoreFailed = admin => {
             return {
                 collection: jest.fn().mockImplementationOnce(() => {
                     throw Error();
-                    // return {
-                    //     add: jest.fn()
-                    // }
                 })
             }
         })),
@@ -81,8 +78,8 @@ describe("POST /v1/authentication/signup", () => {
             phoneNumber: "phoneNumber",
             province: "province",
             city: "city",
-            provinceCode: "wow",
-            cityCode: "cityCode"
+            provinceCode: "11",
+            cityCode: "1101"
         };
 
         await request(app)
@@ -91,7 +88,7 @@ describe("POST /v1/authentication/signup", () => {
             .expect(httpStatus.CREATED);
     });
 
-    it("responds with code BAD REQUEST", async () => {
+    it("responds with code 404, Bad cityCode", async () => {
         jest.setTimeout(6000);
 
         const body = {
@@ -99,8 +96,28 @@ describe("POST /v1/authentication/signup", () => {
             phoneNumber: "phoneNumber",
             province: "province",
             city: "city",
-            provinceCode: "wow",
+            provinceCode: "11",
             cityCode: "cityCode"
+        };
+
+        await request(app)
+            .post("/v1/authentication/signup")
+            .send(body)
+            .expect(httpStatus.BAD_REQUEST);
+    });
+
+    it("responds with code 404, Bad provinceCode", async () => {
+        jest.setTimeout(6000);
+
+        const body = {
+            email: "email",
+            name: "name",
+            password: "password",
+            phoneNumber: "phoneNumber",
+            province: "province",
+            city: "city",
+            provinceCode: "999999999",
+            cityCode: "1101"
         };
 
         await request(app)
@@ -114,12 +131,10 @@ describe("POST /v1/authentication/signup failed", () => {
 
     beforeAll(() => {
         setupMockFirebaseAuthAndFirestoreFailed(admin)
-        // jest.setTimeout(6000);
-        // setupFunctions(functions)
         admin.initializeApp()
     })
 
-    it("responds with code 401", async () => {
+    it("responds with code 404", async () => {
 
         const body = {
             email: "email",
