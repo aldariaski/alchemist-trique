@@ -6,6 +6,7 @@ import { IAuthController } from "../definitions";
 import { db } from "../utils/db";
 import fetch from "node-fetch";
 import functions from "firebase-functions";
+import { ErrorMessages } from "../constants/error.messages";
 
 const axiosInstance = axios.create({
     headers: {
@@ -60,13 +61,13 @@ const AuthenticationService = {
             if (!response.ok) {
                 const errorResData = await response.json();
                 const errorId = errorResData.error.message;
-                let message = "Something went wrong!";
                 if (errorId === "EMAIL_NOT_FOUND") {
-                    message = "This email could not be found!";
+                    throw new Error(ErrorMessages.EMAIL_NOT_FOUND);
                 } else if (errorId === "INVALID_PASSWORD") {
-                    message = "This password is not valid!";
+                    throw new Error(ErrorMessages.PASSWORD_NOT_VALID);
+                } else{
+                    throw new Error(ErrorMessages.LOGIN_ERROR);
                 }
-                throw new Error(message);
             }
 
             const resData = await response.json();
