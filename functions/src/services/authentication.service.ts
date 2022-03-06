@@ -2,19 +2,21 @@ import httpStatus from "http-status";
 import { ApiError } from "../commons";
 import { IAuthController } from "../definitions";
 import * as admin from "firebase-admin"
-import { db } from "../utils/db";
+import * as functions from "firebase-functions"
+import { FirestoreCollections } from "@server/constants/firestore.collections";
 
 const AuthenticationService = {
     signUp: async(
         data: IAuthController.IPostSignUpRequest) => {
         try {
+            functions.logger.log('testing logger')
             admin.auth().createUser({
-                email: "email",
-                password: "password",
+                email: data.email,
+                password: data.password,
                 emailVerified: false
             })
           
-            await db.users.add({
+            await admin.firestore().collection(FirestoreCollections.USERS).add({
                 name: data.name,
                 email: data.email,
                 password: data.password,
@@ -24,7 +26,7 @@ const AuthenticationService = {
             })
             return
         } catch (error) {
-            console.log(error)
+            functions.logger.log(error)
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }}
 }

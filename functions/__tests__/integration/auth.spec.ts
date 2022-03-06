@@ -1,43 +1,130 @@
 import app from '@server/app'
 import request from 'supertest'
 import httpStatus from 'http-status'
-//import * as admin from 'firebase-admin';
+import * as admin from "firebase-admin";
+// import * as functions from "firebase-functions";
+jest.mock("firebase-admin")
+jest.mock("firebase-functions")
+
+const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
+    const firestore = jest.fn();
+    const auth = jest.fn();
+    Object.defineProperty(admin, 'firestore', {
+        get: jest.fn(() => firestore.mockImplementationOnce(() => {
+            return {
+                collection: jest.fn().mockImplementationOnce(() => {
+                    return {
+                        add: jest.fn()
+                    }
+                })
+            }
+        })),
+        configurable: true
+    });
+    Object.defineProperty(admin, 'auth', {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    createUser: jest.fn()
+                }
+            })
+        }),
+        configurable: true
+    });
+};
+
+const setupMockFirebaseAuthAndFirestoreFailed = admin => {
+    const firestore = jest.fn();
+    const auth = jest.fn();
+    Object.defineProperty(admin, 'firestore', {
+        get: jest.fn(() => firestore.mockImplementationOnce(() => {
+            return {
+                collection: jest.fn().mockImplementationOnce(() => {
+                    throw Error();
+                    // return {
+                    //     add: jest.fn()
+                    // }
+                })
+            }
+        })),
+        configurable: true
+    });
+    Object.defineProperty(admin, 'auth', {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    createUser: jest.fn()
+                }
+            })
+        }),
+        configurable: true
+    });
+};        
 
 describe('POST /v1/authentication/signup', () => {
+    setupMockFirebaseAuthAndFirestoreSuccess(admin)
+    admin.initializeApp()
     it('responds with code 400', async () => {
         await request(app)
             .post('/v1/authentication/signup')
             .expect(httpStatus.BAD_REQUEST);
     });
 
-    it('responds with code 200', async () => {
+    it('responds with code 201', async () => {
 
         jest.setTimeout(6000);
 
-        //const somethingSpy = jest.spyOn(myObj, 'doSomething');
-
-        const body = { 
-            email: "email", 
+        const body = {
+            email: "email",
             name: "name",
-            password: "password", 
+            password: "password",
             phoneNumber: "phoneNumber",
             province: "province",
             city: "city",
             provinceCode: "wow",
             cityCode: "cityCode"
         };
-        
+
         await request(app)
             .post('/v1/authentication/signup')
             .send(body)
-            .expect(httpStatus.OK);
+            .expect(httpStatus.CREATED);
     });
-    
+
     it('responds with code BAD REQUEST', async () => {
         jest.setTimeout(6000);
 
-        const body = { 
+        const body = {
             name: "name",
+            phoneNumber: "phoneNumber",
+            province: "province",
+            city: "city",
+            provinceCode: "wow",
+            cityCode: "cityCode"
+        };
+
+        await request(app)
+            .post('/v1/authentication/signup')
+            .send(body)
+            .expect(httpStatus.BAD_REQUEST);
+    });
+});
+
+describe('POST /v1/authentication/signup failed', () => {
+
+    beforeAll(() => {
+        setupMockFirebaseAuthAndFirestoreFailed(admin)
+        // jest.setTimeout(6000);
+        // setupFunctions(functions)
+        admin.initializeApp()
+    })
+
+    it('responds with code 401', async () => {
+
+        const body = {
+            email: "email",
+            name: "name",
+            password: "password",
             phoneNumber: "phoneNumber",
             province: "province",
             city: "city",
