@@ -1,14 +1,15 @@
-
 declare namespace IAuth {
-  interface IUserInformationData {
-    uid: string;
-    displayName: string | undefined;
-    email: string | undefined;
+    interface IUserInformationData {
+      uid: string;
+      displayName: string | undefined;
+      email: string | undefined;
+    }
+  
+    interface IToken {
+      pathId: string;
+      token: IUserInformationData;
+    }
   }
-
-  interface IToken {
-    token: IUserInformationData;
-  }
-}
-
-export { IAuth };
+  
+  export { IAuth };
+  

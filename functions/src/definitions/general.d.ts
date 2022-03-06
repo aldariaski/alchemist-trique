@@ -1,6 +1,10 @@
 declare namespace IGeneral {
     type UnixTimestamp = number;
   
+    interface IPath {
+      pathId: string
+    }
+
     interface IPagination {
       page?: number;
       limit?: number;
