@@ -24,6 +24,26 @@ npm install
 npm build
 ```
 
+### :new: Example how to TDD
+
+inside `__tests__/integration` folder create your own spec.ts
+
+```typscript
+describe("GET /v1/location/province", () => {
+    setupMockFirebaseAuthidTokenSuccess(admin);
+    admin.initializeApp();
+    it("responds with code 200", async () => {
+        await request(app)
+            .get("/v1/location/province")
+            .set({ Authorization: "Bearer dummyToken" })
+            .expect(httpStatus.OK);
+    });
+});
+```
+
+Above is example how to create test. so what is `setupMockFirebaseAuthidTokenSuccess(admin)`?.
+before each test this setup will mock how your service will act. see `functions\__tests__\integration\location.spec.ts` folder
+
 ### :new: Versioning
 
 Using Semantic Versioning 2.0.0
