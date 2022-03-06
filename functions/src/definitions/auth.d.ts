@@ -6,6 +6,7 @@ declare namespace IAuth {
     }
   
     interface IToken {
+      pathId: string;
       token: IUserInformationData;
     }
   }

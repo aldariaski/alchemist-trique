@@ -8,7 +8,11 @@ const error_messages_1 = require("../constants/error.messages");
 const error_codes_1 = require("../constants/error.codes");
 const http_status_1 = (0, tslib_1.__importDefault)(require("http-status"));
 const validateFirebaseIdToken = (req, res, next) => (0, tslib_1.__awaiter)(void 0, void 0, void 0, function* () {
+    console.log(req.path);
     if (req.path.startsWith("/v1/authentication")) {
+        return next();
+    }
+    if (req.path.startsWith("/v1/location")) {
         return next();
     }
     functions.logger.log("Check if request is authorized with Firebase ID token");

@@ -4,11 +4,11 @@ import helmet from "helmet";
 import cors from "cors";
 import xss from "xss-clean";
 import compression from "compression";
-import { validateFirebaseIdToken } from "./middleware/validate.firebase";
+import  validateFirebaseIdToken  from "./middlewares/validate.firebase";
 import v1Routes from "./routes/v1";
 import { ApiError } from "./commons";
 import httpStatus from "http-status";
-import { errorHandler } from "./middleware/error";
+import { errorHandler } from "./middlewares/error";
 import config from "./config/config";
 
 const projectId = process.env.GCLOUD_PROJECT

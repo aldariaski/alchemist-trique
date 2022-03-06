@@ -7,14 +7,18 @@ import { ErrorMessages } from "../constants/error.messages";
 import { ErrorCodes } from "../constants/error.codes";
 import httpStatus from "http-status";
 
-export const validateFirebaseIdToken = async (
+const validateFirebaseIdToken = async (
     req: Request<IAuth.IToken>,
     res: Response, 
     next: NextFunction,
     ) => {
+      console.log(req.path);
       if (req.path.startsWith("/v1/authentication")) {
         return next();
       }
+      // if (req.path.startsWith("/v1/location")) {
+      //   return next();
+      // }
       functions.logger.log("Check if request is authorized with Firebase ID token");
 
       const authorization = req.headers.authorization
@@ -68,3 +72,5 @@ export const validateFirebaseIdToken = async (
       return;
     }
   };
+
+export default validateFirebaseIdToken

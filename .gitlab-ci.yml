@@ -64,7 +64,7 @@ eslint:
   script:
     - eslint src/**/*.ts
 
-converage:
+coverage:
   image: node:latest
   stage: test
   artifacts:
