@@ -60,7 +60,8 @@ const LocationController = {
   ) => {
     try {
       const result = await LocationService.getCityById(req.params.pathId);
-      res.status(httpStatus.OK).json(Http.response(true, "Successfully get city", result));
+      if (result.length === 0) throw new ApiError(httpStatus.NOT_FOUND, "Not Found", true);
+      res.status(httpStatus.OK).json(Http.response(true, "Successfully get city", result[0]));
     } catch (e) {
       console.log(e);
       next(e);

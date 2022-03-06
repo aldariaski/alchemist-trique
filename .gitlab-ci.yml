@@ -15,6 +15,7 @@ SonarScanner Analysis:
     - apk add --update nodejs npm
     - cd functions
     - npm install
+    - ls -al
   script:
     - sonar-scanner
       -Dsonar.projectKey=$SONARQUBE_PROJECT_KEY
@@ -39,7 +40,6 @@ SonarScanner Analysis Merge Request:
     - apk add --update nodejs npm
     - cd functions
     - npm install
-    - ls -al
   script:
     - sonar-scanner
       -Dsonar.projectKey=$SONARQUBE_PROJECT_KEY

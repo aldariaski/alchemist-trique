@@ -38,9 +38,7 @@ const LocationService = {
     ) => {
         const cities = (<any>cityData).data;
         const city = _.where(cities, { Code: parseInt(code) });
-        if (city.length === 0) throw new ApiError(httpStatus.NOT_FOUND, "Not Found", true);
-        return city[0];
-
+        return city
     },
 }
 
