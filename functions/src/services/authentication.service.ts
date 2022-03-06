@@ -9,7 +9,7 @@ const AuthenticationService = {
     signUp: async(
         data: IAuthController.IPostSignUpRequest) => {
         try {
-            functions.logger.log('testing logger')
+            functions.logger.log("testing logger")
             admin.auth().createUser({
                 email: data.email,
                 password: data.password,

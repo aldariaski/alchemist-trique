@@ -1,5 +1,5 @@
 import express, { Application } from "express";
-import dotenv from 'dotenv';
+import dotenv from "dotenv";
 import helmet from "helmet";
 import cors from "cors";
 import xss from "xss-clean";

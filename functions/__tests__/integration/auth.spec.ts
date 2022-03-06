@@ -1,6 +1,6 @@
-import app from '@server/app'
-import request from 'supertest'
-import httpStatus from 'http-status'
+import app from "@server/app"
+import request from "supertest"
+import httpStatus from "http-status"
 import * as admin from "firebase-admin";
 // import * as functions from "firebase-functions";
 jest.mock("firebase-admin")
@@ -9,7 +9,7 @@ jest.mock("firebase-functions")
 const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
     const firestore = jest.fn();
     const auth = jest.fn();
-    Object.defineProperty(admin, 'firestore', {
+    Object.defineProperty(admin, "firestore", {
         get: jest.fn(() => firestore.mockImplementationOnce(() => {
             return {
                 collection: jest.fn().mockImplementationOnce(() => {
@@ -21,7 +21,7 @@ const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
         })),
         configurable: true
     });
-    Object.defineProperty(admin, 'auth', {
+    Object.defineProperty(admin, "auth", {
         get: jest.fn(() => {
             return auth.mockImplementationOnce(() => {
                 return {
@@ -36,7 +36,7 @@ const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
 const setupMockFirebaseAuthAndFirestoreFailed = admin => {
     const firestore = jest.fn();
     const auth = jest.fn();
-    Object.defineProperty(admin, 'firestore', {
+    Object.defineProperty(admin, "firestore", {
         get: jest.fn(() => firestore.mockImplementationOnce(() => {
             return {
                 collection: jest.fn().mockImplementationOnce(() => {
@@ -49,7 +49,7 @@ const setupMockFirebaseAuthAndFirestoreFailed = admin => {
         })),
         configurable: true
     });
-    Object.defineProperty(admin, 'auth', {
+    Object.defineProperty(admin, "auth", {
         get: jest.fn(() => {
             return auth.mockImplementationOnce(() => {
                 return {
@@ -61,16 +61,16 @@ const setupMockFirebaseAuthAndFirestoreFailed = admin => {
     });
 };        
 
-describe('POST /v1/authentication/signup', () => {
+describe("POST /v1/authentication/signup", () => {
     setupMockFirebaseAuthAndFirestoreSuccess(admin)
     admin.initializeApp()
-    it('responds with code 400', async () => {
+    it("responds with code 400", async () => {
         await request(app)
-            .post('/v1/authentication/signup')
+            .post("/v1/authentication/signup")
             .expect(httpStatus.BAD_REQUEST);
     });
 
-    it('responds with code 201', async () => {
+    it("responds with code 201", async () => {
 
         jest.setTimeout(6000);
 
@@ -86,12 +86,12 @@ describe('POST /v1/authentication/signup', () => {
         };
 
         await request(app)
-            .post('/v1/authentication/signup')
+            .post("/v1/authentication/signup")
             .send(body)
             .expect(httpStatus.CREATED);
     });
 
-    it('responds with code BAD REQUEST', async () => {
+    it("responds with code BAD REQUEST", async () => {
         jest.setTimeout(6000);
 
         const body = {
@@ -104,13 +104,13 @@ describe('POST /v1/authentication/signup', () => {
         };
 
         await request(app)
-            .post('/v1/authentication/signup')
+            .post("/v1/authentication/signup")
             .send(body)
             .expect(httpStatus.BAD_REQUEST);
     });
 });
 
-describe('POST /v1/authentication/signup failed', () => {
+describe("POST /v1/authentication/signup failed", () => {
 
     beforeAll(() => {
         setupMockFirebaseAuthAndFirestoreFailed(admin)
@@ -119,7 +119,7 @@ describe('POST /v1/authentication/signup failed', () => {
         admin.initializeApp()
     })
 
-    it('responds with code 401', async () => {
+    it("responds with code 401", async () => {
 
         const body = {
             email: "email",
@@ -133,7 +133,7 @@ describe('POST /v1/authentication/signup failed', () => {
         };
 
         await request(app)
-            .post('/v1/authentication/signup')
+            .post("/v1/authentication/signup")
             .send(body)
             .expect(httpStatus.BAD_REQUEST);
     });
