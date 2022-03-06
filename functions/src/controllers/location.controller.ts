@@ -2,7 +2,7 @@
 import { IGeneral } from "@definitions/general";
 import { NextFunction, Request, Response } from "express";
 import httpStatus from "http-status";
-import { Http } from "../commons";
+import { ApiError, Http } from "../commons";
 import { LocationService } from "../services/location.service";
 
 const LocationController = {
@@ -33,9 +33,8 @@ const LocationController = {
   ) => {
     try {
       const result = await LocationService.getProvinceById(req.params.pathId);
-      res.status(httpStatus.OK).json(Http.response(true, "Successfully get province", result));
-
-
+      if (result.length === 0) throw new ApiError(httpStatus.NOT_FOUND, "Not Found", true)
+      res.status(httpStatus.OK).json(Http.response(true, "Successfully get province", result[0]));
     } catch (e) {
       console.log(e);
       next(e);

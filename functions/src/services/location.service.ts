@@ -20,9 +20,7 @@ const LocationService = {
     ) => {
         const provinces = (<any>provinceData).data;
         const province = _.where(provinces, { Code: parseInt(code) });
-        if (province.length === 0) throw new ApiError(httpStatus.NOT_FOUND, "Not Found", true);
-        return province[0];
-
+        return province;
     },
 }
 

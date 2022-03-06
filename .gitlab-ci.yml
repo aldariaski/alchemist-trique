@@ -31,6 +31,8 @@ SonarScanner Analysis Merge Request:
     name: sonarsource/sonar-scanner-cli:4.7
     entrypoint: [""]
   stage: sonarqube
+  dependencies:
+    - coverage
   before_script:
     - apk update
     - apk add --no-cache nginx
