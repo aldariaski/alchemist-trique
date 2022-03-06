@@ -14,4 +14,12 @@ router.route("/province/:pathId").get(
     LocationController.getProvinceById,
 )
 
+router.route("/city").get(
+    LocationController.getCities,
+)
+
+router.route("/city/:pathId").get(
+    LocationController.getCityById,
+)
+
 export default router;
