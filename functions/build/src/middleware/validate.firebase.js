@@ -8,6 +8,11 @@ const error_messages_1 = require("../constants/error.messages");
 const error_codes_1 = require("../constants/error.codes");
 const http_status_1 = (0, tslib_1.__importDefault)(require("http-status"));
 const validateFirebaseIdToken = (req, res, next) => (0, tslib_1.__awaiter)(void 0, void 0, void 0, function* () {
+<<<<<<< HEAD
+    if (req.path.startsWith("/v1/authentication")) {
+        return next();
+    }
+=======
     console.log(req.path);
     if (req.path.startsWith("/v1/authentication")) {
         return next();
@@ -15,6 +20,7 @@ const validateFirebaseIdToken = (req, res, next) => (0, tslib_1.__awaiter)(void 
     if (req.path.startsWith("/v1/location")) {
         return next();
     }
+>>>>>>> 3b703902ad58baefe357ba76da943e3e6cd1e8a5
     functions.logger.log("Check if request is authorized with Firebase ID token");
     const authorization = req.headers.authorization;
     if ((!authorization || !authorization.startsWith("Bearer "))) {

@@ -97,7 +97,6 @@ build:
     - npm install
     - npm run build
 
-
 deploy_prod:
   image: andreysenov/firebase-tools:latest
   stage: deploy
@@ -111,7 +110,6 @@ deploy_prod:
     - firebase use $FIREBASE_APP_PROD --token $FIREBASE_TOKEN
     - firebase deploy --only functions -m "Pipeline $CI_PIPELINE_ID Build $CI_BUILD_ID" --token $FIREBASE_TOKEN
 
-
 deploy_stg:
   image: andreysenov/firebase-tools:latest
   stage: deploy
@@ -124,7 +122,6 @@ deploy_stg:
     - cd ..
     - firebase use $FIREBASE_APP_STG --token $FIREBASE_TOKEN
     - firebase deploy --only functions -m "Pipeline $CI_PIPELINE_ID Build $CI_BUILD_ID" --token $FIREBASE_TOKEN
-
 
 deploy_dev:
   image: andreysenov/firebase-tools:latest

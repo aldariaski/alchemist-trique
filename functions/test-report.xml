@@ -1,18 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
-  <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\app.spec.ts">
-    <testCase name="GET / responds with code 200" duration="53"/>
-    <testCase name="GET /test responds with code 401" duration="24"/>
-    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="22"/>
+  <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\app.spec.ts">
+    <testCase name="GET / responds with code 200" duration="32"/>
+    <testCase name="GET /test responds with code 401" duration="36"/>
+    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="31"/>
   </file>
-  <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\location.spec.ts">
-    <testCase name="GET /v1/location/province responds with code 200" duration="73"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="41"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="12"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="25"/>
-    <testCase name="GET /v1/location/city responds with code 200" duration="28"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="17"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="21"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 401" duration="27"/>
+  <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\location.spec.ts">
+    <testCase name="GET /v1/location/province responds with code 200" duration="77"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="45"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="13"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="39"/>
+    <testCase name="GET /v1/location/city responds with code 200" duration="22"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="22"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="15"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 401" duration="36"/>
+  </file>
+  <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\auth.spec.ts">
+    <testCase name="POST /v1/authentication/signup responds with code 400" duration="149"/>
+    <testCase name="POST /v1/authentication/signup responds with code 201" duration="61"/>
+    <testCase name="POST /v1/authentication/signup responds with code 404, Bad cityCode" duration="19"/>
+    <testCase name="POST /v1/authentication/signup responds with code 404, Bad provinceCode" duration="14"/>
+    <testCase name="POST /v1/authentication/signup failed responds with code 404" duration="18"/>
   </file>
 </testExecutions>
