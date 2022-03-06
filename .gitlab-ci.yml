@@ -9,13 +9,15 @@ SonarScanner Analysis:
     name: sonarsource/sonar-scanner-cli:4.7
     entrypoint: [""]
   stage: sonarqube
+  dependencies:
+    - coverage
   before_script:
     - apk update
     - apk add --no-cache nginx
     - apk add --update nodejs npm
     - cd functions
     - npm install
-    - ls -al
+    - npm run test
   script:
     - sonar-scanner
       -Dsonar.projectKey=$SONARQUBE_PROJECT_KEY
