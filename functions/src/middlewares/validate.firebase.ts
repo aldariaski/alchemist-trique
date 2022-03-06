@@ -36,19 +36,9 @@ const validateFirebaseIdToken = async (
       return;
     }
   
-    let idToken: string;
-    if (authorization && authorization.startsWith("Bearer ")) {
-      functions.logger.log("Found 'Authorization' header");
-      // Read the ID Token from the Authorization header.
-      idToken = authorization.split("Bearer ")[1];
-    } else {
-      // No cookie
-      res.status(httpStatus.UNAUTHORIZED).json({
-        error: ErrorMessages.UNAUTHORIZED, 
-        code: ErrorCodes.INVALID_ID_TOKEN,
-      });
-      return;
-    }
+    functions.logger.log("Found 'Authorization' header");
+    // Read the ID Token from the Authorization header.
+    const idToken = authorization.split("Bearer ")[1];
   
     try {
       const decodedIdToken = await admin.auth().verifyIdToken(idToken);

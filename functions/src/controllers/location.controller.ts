@@ -7,12 +7,11 @@ import { LocationService } from "../services/location.service";
 
 const LocationController = {
   getProvinces: async (
-    req: Request<null, null, null>,
+    _req: Request<null, null, null>,
     res: Response,
     next: NextFunction,
   ) => {
     try {
-      req
       const result = await LocationService.getProvinces();
       res.status(httpStatus.OK).json(Http.response(true,
         "Successfully get provinces",
