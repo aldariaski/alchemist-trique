@@ -9,20 +9,14 @@ const LocationController = {
   getProvinces: async (
     _req: Request<null, null, null>,
     res: Response,
-    next: NextFunction,
+    _next: NextFunction,
   ) => {
-    try {
       const result = await LocationService.getProvinces();
       res.status(httpStatus.OK).json(Http.response(true,
         "Successfully get provinces",
         result,
         "stack"));
-
-
-    } catch (e) {
-      console.log(e);
-      next(e);
-    }
+    
   },
 
   getProvinceById: async (
@@ -42,16 +36,11 @@ const LocationController = {
   getCities: async (
     _req: Request<IAuth.IToken, null, null>,
     res: Response,
-    next: NextFunction,
+    _next: NextFunction,
   ) => {
-    try {
-
       const result = await LocationService.getCities();
       res.status(httpStatus.OK).json(Http.response(true, "Successfully get cities", result));
-    } catch (e) {
-      console.log(e);
-      next(e);
-    }
+    
   },
   getCityById: async (
     req: Request<IAuth.IToken, null, null>,
