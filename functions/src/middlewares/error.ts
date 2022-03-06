@@ -10,11 +10,9 @@ const errorHandler = (err: any, _req: Request, res: Response, next: NextFunction
   if (!isOperational) {
     statusCode = httpStatus.INTERNAL_SERVER_ERROR;
     message = httpStatus[httpStatus.INTERNAL_SERVER_ERROR];
-  } else {
-    if (axios.isAxiosError(err) && typeof err.response !== "undefined") {
-      statusCode = err.response?.status;
-      message = err.response?.data?.meta?.message ?? "failed";
-    }
+  } else if (axios.isAxiosError(err) && typeof err.response !== "undefined") {
+    statusCode = err.response?.status;
+    message = err.response?.data?.meta?.message ?? "failed";
   }
 
   console.error(err);

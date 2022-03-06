@@ -14,7 +14,10 @@ const LocationController = {
     try {
       req
       const result = await LocationService.getProvinces();
-      res.status(httpStatus.OK).json(Http.response(true, "Successfully get provinces", result));
+      res.status(httpStatus.OK).json(Http.response(true,
+        "Successfully get provinces",
+        result,
+        "stack"));
 
 
     } catch (e) {

@@ -1,7 +1,7 @@
 {
   "name": "functions",
   "scripts": {
-    "lint": "eslint --ext .js,.ts .",
+    "lint": "eslint src/**/*.ts",
     "test": "jest --colors --verbose --coverage --testResultsProcessor=jest-sonar-reporter",
     "build": "tsc -p tsconfig.build.json",
     "serve": "npm run build && firebase emulators:start --only functions",
@@ -58,14 +58,7 @@
     "typescript": "^4.1.0"
   },  
   "_moduleAliases": {
-    "@config": "lib/config",
-    "@controllers": "lib/controllers",
-    "@definitions": "lib/definitions",
-    "@middlewares": "lib/middlewares",
-    "@models": "lib/models",
-    "@server": "lib",
-    "@services": "lib/services",
-    "@validations": "lib/validations"
+    "@server": "lib"
   },
   "private": true
 }
