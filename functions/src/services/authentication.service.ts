@@ -1,12 +1,11 @@
-import axios from "axios";
+import axios, { AxiosResponse } from "axios";
 import httpStatus from "http-status";
 import { ApiError } from "../commons";
 import config from "../config/config";
 import { IAuthController } from "../definitions";
-import { db } from "../utils/db";
-import fetch from "node-fetch";
-import functions from "firebase-functions";
-import { ErrorMessages } from "../constants/error.messages";
+import { FirestoreCollections } from "@server/constants/firestore.collections";
+import * as admin from "firebase-admin";
+import { ErrorMessages } from "@server/constants/error.messages";
 
 const axiosInstance = axios.create({
     headers: {
@@ -26,7 +25,7 @@ const AuthenticationService = {
                         password: data.password
                     })
 
-            await db.users.add({
+            await admin.firestore().collection(FirestoreCollections.USERS).add({
                 name: data.name,
                 email: data.email,
                 password: data.password,
@@ -39,43 +38,46 @@ const AuthenticationService = {
             console.log(error)
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }},
-    signIn: async(
-        data: IAuthController.IPostSignInRequest) => {
-        try {
-            const response = await fetch(
-            `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${
-                config.FIREBASE_SERVICE_API_KEY}`,
-                {
-                    method: "POST",
-                    headers: {
-                    "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify({
-                    email: data.email,
-                    password: data.password,
-                    returnSecureToken: true
-                    })
+        signIn: async(
+            data: IAuthController.IPostSignInRequest) => {
+            try {
+                let response: AxiosResponse 
+                const url = `https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${config.FIREBASE_SERVICE_API_KEY}`
+                await axiosInstance.post(
+                url,    
+                    JSON.stringify({
+                        email: data.email,
+                        password: data.password,
+                        returnSecureToken: true
+                    }),
+                    {
+                        headers: {
+                        "Content-Type": "application/json"},
+                            
+                    }
+                ).catch(function(error) {
+                    console.log(error.response.data)
+                    const errorResData : any = error.response.data
+                    const errorId = errorResData.error.message;
+                    if (errorId === "EMAIL_NOT_FOUND") {
+                        throw new Error(ErrorMessages.EMAIL_NOT_FOUND);
+                    } else if (errorId === "INVALID_PASSWORD") {
+                        throw new Error(ErrorMessages.PASSWORD_NOT_VALID);
+                    } else{
+                        throw new Error(ErrorMessages.LOGIN_ERROR);
+                    }
+                }).then(function(result) {
+                    result
+                    console.log(result.data)
+                    response = result.data;
+                });
+                return response
+            } catch (error) {
+                if (error instanceof (Error)) {
+                throw new ApiError(httpStatus.BAD_REQUEST, error.message, true)
                 }
-            );
-
-            if (!response.ok) {
-                const errorResData = await response.json();
-                const errorId = errorResData.error.message;
-                if (errorId === "EMAIL_NOT_FOUND") {
-                    throw new Error(ErrorMessages.EMAIL_NOT_FOUND);
-                } else if (errorId === "INVALID_PASSWORD") {
-                    throw new Error(ErrorMessages.PASSWORD_NOT_VALID);
-                } else{
-                    throw new Error(ErrorMessages.LOGIN_ERROR);
-                }
-            }
-
-            const resData = await response.json();
-            functions.logger.log(resData);
-        } catch (error) {
-            functions.logger.log(error)
-            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
-        }}
+                throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+            }}
 }
 
 export { AuthenticationService }

@@ -7,14 +7,18 @@ import { ErrorMessages } from "../constants/error.messages";
 import { ErrorCodes } from "../constants/error.codes";
 import httpStatus from "http-status";
 
-export const validateFirebaseIdToken = async (
+const validateFirebaseIdToken = async (
     req: Request<IAuth.IToken>,
     res: Response, 
     next: NextFunction,
     ) => {
+      console.log(req.path);
       if (req.path.startsWith("/v1/authentication")) {
         return next();
       }
+      // if (req.path.startsWith("/v1/location")) {
+      //   return next();
+      // }
       functions.logger.log("Check if request is authorized with Firebase ID token");
 
       const authorization = req.headers.authorization
@@ -32,19 +36,9 @@ export const validateFirebaseIdToken = async (
       return;
     }
   
-    let idToken: string;
-    if (authorization && authorization.startsWith("Bearer ")) {
-      functions.logger.log("Found 'Authorization' header");
-      // Read the ID Token from the Authorization header.
-      idToken = authorization.split("Bearer ")[1];
-    } else {
-      // No cookie
-      res.status(httpStatus.UNAUTHORIZED).json({
-        error: ErrorMessages.UNAUTHORIZED, 
-        code: ErrorCodes.INVALID_ID_TOKEN,
-      });
-      return;
-    }
+    functions.logger.log("Found 'Authorization' header");
+    // Read the ID Token from the Authorization header.
+    const idToken = authorization.split("Bearer ")[1];
   
     try {
       const decodedIdToken = await admin.auth().verifyIdToken(idToken);
@@ -68,3 +62,5 @@ export const validateFirebaseIdToken = async (
       return;
     }
   };
+
+export default validateFirebaseIdToken
