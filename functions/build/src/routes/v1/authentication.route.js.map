@@ -1,0 +1,5 @@
+<<<<<<< HEAD
+{"version":3,"file":"authentication.route.js","sourceRoot":"","sources":["../../../../src/routes/v1/authentication.route.ts"],"names":[],"mappings":";;;AAAA,mEAA8B;AAC9B,mFAA8C;AAC9C,0FAAsF;AACtF,2FAAuF;AAEvF,MAAM,MAAM,GAAG,iBAAO,CAAC,MAAM,EAAE,CAAC;AAChC,MAAM,CAAC,IAAI,CAAC,SAAS,EAAE,IAAA,kBAAQ,EAAC,oDAAwB,CAAC,UAAU,CAAC,EAAE,oDAAwB,CAAC,MAAM,CAAC,CAAA;AACtG,kBAAe,MAAM,CAAC"}
+=======
+{"version":3,"file":"authentication.route.js","sourceRoot":"","sources":["../../../../src/routes/v1/authentication.route.ts"],"names":[],"mappings":";;;AAAA,mEAA8B;AAE9B,MAAM,MAAM,GAAG,iBAAO,CAAC,MAAM,EAAE,CAAC;AAEhC,kBAAe,MAAM,CAAC"}
+>>>>>>> 3b703902ad58baefe357ba76da943e3e6cd1e8a5

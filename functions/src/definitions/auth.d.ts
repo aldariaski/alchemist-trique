@@ -6,9 +6,11 @@ declare namespace IAuth {
   }
 
   interface IToken {
+    pathId: string;
     token: IUserInformationData;
   }
 }
+
 
 declare namespace IAuthController {
   interface IPostSignUpRequest {

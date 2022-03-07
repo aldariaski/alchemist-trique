@@ -1,5 +1,6 @@
 stages:
   - test
+  - sonarqube
   - build
   - deploy
 
@@ -7,25 +8,34 @@ SonarScanner Analysis:
   image: 
     name: sonarsource/sonar-scanner-cli:4.7
     entrypoint: [""]
-  stage: test
+  stage: sonarqube
+  dependencies:
+    - coverage
   before_script:
     - apk update
     - apk add --no-cache nginx
     - apk add --update nodejs npm
     - cd functions
     - npm install
+    - npm run test
   script:
     - sonar-scanner
       -Dsonar.projectKey=$SONARQUBE_PROJECT_KEY
       -Dsonar.host.url=$SONARQUBE_HOST
       -Dsonar.login=$SONARQUBE_TOKEN
       -Dsonar.branch.name=$CI_COMMIT_REF_NAME
+      -Dsonar.tests=__tests__
+      -Dsonar.sources=src
+      -Dsonar.testExecutionReportPaths=test-report.xml
+      -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
   
 SonarScanner Analysis Merge Request:
   image:
     name: sonarsource/sonar-scanner-cli:4.7
     entrypoint: [""]
-  stage: test
+  stage: sonarqube
+  dependencies:
+    - coverage
   before_script:
     - apk update
     - apk add --no-cache nginx
@@ -59,6 +69,20 @@ eslint:
   script:
     - eslint src/**/*.ts
 
+coverage:
+  image: node:latest
+  stage: test
+  artifacts:
+    name: coverage
+    paths:
+      - $CI_PROJECT_DIR/coverage
+  coverage: '/Lines\s*:\s*(\d+.?\d*)%/'
+  before_script:
+    - cd functions
+    - npm install
+  script:
+    - npm run test
+
 build:
   image: andreysenov/firebase-tools:latest
   stage: build
@@ -73,7 +97,6 @@ build:
     - npm install
     - npm run build
 
-
 deploy_prod:
   image: andreysenov/firebase-tools:latest
   stage: deploy
@@ -87,7 +110,6 @@ deploy_prod:
     - firebase use $FIREBASE_APP_PROD --token $FIREBASE_TOKEN
     - firebase deploy --only functions -m "Pipeline $CI_PIPELINE_ID Build $CI_BUILD_ID" --token $FIREBASE_TOKEN
 
-
 deploy_stg:
   image: andreysenov/firebase-tools:latest
   stage: deploy
@@ -100,7 +122,6 @@ deploy_stg:
     - cd ..
     - firebase use $FIREBASE_APP_STG --token $FIREBASE_TOKEN
     - firebase deploy --only functions -m "Pipeline $CI_PIPELINE_ID Build $CI_BUILD_ID" --token $FIREBASE_TOKEN
-
 
 deploy_dev:
   image: andreysenov/firebase-tools:latest
