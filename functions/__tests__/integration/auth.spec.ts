@@ -168,10 +168,10 @@ describe("POST /v1/authentication/PAsignup", () => {
         jest.setTimeout(6000);
 
         const body = {
-            coname: "name",
+            name: "name",
             email: "email",
             password: "password",
-            cophoneNumber: "phoneNumber",
+            phoneNumber: "phoneNumber",
             province: "province",
             city: "city",
             provinceCode: "11",
@@ -180,7 +180,7 @@ describe("POST /v1/authentication/PAsignup", () => {
             npwp: "1101",
             pername: "name",
             peremail: "email",
-            perNumber: "phoneNumber",
+            perNumber: "phoneNumber"
         };
 
         await request(app)
@@ -193,10 +193,10 @@ describe("POST /v1/authentication/PAsignup", () => {
         jest.setTimeout(6000);
 
         const body = {
-            coname: "name",
+            name: "name",
             email: "email",
             password: "password",
-            cophoneNumber: "phoneNumber",
+            phoneNumber: "phoneNumber",
             province: "province",
             city: "city",
             provinceCode: "11",
@@ -218,10 +218,10 @@ describe("POST /v1/authentication/PAsignup", () => {
         jest.setTimeout(6000);
 
         const body = {
-            coname: "name",
+            name: "name",
             email: "email",
             password: "password",
-            cophoneNumber: "phoneNumber",
+            phoneNumber: "phoneNumber",
             province: "province",
             city: "city",
             provinceCode: "999999999",
@@ -250,10 +250,10 @@ describe("POST /v1/authentication/PAsignup failed", () => {
     it("responds with code 404", async () => {
 
         const body = {
-            coname: "name",
+            name: "name",
             email: "email",
             password: "password",
-            cophoneNumber: "phoneNumber",
+            phoneNumber: "phoneNumber",
             province: "province",
             city: "city",
             provinceCode: "among",

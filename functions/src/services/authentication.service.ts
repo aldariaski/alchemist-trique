@@ -62,10 +62,10 @@ const AuthenticationService = {
             })
 
             await admin.firestore().collection(FirestoreCollections.USERS).add({
-                coname: data.coname,
+                name: data.name,
                 email: data.email,
                 password: data.password,
-                cophoneNumber: data.cophoneNumber,
+                phoneNumber: data.phoneNumber,
                 province: data.province,
                 city: data.city,
                 provinceCode: data.provinceCode,

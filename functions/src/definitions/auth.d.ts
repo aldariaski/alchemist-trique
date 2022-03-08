@@ -24,10 +24,10 @@ declare namespace IAuthController {
     cityCode: string;
   }
   interface IPostPASignUpRequest {
-    coname: string;
+    name: string;
     email: string;
     password: string;
-    cophoneNumber: string;
+    phoneNumber: string;
     province: string;
     city: string;
     provinceCode: string;
