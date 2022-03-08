@@ -60,15 +60,5 @@
   "_moduleAliases": {
     "@server": "lib"
   },
-  "_moduleAliases": {
-    "@config": "build/config",
-    "@controllers": "build/controllers",
-    "@definitions": "build/definitions",
-    "@middlewares": "build/middlewares",
-    "@models": "build/models",
-    "@server": "build",
-    "@services": "build/services",
-    "@validations": "build/validations"
-  },
   "private": true
 }

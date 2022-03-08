@@ -1,5 +1,6 @@
 # Compiled JavaScript files
 lib
+build
 
 # TypeScript v1 declaration files
 typings/

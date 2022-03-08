@@ -56,7 +56,21 @@ const setupMockFirebaseAuthAndFirestoreFailed = admin => {
         }),
         configurable: true
     });
-};        
+};
+
+const setupMockFirebaseAuthGeneratePasswordResetLinkSuccess = admin => {
+    const auth = jest.fn();
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    generatePasswordResetLink: jest.fn()
+                }
+            })
+        }),
+        configurable: true
+    });
+};      
 
 describe("POST /v1/authentication/signup", () => {
     setupMockFirebaseAuthAndFirestoreSuccess(admin)
@@ -151,5 +165,25 @@ describe("POST /v1/authentication/signup failed", () => {
             .post("/v1/authentication/signup")
             .send(body)
             .expect(httpStatus.BAD_REQUEST);
+    });
+});
+
+describe("POST /v1/authentication/forgot-password failed", () => {
+
+    beforeAll(() => {
+        setupMockFirebaseAuthGeneratePasswordResetLinkSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 200", async () => {
+
+        const body = {
+            email: "email"
+        };
+
+        await request(app)
+            .post("/v1/authentication/forgot-password")
+            .send(body)
+            .expect(httpStatus.OK);
     });
 });
