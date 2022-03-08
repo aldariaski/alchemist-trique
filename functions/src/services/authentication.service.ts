@@ -1,11 +1,13 @@
-import axios, { AxiosResponse } from "axios";
 import httpStatus from "http-status";
 import { ApiError } from "../commons";
-import config from "../config/config";
 import { IAuthController } from "../definitions";
+import * as admin from "firebase-admin"
+import * as functions from "firebase-functions"
 import { FirestoreCollections } from "@server/constants/firestore.collections";
-import * as admin from "firebase-admin";
+import { LocationService } from "./location.service";
+import axios, { AxiosResponse } from "axios";
 import { ErrorMessages } from "@server/constants/error.messages";
+import config from "../config/config";
 
 const axiosInstance = axios.create({
     headers: {
@@ -14,16 +16,24 @@ const axiosInstance = axios.create({
 })
 
 const AuthenticationService = {
-    signUp: async(
+    signUp: async (
         data: IAuthController.IPostSignUpRequest) => {
         try {
-            await axiosInstance.post(
-                `https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${
-                    config.FIREBASE_SERVICE_API_KEY}`,
-                    {
-                        email: data.email,
-                        password: data.password
-                    })
+            const city = await LocationService.getCityById(data.cityCode);
+            if (city.length === 0) {
+                throw new ApiError(httpStatus.BAD_REQUEST, "Cant find with that cityCode", true);
+            }
+
+            const province = await LocationService.getProvinceById(data.provinceCode);
+            if (province.length === 0) {
+                throw new ApiError(httpStatus.BAD_REQUEST, "Cant find with that provinceCode", true);
+            }
+
+            admin.auth().createUser({
+                email: data.email,
+                password: data.password,
+                emailVerified: false
+            })
 
             await admin.firestore().collection(FirestoreCollections.USERS).add({
                 name: data.name,
@@ -35,7 +45,7 @@ const AuthenticationService = {
             })
             return
         } catch (error) {
-            console.log(error)
+            functions.logger.log(error)
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }},
         signIn: async(

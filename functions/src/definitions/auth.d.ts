@@ -4,12 +4,13 @@ declare namespace IAuth {
       displayName: string | undefined;
       email: string | undefined;
     }
-  
-    interface IToken {
-      pathId: string;
-      token: IUserInformationData;
-    }
+
+  interface IToken {
+    pathId: string;
+    token: IUserInformationData;
+  }
 }
+
 
 declare namespace IAuthController {
   interface IPostSignUpRequest {
@@ -19,6 +20,8 @@ declare namespace IAuthController {
     phoneNumber: string;
     province: string;
     city: string;
+    provinceCode: string;
+    cityCode: string;
   }
   interface IPostSignInRequest {
     email: string;

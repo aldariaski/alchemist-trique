@@ -8,7 +8,9 @@ const AuthenticationValidation = {
             password: string.required().max(20),
             phoneNumber: string.required().max(20),
             province: string.required().max(20),
-            city: string.required().max(20)
+            city: string.required().max(20),
+            provinceCode: string.required().max(10),
+            cityCode: string.required().max(10),
         })
     },
     postSignIn: {
