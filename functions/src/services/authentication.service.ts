@@ -3,7 +3,7 @@ import { ApiError } from "../commons";
 import { IAuthController } from "../definitions";
 import * as admin from "firebase-admin"
 import * as functions from "firebase-functions"
-import { FirestoreCollections } from "@server/constants/firestore.collections";
+import { FirestoreCollections } from "../constants/firestore.collections";
 import { LocationService } from "./location.service";
 import axios, { AxiosResponse } from "axios";
 import { ErrorMessages } from "@server/constants/error.messages";

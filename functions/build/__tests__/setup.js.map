@@ -1,9 +1,1 @@
-<<<<<<< HEAD
-{"version":3,"file":"setup.js","sourceRoot":"","sources":["../../__tests__/setup.ts"],"names":[],"mappings":";;;AAAA,mEAAwC;AACxC,KAAK,CAAC,aAAa,EAAE,CAAC"}
-=======
-<<<<<<< HEAD
 {"version":3,"file":"setup.js","sourceRoot":"","sources":["../../__tests__/setup.ts"],"names":[],"mappings":";;;AAAA,mDAAmD;AACnD,mEAAwC;AACxC,KAAK,CAAC,aAAa,EAAE,CAAC;AACtB,SAAS,CAAC,GAAS,EAAE;IACjB,wBAAwB;AAC5B,CAAC,CAAA,CAAC,CAAC;AAEH,UAAU,CAAC,GAAS,EAAE;IAClB,kCAAkC;IAClC,+DAA+D;IAC/D,sDAAsD;IACtD,sCAAsC;IACtC,kCAAkC;IAGlC,gCAAgC;IAChC,qDAAqD;IACrD,0FAA0F;AAC9F,CAAC,CAAA,CAAC,CAAC"}
-=======
-{"version":3,"file":"setup.js","sourceRoot":"","sources":["../../__tests__/setup.ts"],"names":[],"mappings":";;;AAAA,mEAAwC;AACxC,KAAK,CAAC,aAAa,EAAE,CAAC"}
->>>>>>> 3b703902ad58baefe357ba76da943e3e6cd1e8a5
->>>>>>> 09749f2dd0357176cacefa406ed97f8e3515cdfc
