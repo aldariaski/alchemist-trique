@@ -153,3 +153,65 @@ describe("POST /v1/authentication/signup failed", () => {
             .expect(httpStatus.BAD_REQUEST);
     });
 });
+
+
+describe("POST /v1/authentication/signin", () => {
+    setupMockFirebaseAuthAndFirestoreSuccess(admin)
+    admin.initializeApp()
+    it("responds with code 400", async () => {
+        await request(app)
+            .post("/v1/authentication/signin")
+            .expect(httpStatus.BAD_REQUEST);
+    });
+
+    it("responds with code 201", async () => {
+
+        jest.setTimeout(6000);
+
+        const body = {
+            email: "email",
+            name: "name",
+            password: "password",
+            phoneNumber: "phoneNumber",
+            province: "province",
+            city: "city",
+            provinceCode: "11",
+            cityCode: "1101"
+        };
+
+        await request(app)
+            .post("/v1/authentication/signup")
+            .send(body)
+            .expect(httpStatus.CREATED);
+        
+        const bodyLogin = {
+            email: "email",
+            password: "password"
+        };
+        await request(app)
+            .post("/v1/authentication/signin")
+            .send(bodyLogin)
+            .expect(httpStatus[201]);
+    });
+});
+
+describe("POST /v1/authentication/signin failed", () => {
+
+    beforeAll(() => {
+        setupMockFirebaseAuthAndFirestoreFailed(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 404", async () => {
+
+        const body = {
+            email: "email",
+            password: "password"
+        };
+
+        await request(app)
+            .post("/v1/authentication/signin")
+            .send(body)
+            .expect(httpStatus.BAD_REQUEST);
+    });
+});
