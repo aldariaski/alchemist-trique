@@ -25,7 +25,7 @@ declare namespace IAuthController {
   }
   interface IPostPASignUpRequest {
     coname: string;
-    coemail: string;
+    email: string;
     password: string;
     cophoneNumber: string;
     province: string;

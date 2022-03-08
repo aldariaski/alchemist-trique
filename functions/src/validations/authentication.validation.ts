@@ -17,7 +17,7 @@ const AuthenticationValidation = {
     postPASignUp: {
         body: object({
             coname: string.required().max(30),
-            coemail: string.required().max(50),
+            email: string.required().max(50),
             password: string.required().max(20),
             cophoneNumber: string.required().max(20),
             province: string.required().max(20),

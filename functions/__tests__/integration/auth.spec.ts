@@ -169,7 +169,7 @@ describe("POST /v1/authentication/PAsignup", () => {
 
         const body = {
             coname: "name",
-            coemail: "email",
+            email: "email",
             password: "password",
             cophoneNumber: "phoneNumber",
             province: "province",
@@ -194,7 +194,7 @@ describe("POST /v1/authentication/PAsignup", () => {
 
         const body = {
             coname: "name",
-            coemail: "email",
+            email: "email",
             password: "password",
             cophoneNumber: "phoneNumber",
             province: "province",
@@ -219,7 +219,7 @@ describe("POST /v1/authentication/PAsignup", () => {
 
         const body = {
             coname: "name",
-            coemail: "email",
+            email: "email",
             password: "password",
             cophoneNumber: "phoneNumber",
             province: "province",
@@ -251,7 +251,7 @@ describe("POST /v1/authentication/PAsignup failed", () => {
 
         const body = {
             coname: "name",
-            coemail: "email",
+            email: "email",
             password: "password",
             cophoneNumber: "phoneNumber",
             province: "province",

@@ -56,14 +56,14 @@ const AuthenticationService = {
             }
 
             admin.auth().createUser({
-                email: data.coemail,
+                email: data.email,
                 password: data.password,
                 emailVerified: false
             })
 
             await admin.firestore().collection(FirestoreCollections.USERS).add({
                 coname: data.coname,
-                coemail: data.coemail,
+                email: data.email,
                 password: data.password,
                 cophoneNumber: data.cophoneNumber,
                 province: data.province,
