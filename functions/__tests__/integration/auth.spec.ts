@@ -2,6 +2,7 @@ import app from "@server/app"
 import request from "supertest"
 import httpStatus from "http-status"
 import * as admin from "firebase-admin";
+import { ApiError } from "@server/commons";
 // import * as functions from "firebase-functions";
 jest.mock("firebase-admin")
 jest.mock("firebase-functions")
@@ -70,7 +71,23 @@ const setupMockFirebaseAuthGeneratePasswordResetLinkSuccess = admin => {
         }),
         configurable: true
     });
-};      
+};
+
+const setupMockFirebaseAuthGeneratePasswordResetLinkError = admin => {
+    const auth = jest.fn();
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    generatePasswordResetLink: jest.fn(() => {
+                        throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+                    })
+                }
+            })
+        }),
+        configurable: true
+    });
+};   
 
 describe("POST /v1/authentication/signup", () => {
     setupMockFirebaseAuthAndFirestoreSuccess(admin)
@@ -168,7 +185,7 @@ describe("POST /v1/authentication/signup failed", () => {
     });
 });
 
-describe("POST /v1/authentication/forgot-password failed", () => {
+describe("POST /v1/authentication/forgot-password success", () => {
 
     beforeAll(() => {
         setupMockFirebaseAuthGeneratePasswordResetLinkSuccess(admin)
@@ -178,12 +195,32 @@ describe("POST /v1/authentication/forgot-password failed", () => {
     it("responds with code 200", async () => {
 
         const body = {
-            email: "email"
+            email: "evan1001t@gmail.com"
         };
 
         await request(app)
             .post("/v1/authentication/forgot-password")
             .send(body)
             .expect(httpStatus.OK);
+    });setupMockFirebaseAuthGeneratePasswordResetLinkError
+});
+
+describe("POST /v1/authentication/forgot-password failed", () => {
+
+    beforeAll(() => {
+        setupMockFirebaseAuthGeneratePasswordResetLinkError(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 400", async () => {
+
+        const body = {
+            email: "email"
+        };
+
+        await request(app)
+            .post("/v1/authentication/forgot-password")
+            .send(body)
+            .expect(httpStatus.BAD_REQUEST);
     });
 });

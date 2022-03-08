@@ -40,6 +40,17 @@ const AuthenticationService = {
             functions.logger.log(error)
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
+    },
+    forgotPassword: async (
+        data: IAuthController.IPostForgotPasswordRequest
+    ) => {
+        try {
+            const url = await admin.auth().generatePasswordResetLink(data.email)
+            return url;
+        } catch (error) {
+            functions.logger.log(error)
+            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+        }
     }
 }
 

@@ -12,7 +12,13 @@ const AuthenticationValidation = {
             provinceCode: string.required().max(10),
             cityCode: string.required().max(10),
         })
+    },
+
+    postForgotPassword: {
+        body: object({
+            email: string.required()
+        })
     }
 }
 
-export {AuthenticationValidation}
+export { AuthenticationValidation }

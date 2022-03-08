@@ -1,46 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
   <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\app.spec.ts">
-    <testCase name="GET / responds with code 200" duration="45"/>
-    <testCase name="GET /test responds with code 401" duration="27"/>
-    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="23"/>
-  </file>
-  <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\auth.spec.ts">
-    <testCase name="POST /v1/authentication/signup responds with code 400" duration="105"/>
-    <testCase name="POST /v1/authentication/signup responds with code 201" duration="67"/>
-    <testCase name="POST /v1/authentication/signup responds with code 404, Bad cityCode" duration="67"/>
-    <testCase name="POST /v1/authentication/signup responds with code 404, Bad provinceCode" duration="61"/>
-    <testCase name="POST /v1/authentication/signup failed responds with code 404" duration="47"/>
-    <testCase name="POST /v1/authentication/forgot-password failed responds with code 200" duration="53">
-      <failure message="Error: expected 200 &quot;OK&quot;, got 404 &quot;Not Found&quot;"><![CDATA[Error: expected 200 "OK", got 404 "Not Found"
-    at C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\auth.spec.ts:187:14
-    at Generator.next (<anonymous>)
-    at C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\node_modules\tslib\tslib.js:117:75
-    at new Promise (<anonymous>)
-    at __awaiter (C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\node_modules\tslib\tslib.js:113:16)
-    at Object.<anonymous> (C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\auth.spec.ts:178:45)
-    at Promise.then.completed (C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\node_modules\jest-circus\build\utils.js:391:28)
-    at new Promise (<anonymous>)
-----
-    at Test._assertStatus (C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\node_modules\supertest\lib\test.js:252:14)
-    at C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\node_modules\supertest\lib\test.js:306:17
-    at Test._assertFunction (C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\node_modules\supertest\lib\test.js:285:13)
-    at Test.assert (C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\node_modules\supertest\lib\test.js:164:23)
-    at Server.localAssert (C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\node_modules\supertest\lib\test.js:120:14)
-    at Object.onceWrapper (node:events:509:28)
-    at Server.emit (node:events:390:28)
-    at emitCloseNT (node:net:1681:8)
-    at processTicksAndRejections (node:internal/process/task_queues:82:21)]]></failure>
-    </testCase>
+    <testCase name="GET / responds with code 200" duration="48"/>
+    <testCase name="GET /test responds with code 401" duration="23"/>
+    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="36"/>
   </file>
   <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\location.spec.ts">
-    <testCase name="GET /v1/location/province responds with code 200" duration="73"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="42"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="28"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="79"/>
-    <testCase name="GET /v1/location/city responds with code 200" duration="108"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="67"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="39"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 401" duration="36"/>
+    <testCase name="GET /v1/location/province responds with code 200" duration="74"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="33"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="10"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="77"/>
+    <testCase name="GET /v1/location/city responds with code 200" duration="64"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="44"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="33"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 401" duration="47"/>
+  </file>
+  <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\auth.spec.ts">
+    <testCase name="POST /v1/authentication/signup responds with code 400" duration="113"/>
+    <testCase name="POST /v1/authentication/signup responds with code 201" duration="50"/>
+    <testCase name="POST /v1/authentication/signup responds with code 404, Bad cityCode" duration="66"/>
+    <testCase name="POST /v1/authentication/signup responds with code 404, Bad provinceCode" duration="42"/>
+    <testCase name="POST /v1/authentication/signup failed responds with code 404" duration="37"/>
+    <testCase name="POST /v1/authentication/forgot-password success responds with code 200" duration="18"/>
+    <testCase name="POST /v1/authentication/forgot-password failed responds with code 400" duration="12"/>
   </file>
 </testExecutions>

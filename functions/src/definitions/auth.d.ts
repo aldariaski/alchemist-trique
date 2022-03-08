@@ -23,6 +23,10 @@ declare namespace IAuthController {
     provinceCode: string;
     cityCode: string;
   }
+
+  interface IPostForgotPasswordRequest {
+    email: string;
+  }
 }
 
 export { IAuth, IAuthController };
