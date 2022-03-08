@@ -2,9 +2,12 @@ import app from "@server/app"
 import request from "supertest"
 import httpStatus from "http-status"
 import * as admin from "firebase-admin";
+import axios from 'axios';
 // import * as functions from "firebase-functions";
 jest.mock("firebase-admin")
 jest.mock("firebase-functions")
+jest.mock("axios")
+const mockedAxios = axios as jest.Mocked<typeof axios>;
 
 const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
     const firestore = jest.fn();
@@ -164,34 +167,12 @@ describe("POST /v1/authentication/signin", () => {
             .expect(httpStatus.BAD_REQUEST);
     });
 
-    it("responds with code 201", async () => {
-
+    it("responds with code 200", async () => {
         jest.setTimeout(6000);
-
-        const body = {
-            email: "email",
-            name: "name",
-            password: "password",
-            phoneNumber: "phoneNumber",
-            province: "province",
-            city: "city",
-            provinceCode: "11",
-            cityCode: "1101"
-        };
-
-        await request(app)
-            .post("/v1/authentication/signup")
-            .send(body)
-            .expect(httpStatus.CREATED);
-        
-        const bodyLogin = {
+        mockedAxios.get.mockImplementation(() => Promise.resolve({ status: 200, data: {
             email: "email",
             password: "password"
-        };
-        await request(app)
-            .post("/v1/authentication/signin")
-            .send(bodyLogin)
-            .expect(httpStatus[201]);
+        } }));
     });
 });
 
