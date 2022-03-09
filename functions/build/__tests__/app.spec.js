@@ -1,0 +1,28 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+const tslib_1 = require("tslib");
+const app_1 = (0, tslib_1.__importDefault)(require("@server/app"));
+const supertest_1 = (0, tslib_1.__importDefault)(require("supertest"));
+const http_status_1 = (0, tslib_1.__importDefault)(require("http-status"));
+describe("GET /", () => {
+    it("responds with code 200", () => (0, tslib_1.__awaiter)(void 0, void 0, void 0, function* () {
+        yield (0, supertest_1.default)(app_1.default)
+            .get("/")
+            .expect(http_status_1.default.OK);
+    }));
+});
+describe("GET /test", () => {
+    it("responds with code 401", () => (0, tslib_1.__awaiter)(void 0, void 0, void 0, function* () {
+        yield (0, supertest_1.default)(app_1.default)
+            .get("/test")
+            .expect(http_status_1.default.UNAUTHORIZED);
+    }));
+});
+describe("GET /v1/authentication/notfound", () => {
+    it("responds with code 404", () => (0, tslib_1.__awaiter)(void 0, void 0, void 0, function* () {
+        yield (0, supertest_1.default)(app_1.default)
+            .get("/v1/authentication/notfound")
+            .expect(http_status_1.default.NOT_FOUND);
+    }));
+});
+//# sourceMappingURL=app.spec.js.map

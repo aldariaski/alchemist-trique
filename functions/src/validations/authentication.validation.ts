@@ -12,6 +12,12 @@ const AuthenticationValidation = {
             provinceCode: string.required().max(10),
             cityCode: string.required().max(10),
         })
+    },
+    postSignIn: {
+        body: object({
+            email: string.required().max(50),
+            password: string.required().max(20)
+        })
     }
 }
 
