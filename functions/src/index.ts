@@ -1,11 +1,6 @@
 import * as functions from "firebase-functions";
 import * as admin from "firebase-admin";
-import express, { Application } from "express";
 import config from "./config/config";
-import helmet from "helmet";
-import cors from "cors";
-import xss from "xss-clean";
-import compression from "compression";
 
 const projectId = process.env.GCLOUD_PROJECT
 functions.logger.log("projectId", projectId)
@@ -27,29 +22,5 @@ if (isDevelopment) {
 
 admin.initializeApp(firebaseConfig);
 
-const app: Application = express();
-
-// secure request headers
-app.use(helmet());
-
-// parse json request body
-app.use(express.json());
-
-// parse urlencoded request body
-app.use(express.urlencoded({ extended: true }));
-
-// sanitize request data,
-app.use(xss());
-
-// gzip compression
-app.use(compression());
-
-// enable cors
-app.use(cors({origin: true}))
-
-// root
-app.get("/", (_, res) => {
-    res.send(`Welcome to Trique Zeus Service (${isDevelopment ? "Development" : isStaging ? "Staging" : isProduction ? "Production" : "Local"} playground)`);
-});
-
+import app from "./app";
 exports.api = functions.https.onRequest(app)

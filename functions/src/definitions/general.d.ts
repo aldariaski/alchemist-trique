@@ -1,0 +1,52 @@
+declare namespace IGeneral {
+    type UnixTimestamp = number;
+  
+    interface IPath {
+      pathId: string
+    }
+
+    interface IPagination {
+      page?: number;
+      limit?: number;
+    }
+  
+    interface IUserInformation {
+      uid: string;
+      email?: string;
+      name?: string;
+    }
+  
+    interface ICreated {
+      createdAt: UnixTimestamp;
+      createdBy: IUserInformation;
+    }
+  
+    interface IUpdated {
+      updatedAt?: UnixTimestamp;
+      updatedBy?: IUserInformation;
+    }
+  
+    interface IDeleted {
+      deletedAt?: UnixTimestamp;
+      deletedBy?: IUserInformation;
+    }
+  
+    interface IList<T> {
+      totalFilteredData: number;
+      items: T[];
+    }
+  
+    interface IIdParam {
+      id: string;
+    }
+  
+    interface IFormattedIdParam {
+      formattedId: string;
+    }
+  
+    interface ICountAggregateResult {
+      count: number;
+    }
+  }
+  
+  export { IGeneral };

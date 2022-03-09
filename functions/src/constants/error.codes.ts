@@ -1,0 +1,5 @@
+export const ErrorCodes = {
+    UNAUTHORIZED: "UNAUTHORIZED",
+    INVALID_ID_TOKEN: "INVALID_ID_TOKEN",
+    ID_TOKEN_VERIFY_ERROR: "ID_TOKEN_VERIFY_ERROR",
+} as const
