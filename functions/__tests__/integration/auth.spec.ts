@@ -3,6 +3,7 @@ import request from "supertest"
 import httpStatus from "http-status"
 import * as admin from "firebase-admin";
 import { ApiError } from "@server/commons";
+import axios from "axios";
 // import * as functions from "firebase-functions";
 jest.mock("firebase-admin")
 jest.mock("firebase-functions")
@@ -87,7 +88,21 @@ const setupMockFirebaseAuthGeneratePasswordResetLinkError = admin => {
         }),
         configurable: true
     });
-};   
+};
+
+const setupMockAxiosSuccess = axios => {
+    const auth = jest.fn();
+    Object.defineProperty(axios, "get", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    generatePasswordResetLink: jest.fn()
+                }
+            })
+        }),
+        configurable: true
+    });
+};
 
 describe("POST /v1/authentication/signup", () => {
     setupMockFirebaseAuthAndFirestoreSuccess(admin)

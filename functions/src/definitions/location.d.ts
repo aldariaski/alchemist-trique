@@ -13,4 +13,8 @@ declare namespace ILocationController {
     interface IGetLocationRequest {
         code?: string,
     }
+
+    interface IGetLocationParamRequest {
+        parentCode?: string,
+    }
 }

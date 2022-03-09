@@ -20,10 +20,12 @@ const AuthenticationService = {
                 throw new ApiError(httpStatus.BAD_REQUEST, "Cant find with that provinceCode", true);
             }
 
-            admin.auth().createUser({
+            await admin.auth().createUser({
                 email: data.email,
                 password: data.password,
                 emailVerified: false
+            }).catch((error) => {
+                throw new ApiError(httpStatus.BAD_REQUEST, error.message, true)
             })
 
             await admin.firestore().collection(FirestoreCollections.USERS).add({
@@ -38,6 +40,9 @@ const AuthenticationService = {
         }
         catch (error) {
             functions.logger.log(error)
+            if (error instanceof ApiError) {
+                throw new ApiError(httpStatus.BAD_REQUEST, error.message, true)
+            }
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
     },
