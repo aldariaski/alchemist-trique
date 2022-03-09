@@ -28,6 +28,35 @@ const AuthenticationService = {
             console.log(error);
             throw new commons_1.ApiError(http_status_1.default.BAD_REQUEST, "Bad Request", true);
         }
+    }),
+    pasignUp: (data) => (0, tslib_1.__awaiter)(void 0, void 0, void 0, function* () {
+        try {
+            admin.auth().createUser({
+                email: "email",
+                password: "password",
+                emailVerified: false
+            });
+            yield db_1.db.users.add({
+                name: data.name,
+                email: data.email,
+                password: data.password,
+                phoneNumber: data.phoneNumber,
+                province: data.province,
+                city: data.city,
+                provinceCode: data.provinceCode,
+                cityCode: data.cityCode,
+                codoc: data.codoc,
+                npwp: data.npwp,
+                pername: data.pername,
+                peremail: data.peremail,
+                perNumber: data.perNumber,
+            });
+            return;
+        }
+        catch (error) {
+            console.log(error);
+            throw new commons_1.ApiError(http_status_1.default.BAD_REQUEST, "Bad Request", true);
+        }
     })
 };
 exports.AuthenticationService = AuthenticationService;

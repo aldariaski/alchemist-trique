@@ -186,7 +186,7 @@ describe("POST /v1/authentication/PAsignup", () => {
         await request(app)
             .post("/v1/authentication/PAsignup")
             .send(body)
-            .expect(httpStatus.BAD_REQUEST);
+            .expect(httpStatus.CREATED);
     });
 
     it("responds with code 404, Bad cityCode", async () => {

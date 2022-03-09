@@ -1,7 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 const tslib_1 = require("tslib");
-<<<<<<< HEAD
 // import functions from 'firebase-functions-test';
 const admin = (0, tslib_1.__importStar)(require("firebase-admin"));
 admin.initializeApp();
@@ -18,8 +17,4 @@ beforeEach(() => (0, tslib_1.__awaiter)(void 0, void 0, void 0, function* () {
     // testEnv.mockConfig({ someapi: { key: 'abc123' }});
     // Now we can require index.js and save the exports inside a namespace called myFunctions.
 }));
-=======
-const admin = (0, tslib_1.__importStar)(require("firebase-admin"));
-admin.initializeApp();
->>>>>>> 3b703902ad58baefe357ba76da943e3e6cd1e8a5
 //# sourceMappingURL=setup.js.map
