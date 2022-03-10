@@ -1,50 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
   <file path="C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\app.spec.ts">
-    <testCase name="GET / responds with code 200" duration="76"/>
-    <testCase name="GET /test responds with code 401" duration="60"/>
-    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="83"/>
-  </file>
-  <file path="C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\auth.spec.ts">
-    <testCase name="POST /v1/authentication/signup responds with code 400" duration="184"/>
-    <testCase name="POST /v1/authentication/signup responds with code 201" duration="152"/>
-    <testCase name="POST /v1/authentication/signup responds with code 404, Bad cityCode" duration="51"/>
-    <testCase name="POST /v1/authentication/signup responds with code 404, Bad provinceCode" duration="48"/>
-    <testCase name="POST /v1/authentication/signup failed responds with code 404" duration="62"/>
-    <testCase name="POST /v1/authentication/PAsignup responds with code 400" duration="53"/>
-    <testCase name="POST /v1/authentication/PAsignup responds with code 201" duration="72">
-      <failure message="Error: expected 201 &quot;Created&quot;, got 400 &quot;Bad Request&quot;"><![CDATA[Error: expected 201 "Created", got 400 "Bad Request"
-    at C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\auth.spec.ts:189:14
-    at Generator.next (<anonymous>)
-    at C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\tslib\tslib.js:117:75
-    at new Promise (<anonymous>)
-    at __awaiter (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\tslib\tslib.js:113:16)
-    at Object.<anonymous> (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\auth.spec.ts:166:45)
-    at Promise.then.completed (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\jest-circus\build\utils.js:391:28)
-    at new Promise (<anonymous>)
-----
-    at Test._assertStatus (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:252:14)
-    at C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:306:17
-    at Test._assertFunction (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:285:13)
-    at Test.assert (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:164:23)
-    at Server.localAssert (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:120:14)
-    at Object.onceWrapper (node:events:509:28)
-    at Server.emit (node:events:390:28)
-    at emitCloseNT (node:net:1681:8)
-    at processTicksAndRejections (node:internal/process/task_queues:82:21)]]></failure>
-    </testCase>
-    <testCase name="POST /v1/authentication/PAsignup responds with code 404, Bad cityCode" duration="53"/>
-    <testCase name="POST /v1/authentication/PAsignup responds with code 404, Bad provinceCode" duration="43"/>
-    <testCase name="POST /v1/authentication/PAsignup failed responds with code 404" duration="17"/>
+    <testCase name="GET / responds with code 200" duration="61"/>
+    <testCase name="GET /test responds with code 401" duration="58"/>
+    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="97"/>
   </file>
   <file path="C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\location.spec.ts">
-    <testCase name="GET /v1/location/province responds with code 200" duration="118"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="85"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="79"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="244"/>
-    <testCase name="GET /v1/location/city responds with code 200" duration="145"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="46"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="26"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 401" duration="31"/>
+    <testCase name="GET /v1/location/province responds with code 200" duration="129"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="74"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="78"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="212"/>
+    <testCase name="GET /v1/location/city responds with code 200" duration="132"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="102"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="17"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 401" duration="33"/>
+  </file>
+  <file path="C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\PAauth.spec.ts">
+    <testCase name="POST /v1/authentication/PAsignup responds with code 400" duration="172"/>
+    <testCase name="POST /v1/authentication/PAsignup responds with code 201" duration="143"/>
+    <testCase name="POST /v1/authentication/PAsignup responds with code 404, Bad cityCode" duration="43"/>
+    <testCase name="POST /v1/authentication/PAsignup responds with code 404, Bad provinceCode" duration="37"/>
+    <testCase name="POST /v1/authentication/PAsignup failed responds with code 404" duration="45"/>
+  </file>
+  <file path="C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\auth.spec.ts">
+    <testCase name="POST /v1/authentication/signup responds with code 400" duration="177"/>
+    <testCase name="POST /v1/authentication/signup responds with code 201" duration="146"/>
+    <testCase name="POST /v1/authentication/signup responds with code 404, Bad cityCode" duration="43"/>
+    <testCase name="POST /v1/authentication/signup responds with code 404, Bad provinceCode" duration="38"/>
+    <testCase name="POST /v1/authentication/signup failed responds with code 404" duration="32"/>
   </file>
 </testExecutions>

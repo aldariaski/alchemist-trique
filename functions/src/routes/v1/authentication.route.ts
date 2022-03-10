@@ -4,7 +4,7 @@ import { AuthenticationController } from "../../controllers/authentication.contr
 import { AuthenticationValidation } from "../../validations/authentication.validation";
 
 const router = express.Router();
-router.post("/signup", validate(AuthenticationValidation.postSignUp), AuthenticationController.signUp)
-router.post("/PAsignup", validate(AuthenticationValidation.postPASignUp), AuthenticationController.pasignUp)
+router.post("/signup", validate(AuthenticationValidation.postSignUp), AuthenticationController.signUp);
+router.post("/PAsignup", validate(AuthenticationValidation.postPASignUp), AuthenticationController.pasignUp);
 export default router;
 
