@@ -30,6 +30,12 @@ const AuthenticationValidation = {
             peremail: string.required().max(50),
             perNumber: string.required().max(20),
         })
+    },
+    postSignIn: {
+        body: object({
+            email: string.required().max(50),
+            password: string.required().max(20)
+        })
     }
 }
 

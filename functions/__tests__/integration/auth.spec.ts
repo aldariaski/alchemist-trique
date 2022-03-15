@@ -2,9 +2,12 @@ import app from "@server/app"
 import request from "supertest"
 import httpStatus from "http-status"
 import * as admin from "firebase-admin";
+import axios from 'axios';
 // import * as functions from "firebase-functions";
 jest.mock("firebase-admin")
 jest.mock("firebase-functions")
+jest.mock("axios")
+const mockedAxios = axios as jest.Mocked<typeof axios>;
 
 const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
     const firestore = jest.fn();
@@ -149,6 +152,46 @@ describe("POST /v1/authentication/signup failed", () => {
 
         await request(app)
             .post("/v1/authentication/signup")
+            .send(body)
+            .expect(httpStatus.BAD_REQUEST);
+    });
+});
+
+
+describe("POST /v1/authentication/signin", () => {
+    setupMockFirebaseAuthAndFirestoreSuccess(admin)
+    admin.initializeApp()
+    it("responds with code 400", async () => {
+        await request(app)
+            .post("/v1/authentication/signin")
+            .expect(httpStatus.BAD_REQUEST);
+    });
+
+    it("responds with code 200", async () => {
+        jest.setTimeout(6000);
+        mockedAxios.get.mockImplementation(() => Promise.resolve({ status: 200, data: {
+                email: "email",
+                password: "password"
+            } }));
+    });
+});
+
+describe("POST /v1/authentication/signin failed", () => {
+
+    beforeAll(() => {
+        setupMockFirebaseAuthAndFirestoreFailed(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 404", async () => {
+
+        const body = {
+            email: "email",
+            password: "password"
+        };
+
+        await request(app)
+            .post("/v1/authentication/signin")
             .send(body)
             .expect(httpStatus.BAD_REQUEST);
     });

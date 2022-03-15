@@ -5,6 +5,7 @@ const app_1 = (0, tslib_1.__importDefault)(require("@server/app"));
 const supertest_1 = (0, tslib_1.__importDefault)(require("supertest"));
 const http_status_1 = (0, tslib_1.__importDefault)(require("http-status"));
 <<<<<<< HEAD
+<<<<<<< HEAD
 // import sinon from 'sinon'
 // import functions from 'firebase-functions-test';
 // import * as admin from 'firebase-admin';
@@ -32,6 +33,8 @@ it('responds with code 404', () => (0, tslib_1.__awaiter)(void 0, void 0, void 0
 }));
 // });
 =======
+=======
+>>>>>>> ef3c317b3026d7a75da57342fcca12270440ece5
 describe("GET /", () => {
     it("responds with code 200", () => (0, tslib_1.__awaiter)(void 0, void 0, void 0, function* () {
         yield (0, supertest_1.default)(app_1.default)
@@ -53,5 +56,8 @@ describe("GET /v1/authentication/notfound", () => {
             .expect(http_status_1.default.NOT_FOUND);
     }));
 });
+<<<<<<< HEAD
 >>>>>>> 3b703902ad58baefe357ba76da943e3e6cd1e8a5
+=======
+>>>>>>> ef3c317b3026d7a75da57342fcca12270440ece5
 //# sourceMappingURL=app.spec.js.map

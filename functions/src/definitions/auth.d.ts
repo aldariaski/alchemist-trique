@@ -23,6 +23,7 @@ declare namespace IAuthController {
     provinceCode: string;
     cityCode: string;
   }
+
   interface IPostPASignUpRequest {
     name: string;
     email: string;
@@ -37,6 +38,10 @@ declare namespace IAuthController {
     pername: string;
     peremail: string;
     perNumber: string;
+  }
+  interface IPostSignInRequest {
+    email: string;
+    password: string;
   }
 }
 
