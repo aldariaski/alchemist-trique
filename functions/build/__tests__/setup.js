@@ -17,6 +17,9 @@ beforeEach(() => (0, tslib_1.__awaiter)(void 0, void 0, void 0, function* () {
     // testEnv.mockConfig({ someapi: { key: 'abc123' }});
     // Now we can require index.js and save the exports inside a namespace called myFunctions.
 }));
+<<<<<<< HEAD
 const admin = (0, tslib_1.__importStar)(require("firebase-admin"));
 admin.initializeApp();
+=======
+>>>>>>> feature/PBI-10_registrasi_pembuka_antrian_api
 //# sourceMappingURL=setup.js.map

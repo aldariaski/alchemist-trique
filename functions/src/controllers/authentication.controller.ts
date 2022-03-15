@@ -15,7 +15,29 @@ const AuthenticationController = {
                 res.status(httpStatus.CREATED).json(Http.response(true, "Successfully sign up", null));
         } catch (error) {
             next(error)
-        }}
+        }},
+    pasignUp: async(
+        req: Request<null, null, IAuthController.IPostPASignUpRequest>,
+        res: Response,
+        next: NextFunction
+    ) => {
+        try {
+            await AuthenticationService.pasignUp(req.body)
+            res.status(httpStatus.CREATED).json(Http.response(true, "Successfully sign up", null));
+        } catch (error) {
+            console.log(error)
+            next(error)
+        }},
+    signIn: async(
+        req: Request<null, null, IAuthController.IPostSignInRequest>, 
+        res: Response,
+        next: NextFunction,
+        ) => {try {
+            await AuthenticationService.signIn(req.body)
+            res.status(httpStatus.CREATED).json(Http.response(true, "Successfully sign in", null));
+        } catch (error) {
+            next(error)
+        }},
 }
 
 export { AuthenticationController }

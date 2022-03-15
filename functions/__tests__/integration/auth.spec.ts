@@ -2,7 +2,7 @@ import app from "@server/app"
 import request from "supertest"
 import httpStatus from "http-status"
 import * as admin from "firebase-admin";
-import axios from 'axios';
+import axios from "axios";
 // import * as functions from "firebase-functions";
 jest.mock("firebase-admin")
 jest.mock("firebase-functions")
@@ -59,7 +59,7 @@ const setupMockFirebaseAuthAndFirestoreFailed = admin => {
         }),
         configurable: true
     });
-};        
+};
 
 describe("POST /v1/authentication/signup", () => {
     setupMockFirebaseAuthAndFirestoreSuccess(admin)
@@ -170,9 +170,9 @@ describe("POST /v1/authentication/signin", () => {
     it("responds with code 200", async () => {
         jest.setTimeout(6000);
         mockedAxios.get.mockImplementation(() => Promise.resolve({ status: 200, data: {
-            email: "email",
-            password: "password"
-        } }));
+                email: "email",
+                password: "password"
+            } }));
     });
 });
 
