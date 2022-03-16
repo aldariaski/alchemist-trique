@@ -41,6 +41,7 @@ const AuthenticationService = {
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
     }
+    
 }
 
 export { AuthenticationService }

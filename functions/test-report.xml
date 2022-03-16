@@ -1,25 +1,46 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
   <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\app.spec.ts">
-    <testCase name="GET / responds with code 200" duration="46"/>
-    <testCase name="GET /test responds with code 401" duration="47"/>
-    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="36"/>
-  </file>
-  <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\auth.spec.ts">
-    <testCase name="POST /v1/authentication/signup responds with code 400" duration="100"/>
-    <testCase name="POST /v1/authentication/signup responds with code 201" duration="84"/>
-    <testCase name="POST /v1/authentication/signup responds with code 404, Bad cityCode" duration="16"/>
-    <testCase name="POST /v1/authentication/signup responds with code 404, Bad provinceCode" duration="17"/>
-    <testCase name="POST /v1/authentication/signup failed responds with code 404" duration="21"/>
+    <testCase name="GET / responds with code 200" duration="77"/>
+    <testCase name="GET /test responds with code 401" duration="27"/>
+    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="27"/>
   </file>
   <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\location.spec.ts">
-    <testCase name="GET /v1/location/province responds with code 200" duration="63"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="46"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="17"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="44"/>
-    <testCase name="GET /v1/location/city responds with code 200" duration="29"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="28"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="19"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 401" duration="29"/>
+    <testCase name="GET /v1/location/province responds with code 200" duration="112"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="43"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="10"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="28"/>
+    <testCase name="GET /v1/location/city responds with code 200" duration="26"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="24"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="10"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 401" duration="26"/>
+  </file>
+  <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\auth.spec.ts">
+    <testCase name="POST /v1/authentication/signup responds with code 400" duration="128"/>
+    <testCase name="POST /v1/authentication/signup responds with code 201" duration="39"/>
+    <testCase name="POST /v1/authentication/signup responds with code 404, Bad cityCode" duration="9"/>
+    <testCase name="POST /v1/authentication/signup responds with code 404, Bad provinceCode" duration="20"/>
+    <testCase name="POST /v1/authentication/signup failed responds with code 404" duration="12"/>
+    <testCase name="POST /v1/authentication/logout responds with code 400" duration="12">
+      <failure message="Error: expected 400 &quot;Bad Request&quot;, got 404 &quot;Not Found&quot;"><![CDATA[Error: expected 400 "Bad Request", got 404 "Not Found"
+    at D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\auth.spec.ts:163:14
+    at Generator.next (<anonymous>)
+    at D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\tslib\tslib.js:117:75
+    at new Promise (<anonymous>)
+    at __awaiter (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\tslib\tslib.js:113:16)
+    at Object.<anonymous> (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\auth.spec.ts:160:45)
+    at Promise.then.completed (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\jest-circus\build\utils.js:391:28)
+    at new Promise (<anonymous>)
+----
+    at Test._assertStatus (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\supertest\lib\test.js:252:14)
+    at D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\supertest\lib\test.js:306:17
+    at Test._assertFunction (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\supertest\lib\test.js:285:13)
+    at Test.assert (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\supertest\lib\test.js:164:23)
+    at Server.localAssert (D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\node_modules\supertest\lib\test.js:120:14)
+    at Object.onceWrapper (node:events:639:28)
+    at Server.emit (node:events:520:28)
+    at emitCloseNT (node:net:1677:8)
+    at processTicksAndRejections (node:internal/process/task_queues:82:21)]]></failure>
+    </testCase>
   </file>
 </testExecutions>

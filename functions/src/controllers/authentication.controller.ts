@@ -16,6 +16,7 @@ const AuthenticationController = {
         } catch (error) {
             next(error)
         }}
+
 }
 
 export { AuthenticationController }

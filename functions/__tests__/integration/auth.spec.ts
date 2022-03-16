@@ -153,3 +153,13 @@ describe("POST /v1/authentication/signup failed", () => {
             .expect(httpStatus.BAD_REQUEST);
     });
 });
+
+describe("POST /v1/authentication/logout", () => {
+    setupMockFirebaseAuthAndFirestoreSuccess(admin)
+    admin.initializeApp()
+    it("responds with code 200", async () => {
+        await request(app)
+            .post("/v1/authentication/logout")
+            .expect(httpStatus.OK);
+    });
+});
