@@ -39,6 +39,10 @@ declare namespace IAuthController {
     peremail: string;
     perNumber: string;
   }
+  interface IPostForgotPasswordRequest {
+    email: string;
+  }
+
   interface IPostSignInRequest {
     email: string;
     password: string;

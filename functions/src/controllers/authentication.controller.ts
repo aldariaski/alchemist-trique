@@ -5,14 +5,14 @@ import { IAuthController } from "../definitions";
 import { AuthenticationService } from "../services/authentication.service";
 
 const AuthenticationController = {
-    signUp: async(
-        req: Request<null, null, IAuthController.IPostSignUpRequest>, 
+    signUp: async (
+        req: Request<null, null, IAuthController.IPostSignUpRequest>,
         res: Response,
         next: NextFunction
-        ) => {
-            try {
-                await AuthenticationService.signUp(req.body)
-                res.status(httpStatus.CREATED).json(Http.response(true, "Successfully sign up", null));
+    ) => {
+        try {
+            await AuthenticationService.signUp(req.body)
+            res.status(httpStatus.CREATED).json(Http.response(true, "Successfully sign up", null));
         } catch (error) {
             next(error)
         }},
@@ -28,11 +28,24 @@ const AuthenticationController = {
             console.log(error)
             next(error)
         }},
-    signIn: async(
-        req: Request<null, null, IAuthController.IPostSignInRequest>, 
+    forgotPassword: async (
+        req: Request<null, null, IAuthController.IPostForgotPasswordRequest>,
         res: Response,
         next: NextFunction,
-        ) => {try {
+    ) => {
+        try {
+            const url = await AuthenticationService.forgotPassword(req.body)
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully send reset password link", url));
+        } catch (error) {
+            next(error)
+        }
+    },
+    signIn: async (
+        req: Request<null, null, IAuthController.IPostSignInRequest>,
+        res: Response,
+        next: NextFunction,
+    ) => {
+        try {
             await AuthenticationService.signIn(req.body)
             res.status(httpStatus.CREATED).json(Http.response(true, "Successfully sign in", null));
         } catch (error) {

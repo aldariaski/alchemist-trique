@@ -2,7 +2,8 @@ import app from "@server/app"
 import request from "supertest"
 import httpStatus from "http-status"
 import * as admin from "firebase-admin";
-import axios from 'axios';
+import { ApiError } from "@server/commons";
+import axios from "axios";
 // import * as functions from "firebase-functions";
 jest.mock("firebase-admin")
 jest.mock("firebase-functions")
@@ -17,7 +18,11 @@ const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
             return {
                 collection: jest.fn().mockImplementationOnce(() => {
                     return {
-                        add: jest.fn()
+                        add: jest.fn(() => {
+                            return {
+                                catch: jest.fn()
+                            }
+                        })
                     }
                 })
             }
@@ -28,7 +33,11 @@ const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
         get: jest.fn(() => {
             return auth.mockImplementationOnce(() => {
                 return {
-                    createUser: jest.fn()
+                    createUser: jest.fn(() => {
+                        return {
+                            catch: jest.fn()
+                        }
+                    })
                 }
             })
         }),
@@ -61,6 +70,36 @@ const setupMockFirebaseAuthAndFirestoreFailed = admin => {
     });
 };
 
+const setupMockFirebaseAuthGeneratePasswordResetLinkSuccess = admin => {
+    const auth = jest.fn();
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    generatePasswordResetLink: jest.fn()
+                }
+            })
+        }),
+        configurable: true
+    });
+};
+
+const setupMockFirebaseAuthGeneratePasswordResetLinkError = admin => {
+    const auth = jest.fn();
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    generatePasswordResetLink: jest.fn(() => {
+                        throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+                    })
+                }
+            })
+        }),
+        configurable: true
+    });
+};
+
 describe("POST /v1/authentication/signup", () => {
     setupMockFirebaseAuthAndFirestoreSuccess(admin)
     admin.initializeApp()
@@ -77,7 +116,7 @@ describe("POST /v1/authentication/signup", () => {
         const body = {
             email: "email",
             name: "name",
-            password: "password",
+            password: "password123",
             phoneNumber: "phoneNumber",
             province: "province",
             city: "city",
@@ -157,6 +196,45 @@ describe("POST /v1/authentication/signup failed", () => {
     });
 });
 
+describe("POST /v1/authentication/forgot-password success", () => {
+
+    beforeAll(() => {
+        setupMockFirebaseAuthGeneratePasswordResetLinkSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 200", async () => {
+
+        const body = {
+            email: "evan1001t@gmail.com"
+        };
+
+        await request(app)
+            .post("/v1/authentication/forgot-password")
+            .send(body)
+            .expect(httpStatus.OK);
+    });setupMockFirebaseAuthGeneratePasswordResetLinkError
+});
+
+describe("POST /v1/authentication/forgot-password failed", () => {
+
+    beforeAll(() => {
+        setupMockFirebaseAuthGeneratePasswordResetLinkError(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 400", async () => {
+
+        const body = {
+            email: "email"
+        };
+
+        await request(app)
+            .post("/v1/authentication/forgot-password")
+            .send(body)
+            .expect(httpStatus.BAD_REQUEST);
+    })
+})
 
 describe("POST /v1/authentication/signin", () => {
     setupMockFirebaseAuthAndFirestoreSuccess(admin)

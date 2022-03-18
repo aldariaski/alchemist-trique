@@ -56,16 +56,10 @@
     "tsconfig-paths": "^3.12.0",
     "tsutils": "^3.21.0",
     "typescript": "^4.1.0"
-  },
+  },  
   "_moduleAliases": {
-    "@config": "build/config",
-    "@controllers": "build/controllers",
-    "@definitions": "build/definitions",
-    "@middlewares": "build/middlewares",
-    "@models": "build/models",
-    "@server": "build",
-    "@services": "build/services",
-    "@validations": "build/validations"
+    "@server": "lib"
   },
+
   "private": true
 }
