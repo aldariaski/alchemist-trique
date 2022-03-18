@@ -1,4 +1,4 @@
-import { appAuth } from "@middlewares/auth";
+import { appAuth } from "../../middlewares/auth";
 import express from "express";
 import validate from "../../commons/validate";
 import { AuthenticationController } from "../../controllers/authentication.controller";

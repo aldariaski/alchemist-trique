@@ -45,9 +45,7 @@ const AuthenticationService = {
     logout: async (
         data: IAuth.IToken) => {
             try {
-                admin.auth().revokeRefreshTokens(data.token.uid).then(() => {
-                    return admin.auth().getUser(data.token.uid);
-                });
+                await admin.auth().revokeRefreshTokens(data.token.uid)
             }
             catch(error) {
                 functions.logger.log(error)
