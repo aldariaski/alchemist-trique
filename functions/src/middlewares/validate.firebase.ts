@@ -41,7 +41,7 @@ const validateFirebaseIdToken = async (
     const idToken = authorization.split("Bearer ")[1];
   
     try {
-      const decodedIdToken = await admin.auth().verifyIdToken(idToken);
+      const decodedIdToken = await admin.auth().verifyIdToken(idToken, true);
       functions.logger.log("ID Token correctly decoded", decodedIdToken);
       const user = await admin.auth().getUser(decodedIdToken.uid);
       
