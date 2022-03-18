@@ -44,9 +44,53 @@ const AuthenticationService = {
                 city: data.city
             })
             return
-        } catch (error) {
+        }
+        catch (error) {
             functions.logger.log(error)
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+
+        }},
+
+    pasignUp: async (
+        data: IAuthController.IPostPASignUpRequest) => {
+        try {
+            const city = await LocationService.getCityById(data.cityCode);
+            if (city.length === 0) {
+                throw new ApiError(httpStatus.BAD_REQUEST, "Cant find with that cityCode", true);
+            }
+
+            const province = await LocationService.getProvinceById(data.provinceCode);
+            if (province.length === 0) {
+                throw new ApiError(httpStatus.BAD_REQUEST, "Cant find with that provinceCode", true);
+            }
+
+            admin.auth().createUser({
+                email: data.email,
+                password: data.password,
+                emailVerified: false
+            })
+
+            await admin.firestore().collection(FirestoreCollections.USERS).add({
+                name: data.name,
+                email: data.email,
+                password: data.password,
+                phoneNumber: data.phoneNumber,
+                province: data.province,
+                city: data.city,
+                provinceCode: data.provinceCode,
+                cityCode: data.cityCode,
+                codoc: data.codoc,
+                npwp: data.npwp,
+                pername: data.pername,
+                peremail: data.peremail,
+                perNumber: data.perNumber,
+            })
+            return
+        }
+        catch (error) {
+            functions.logger.log(error)
+            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+
         }},
         signIn: async(
             data: IAuthController.IPostSignInRequest) => {
@@ -77,7 +121,6 @@ const AuthenticationService = {
                         throw new Error(ErrorMessages.LOGIN_ERROR);
                     }
                 }).then(function(result) {
-                    result
                     console.log(result.data)
                     response = result.data;
                 });
