@@ -6,7 +6,7 @@ import * as functions from "firebase-functions"
 import { FirestoreCollections } from "../constants/firestore.collections";
 import { LocationService } from "./location.service";
 import axios, { AxiosResponse } from "axios";
-import { ErrorMessages } from "@server/constants/error.messages";
+import { ErrorMessages } from "../constants/error.messages";
 import config from "../config/config";
 
 const axiosInstance = axios.create({
