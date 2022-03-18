@@ -16,6 +16,16 @@ const AuthenticationController = {
             firebase_functions_1.default.logger.log(error);
             next(error);
         }
+    }),
+    pasignUp: (req, res, next) => (0, tslib_1.__awaiter)(void 0, void 0, void 0, function* () {
+        try {
+            yield authentication_service_1.AuthenticationService.pasignUp(req.body);
+            res.status(http_status_1.default.CREATED).json(http_1.Http.response(true, "Successfully sign up", null));
+        }
+        catch (error) {
+            firebase_functions_1.default.logger.log(error);
+            next(error);
+        }
     })
 };
 exports.AuthenticationController = AuthenticationController;

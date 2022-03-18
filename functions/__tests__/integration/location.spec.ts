@@ -79,13 +79,13 @@ describe("GET /v1/location/province/:pathId", () => {
         admin.initializeApp();
         await request(app)
             .get("/v1/location/province/11")
-            .expect(httpStatus.UNAUTHORIZED);
+            .expect(httpStatus.OK);
 
 
         await request(app)
             .get("/v1/location/province/11")
             .set({ Authorization: "Basic dummyToken" })
-            .expect(httpStatus.UNAUTHORIZED);
+            .expect(httpStatus.OK);
     });
 });
 
@@ -120,12 +120,12 @@ describe("GET /v1/location/city/:pathId", () => {
             .expect(httpStatus.OK);
     });
 
-    it("responds with code 401", async () => {
+    it("responds with code 200", async () => {
         setupMockFirebaseAuthidTokenUnauthorized(admin);
         admin.initializeApp();
         await request(app)
             .get("/v1/location/city/1101")
             .set({ Authorization: "Bearer dummyToken" })
-            .expect(httpStatus.UNAUTHORIZED);
+            .expect(httpStatus.OK);
     });
 });

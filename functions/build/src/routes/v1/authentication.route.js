@@ -2,14 +2,15 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const tslib_1 = require("tslib");
 const express_1 = (0, tslib_1.__importDefault)(require("express"));
-<<<<<<< HEAD
 const validate_1 = (0, tslib_1.__importDefault)(require("../../commons/validate"));
 const authentication_controller_1 = require("../../controller/authentication.controller");
 const authentication_validation_1 = require("../../validations/authentication.validation");
 const router = express_1.default.Router();
 router.post("/signup", (0, validate_1.default)(authentication_validation_1.AuthenticationValidation.postSignUp), authentication_controller_1.AuthenticationController.signUp);
+<<<<<<< HEAD
+router.post("/PAsignup", (0, validate_1.default)(authentication_validation_1.AuthenticationValidation.postPASignUp), authentication_controller_1.AuthenticationController.pasignUp);
 =======
+>>>>>>> ef3c317b3026d7a75da57342fcca12270440ece5
 const router = express_1.default.Router();
->>>>>>> 3b703902ad58baefe357ba76da943e3e6cd1e8a5
 exports.default = router;
 //# sourceMappingURL=authentication.route.js.map

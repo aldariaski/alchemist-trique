@@ -5,6 +5,16 @@ import { AuthenticationController } from "../../controllers/authentication.contr
 import { AuthenticationValidation } from "../../validations/authentication.validation";
 
 const router = express.Router();
-router.post("/signup", validate(AuthenticationValidation.postSignUp), AuthenticationController.signUp)
 router.route('/logout').post(appAuth, AuthenticationController.logout)
+router.post("/PAsignup", validate(AuthenticationValidation.postPASignUp), AuthenticationController.pasignUp);
+router.post("/signup",
+    validate(AuthenticationValidation.postSignUp),
+    AuthenticationController.signUp,
+)
+router.route(
+    "/forgot-password").post(
+        validate(AuthenticationValidation.postForgotPassword),
+        AuthenticationController.forgotPassword,
+    )
+router.post("/signin", validate(AuthenticationValidation.postSignIn), AuthenticationController.signIn);
 export default router;
