@@ -60,5 +60,6 @@
   "_moduleAliases": {
     "@server": "lib"
   },
+
   "private": true
 }

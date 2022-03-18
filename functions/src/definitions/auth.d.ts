@@ -27,6 +27,11 @@ declare namespace IAuthController {
   interface IPostForgotPasswordRequest {
     email: string;
   }
+
+  interface IPostSignInRequest {
+    email: string;
+    password: string;
+  }
 }
 
 export { IAuth, IAuthController };
