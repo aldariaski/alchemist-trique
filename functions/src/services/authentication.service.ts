@@ -1,6 +1,6 @@
 import httpStatus from "http-status";
 import { ApiError } from "../commons";
-import { IAuthController } from "../definitions";
+import { IAuth, IAuthController } from "../definitions";
 import * as admin from "firebase-admin"
 import * as functions from "firebase-functions"
 import { FirestoreCollections } from "../constants/firestore.collections";
@@ -148,8 +148,19 @@ const AuthenticationService = {
         catch (error) {
             functions.logger.log(error)
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
-        
-        }},
+        }
+    },
+
+    logout: async (
+        data: IAuth.IToken) => {
+            try {
+                await admin.auth().revokeRefreshTokens(data.token.uid)
+            }
+            catch(error) {
+                functions.logger.log(error)
+                throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+            }
+        }
 }
 
 export { AuthenticationService }
