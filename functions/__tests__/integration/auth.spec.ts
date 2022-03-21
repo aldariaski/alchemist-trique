@@ -100,7 +100,6 @@ const setupMockFirebaseAuthGeneratePasswordResetLinkError = admin => {
     });
 };
 
-/*
 const setupMockFirebaseAuthidTokenSuccess = admin => {
     const auth = jest.fn();
     Object.defineProperty(admin, "auth", {
@@ -117,14 +116,16 @@ const setupMockFirebaseAuthidTokenSuccess = admin => {
                         return {
                             displayName: "mocked"
                         }
+                    }),
+                    revokeRefreshTokens: jest.fn(() => {
+                        return jest.fn()
                     })
                 }
             })
         }),
         configurable: true
     });
-};
-*/
+}
 
 describe("POST /v1/authentication/signup", () => {
     setupMockFirebaseAuthAndFirestoreSuccess(admin)
@@ -223,32 +224,7 @@ describe("POST /v1/authentication/signup failed", () => {
 });
 
 describe("POST /v1/authentication/logout 200", () => {
-    const setupMockFirebaseAuthidTokenSuccess = admin => {
-        const auth = jest.fn();
-        Object.defineProperty(admin, "auth", {
-            get: jest.fn(() => {
-                return auth.mockImplementationOnce(() => {
-                    return {
-                        verifyIdToken: jest.fn(() => {
-                            return {
-                                uid: "test",
-                                email: "mantap"
-                            }
-                        }),
-                        getUser: jest.fn(() => {
-                            return {
-                                displayName: "mocked"
-                            }
-                        }),
-                        revokeRefreshTokens: jest.fn(() => {
-                            return jest.fn()
-                        })
-                    }
-                })
-            }),
-            configurable: true
-        });
-    }
+
     
     describe("POST /v1/authentication/logout 200", () => {
         beforeAll(() => {
