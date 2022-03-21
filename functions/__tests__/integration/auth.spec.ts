@@ -222,20 +222,50 @@ describe("POST /v1/authentication/signup failed", () => {
     });
 });
 
-/*
 describe("POST /v1/authentication/logout 200", () => {
-    setupMockFirebaseAuthidTokenSuccess(admin)
-    admin.initializeApp()
-
-    it("responds with code 200", async () => {
-        
-        await request(app)
-            .post("/v1/authentication/logout")
-            .expect(httpStatus.OK);
-    });
+    const setupMockFirebaseAuthidTokenSuccess = admin => {
+        const auth = jest.fn();
+        Object.defineProperty(admin, "auth", {
+            get: jest.fn(() => {
+                return auth.mockImplementationOnce(() => {
+                    return {
+                        verifyIdToken: jest.fn(() => {
+                            return {
+                                uid: "test",
+                                email: "mantap"
+                            }
+                        }),
+                        getUser: jest.fn(() => {
+                            return {
+                                displayName: "mocked"
+                            }
+                        }),
+                        revokeRefreshTokens: jest.fn(() => {
+                            return jest.fn()
+                        })
+                    }
+                })
+            }),
+            configurable: true
+        });
+    }
+    
+    describe("POST /v1/authentication/logout 200", () => {
+        beforeAll(() => {
+            setupMockFirebaseAuthidTokenSuccess(admin)
+            admin.initializeApp()
+        })
+    
+        it("responds with code 200", async () => {
+            
+            await request(app)
+                .post("/v1/authentication/logout")
+                .set({ Authorization: "Bearer dummyToken" })
+                .expect(httpStatus.OK);
+        });
+    })
     
 })
-*/
 
 describe("POST /v1/authentication/logout 401", () => {
     setupMockFirebaseAuthAndFirestoreSuccess(admin)
@@ -265,7 +295,7 @@ describe("POST /v1/authentication/forgot-password success", () => {
             .post("/v1/authentication/forgot-password")
             .send(body)
             .expect(httpStatus.OK);
-    });setupMockFirebaseAuthGeneratePasswordResetLinkError
+    });
 });
 
 describe("POST /v1/authentication/forgot-password failed", () => {
