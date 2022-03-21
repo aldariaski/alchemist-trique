@@ -100,7 +100,6 @@ const setupMockFirebaseAuthGeneratePasswordResetLinkError = admin => {
     });
 };
 
-/*
 const setupMockFirebaseAuthidTokenSuccess = admin => {
     const auth = jest.fn();
     Object.defineProperty(admin, "auth", {
@@ -117,14 +116,16 @@ const setupMockFirebaseAuthidTokenSuccess = admin => {
                         return {
                             displayName: "mocked"
                         }
+                    }),
+                    revokeRefreshTokens: jest.fn(() => {
+                        return jest.fn()
                     })
                 }
             })
         }),
         configurable: true
     });
-};
-*/
+}
 
 describe("POST /v1/authentication/signup", () => {
     setupMockFirebaseAuthAndFirestoreSuccess(admin)
@@ -221,21 +222,21 @@ describe("POST /v1/authentication/signup failed", () => {
             .expect(httpStatus.BAD_REQUEST);
     });
 });
-
-/*
+ 
 describe("POST /v1/authentication/logout 200", () => {
-    setupMockFirebaseAuthidTokenSuccess(admin)
-    admin.initializeApp()
+    beforeAll(() => {
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        admin.initializeApp()
+    })
 
     it("responds with code 200", async () => {
         
         await request(app)
             .post("/v1/authentication/logout")
+            .set({ Authorization: "Bearer dummyToken" })
             .expect(httpStatus.OK);
     });
-    
 })
-*/
 
 describe("POST /v1/authentication/logout 401", () => {
     setupMockFirebaseAuthAndFirestoreSuccess(admin)
@@ -265,7 +266,7 @@ describe("POST /v1/authentication/forgot-password success", () => {
             .post("/v1/authentication/forgot-password")
             .send(body)
             .expect(httpStatus.OK);
-    });setupMockFirebaseAuthGeneratePasswordResetLinkError
+    });
 });
 
 describe("POST /v1/authentication/forgot-password failed", () => {
