@@ -222,25 +222,20 @@ describe("POST /v1/authentication/signup failed", () => {
             .expect(httpStatus.BAD_REQUEST);
     });
 });
-
+ 
 describe("POST /v1/authentication/logout 200", () => {
-
-    
-    describe("POST /v1/authentication/logout 200", () => {
-        beforeAll(() => {
-            setupMockFirebaseAuthidTokenSuccess(admin)
-            admin.initializeApp()
-        })
-    
-        it("responds with code 200", async () => {
-            
-            await request(app)
-                .post("/v1/authentication/logout")
-                .set({ Authorization: "Bearer dummyToken" })
-                .expect(httpStatus.OK);
-        });
+    beforeAll(() => {
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        admin.initializeApp()
     })
-    
+
+    it("responds with code 200", async () => {
+        
+        await request(app)
+            .post("/v1/authentication/logout")
+            .set({ Authorization: "Bearer dummyToken" })
+            .expect(httpStatus.OK);
+    });
 })
 
 describe("POST /v1/authentication/logout 401", () => {
