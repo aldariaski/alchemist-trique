@@ -18,8 +18,12 @@ const LocationService = {
         return province;
     },
     getCities: async (
+        parentCode?: string
     ) => {
-        const cities = (<any>cityData).data;
+        let cities = (<any>cityData).data;
+        if(parentCode){
+             cities = _.where(cities, { Parent: parseInt(parentCode) });
+        }
         return cities;
     },
     getCityById: async (

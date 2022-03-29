@@ -16,7 +16,7 @@ interface IResult {
      * @param data        any
      * @param stack       string
      * @example
-     *
+     * signup
      *    res.json(Http.response(true, "", { name: '' }, ''))
      */
     response:  (

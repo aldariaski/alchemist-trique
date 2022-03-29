@@ -1,9 +1,20 @@
-import validate from "@server/commons/validate";
-import { AuthenticationController } from "@server/controller/authentication.controller";
-import { AuthenticationValidation } from "@server/validations/authentication.validation";
+import { appAuth } from "../../middlewares/auth";
 import express from "express";
+import validate from "../../commons/validate";
+import { AuthenticationController } from "../../controllers/authentication.controller";
+import { AuthenticationValidation } from "../../validations/authentication.validation";
 
 const router = express.Router();
-router.post("/signup", validate(AuthenticationValidation.postSignUp), AuthenticationController.signUp);
+router.route('/logout').post(appAuth, AuthenticationController.logout)
+router.post("/PAsignup", validate(AuthenticationValidation.postPASignUp), AuthenticationController.pasignUp);
+router.post("/signup",
+    validate(AuthenticationValidation.postSignUp),
+    AuthenticationController.signUp,
+)
+router.route(
+    "/forgot-password").post(
+        validate(AuthenticationValidation.postForgotPassword),
+        AuthenticationController.forgotPassword,
+    )
 router.post("/signin", validate(AuthenticationValidation.postSignIn), AuthenticationController.signIn);
 export default router;
