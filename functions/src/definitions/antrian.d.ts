@@ -3,8 +3,8 @@ declare namespace IAntrianController {
         name: string;
         description: string;
         loket: string;
-        jadwal: Date;
-        createdAt: string;
+        jadwal: number;
+        createdAt: number;
         createdBy: string;
     }
 }
