@@ -1,12 +1,33 @@
-declare namespace IAntrianController {
-    interface ICreateAntrian {
+import { IGeneral } from "./general";
+
+declare namespace IAntrian {
+    interface IJadwalAntrian {
+        sunday: number;
+        monday: number;
+        tuesday: number;
+        wednesday: number;
+        thursday: number;
+        friday: number;
+        saturday: number;
+    }
+
+    interface IAntrianInformation {
         name: string;
         description: string;
         loket: string;
-        jadwal: number;
+        jadwal: IJadwalAntrian;
         createdAt: number;
-        createdBy: string;
+        createdBy: IGeneral.IUserInformation;
     }
 }
 
-export { IAntrianController };
+declare namespace IAntrianController {
+    interface ICreateAntrianController {
+        name: string;
+        description: string;
+        loket: string;
+        jadwal: IJadwalAntrian;
+    }
+}
+
+export { IAntrianController, IAntrian };

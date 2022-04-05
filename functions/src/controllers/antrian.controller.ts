@@ -3,15 +3,17 @@ import { Request, Response, NextFunction } from "express";
 import { AntrianService } from "../services/antrian.service";
 import httpStatus from "http-status";
 import { Http } from "../commons/http";
+import { IAuth } from "@definitions/auth";
 
 const AntrianController = {
     createAntrian: async (
-        req: Request<null, null, IAntrianController.ICreateAntrian>,
+        req: Request<IAuth.IToken, null, IAntrianController.ICreateAntrianController>,
         res: Response,
         next: NextFunction
     ) => {
         try {
-            await AntrianService.createAntrian(req.body)
+            const { token: user } = req.params
+            await AntrianService.createAntrian(req.body, user)
             res.status(httpStatus.CREATED).json(Http.response(true, "Successfully created Antrian", null));
         } catch (error) {
             next(error)

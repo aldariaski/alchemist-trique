@@ -1,22 +1,26 @@
-import { IAntrianController } from "@definitions/antrian"
+import { IAntrian, IAntrianController } from "@definitions/antrian"
+import { IAuth } from "@definitions/auth"
 import httpStatus from "http-status";
 import { ApiError } from "../commons";
 import * as functions from "firebase-functions"
 import * as admin from "firebase-admin"
 import { FirestoreCollections } from "../constants/firestore.collections";
+import { getCurrentUnixTimestamp } from "@server/utils/datetime";
 
 const AntrianService = {
     createAntrian: async (
-        data: IAntrianController.ICreateAntrian) => {
+        data: IAntrianController.ICreateAntrianController,
+        user: IAuth.IUserInformationData) => {
         try {
-            await admin.firestore().collection(FirestoreCollections.QUEUES).add({
+            const map: IAntrian.IAntrianInformation = {
                 name: data.name,
                 description: data.description,
                 loket: data.loket,
                 jadwal: data.jadwal,
-                createdAt: data.createdAt,
-                createdBy: data.createdBy,
-            })
+                createdAt: getCurrentUnixTimestamp(),
+                createdBy: user
+            }
+            await admin.firestore().collection(FirestoreCollections.QUEUES).add(map)
         } catch (error) {
             functions.logger.log(error)
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
