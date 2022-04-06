@@ -15,7 +15,7 @@ declare namespace IAntrian {
         name: string;
         description: string;
         loket: string;
-        jadwal: IJadwalAntrian;
+        jadwal: IAntrian.IJadwalAntrian;
         createdAt: number;
         createdBy: IGeneral.IUserInformation;
     }
@@ -26,7 +26,7 @@ declare namespace IAntrianController {
         name: string;
         description: string;
         loket: string;
-        jadwal: IJadwalAntrian;
+        jadwal: IAntrian.IJadwalAntrian;
     }
 }
 

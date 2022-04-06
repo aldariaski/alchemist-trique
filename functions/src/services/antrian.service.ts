@@ -5,7 +5,7 @@ import { ApiError } from "../commons";
 import * as functions from "firebase-functions"
 import * as admin from "firebase-admin"
 import { FirestoreCollections } from "../constants/firestore.collections";
-import { getCurrentUnixTimestamp } from "@server/utils/datetime";
+import { getCurrentUnixTimestamp } from ".././utils/datetime";
 
 const AntrianService = {
     createAntrian: async (

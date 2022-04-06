@@ -2,7 +2,7 @@ import express from "express";
 
 import authenticationRoute from "./authentication.route";
 import locationRoute from "./location.route";
-import antrianRoute from "./antrian.route"
+import queueRoute from "./antrian.route"
 
 const router = express.Router();
 
@@ -16,8 +16,8 @@ const defaultRoutes = [
     route: locationRoute,
   },
   {
-    path: "/antrian",
-    route: antrianRoute,
+    path: "/queue",
+    route: queueRoute,
   }
 ];
 
