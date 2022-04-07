@@ -3,5 +3,5 @@ import express from "express";
 import { AntrianController } from "../../controllers/antrian.controller";
 
 const router = express.Router();
-router.post("/createQueue", appAuth, AntrianController.createAntrian)
+router.route("/").post(appAuth, AntrianController.createAntrian)
 export default router
