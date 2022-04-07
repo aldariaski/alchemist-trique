@@ -16,7 +16,7 @@ export const appAuth =  async (
             const authorization = req.headers.authorization;
             const idToken = authorization?.split("Bearer ")[1];
             if (!idToken) throw Error(ErrorMessages.ID_TOKEN_VERIFY_ERROR);
-            const decodedIdToken = await admin.auth().verifyIdToken(idToken); 
+            const decodedIdToken = await admin.auth().verifyIdToken(idToken, true); 
             const user = await admin.auth().getUser(decodedIdToken.uid);
             
             req.params.token = {

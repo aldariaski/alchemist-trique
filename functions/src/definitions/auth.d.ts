@@ -1,9 +1,9 @@
 declare namespace IAuth {
-    interface IUserInformationData {
-      uid: string;
-      displayName: string | undefined;
-      email: string | undefined;
-    }
+  interface IUserInformationData {
+    uid: string;
+    displayName: string | undefined;
+    email: string | undefined;
+  }
 
   interface IToken {
     pathId: string;
@@ -24,11 +24,6 @@ declare namespace IAuthController {
     cityCode: string;
   }
 
-  interface IPostSignInRequest {
-    email: string;
-    password: string;
-  }
-
   interface IPostPASignUpRequest {
     name: string;
     email: string;
@@ -43,6 +38,14 @@ declare namespace IAuthController {
     pername: string;
     peremail: string;
     perNumber: string;
+  }
+  interface IPostForgotPasswordRequest {
+    email: string;
+  }
+
+  interface IPostSignInRequest {
+    email: string;
+    password: string;
   }
 }
 

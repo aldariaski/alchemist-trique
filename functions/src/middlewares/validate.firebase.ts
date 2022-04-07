@@ -16,9 +16,9 @@ const validateFirebaseIdToken = async (
       if (req.path.startsWith("/v1/authentication")) {
         return next();
       }
-      // if (req.path.startsWith("/v1/location")) {
-      //   return next();
-      // }
+      if (req.path.startsWith("/v1/location")) {
+        return next();
+      }
       functions.logger.log("Check if request is authorized with Firebase ID token");
 
       const authorization = req.headers.authorization
@@ -31,7 +31,7 @@ const validateFirebaseIdToken = async (
       res.status(httpStatus.UNAUTHORIZED).json({
         error: ErrorMessages.UNAUTHORIZED, 
         code: ErrorCodes.UNAUTHORIZED,
-      });
+      })  ;
 
       return;
     }
@@ -41,7 +41,7 @@ const validateFirebaseIdToken = async (
     const idToken = authorization.split("Bearer ")[1];
   
     try {
-      const decodedIdToken = await admin.auth().verifyIdToken(idToken);
+      const decodedIdToken = await admin.auth().verifyIdToken(idToken, true);
       functions.logger.log("ID Token correctly decoded", decodedIdToken);
       const user = await admin.auth().getUser(decodedIdToken.uid);
       

@@ -34,11 +34,11 @@ const LocationController = {
     }
   },
   getCities: async (
-    _req: Request<IAuth.IToken, null, null>,
+    req: Request<IAuth.IToken, null, null, ILocationController.IGetLocationParamRequest>,
     res: Response,
     _next: NextFunction,
   ) => {
-      const result = await LocationService.getCities();
+      const result = await LocationService.getCities(req.query.parentCode);
       res.status(httpStatus.OK).json(Http.response(true, "Successfully get cities", result));
     
   },
