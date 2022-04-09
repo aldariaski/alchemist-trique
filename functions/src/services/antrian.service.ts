@@ -25,6 +25,22 @@ const AntrianService = {
             functions.logger.log(error)
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
+    },
+
+    ambilNomorAntrian : async (
+        data: IAntrianController.IAmbilNomorAntrianController,
+        user: IAuth.IUserInformationData) => {
+        try {
+            // TODO: Untuk model, nanti akan didiskusikan lagi.
+            const map: IAntrianController.IAmbilNomorAntrianController = {
+                toBeDiscuss: data.toBeDiscuss,
+                toBeDiscuss2: user
+            }
+            await admin.firestore().collection(FirestoreCollections.QUEUES).add(map)
+        } catch (error) {
+            functions.logger.log(error)
+            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+        }
     }
 }
 
