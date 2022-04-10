@@ -89,11 +89,9 @@ const AuthenticationService = {
                 console.log(error.response.data)
                 const errorResData: any = error.response.data
                 const errorId = errorResData.error.message;
-                if (errorId === "EMAIL_NOT_FOUND") {
-                    throw new Error(ErrorMessages.EMAIL_NOT_FOUND);
-                } else if (errorId === "INVALID_PASSWORD") {
-                    throw new Error(ErrorMessages.PASSWORD_NOT_VALID);
-                } else {
+                if (errorId === "EMAIL_NOT_FOUND" || errorId === "INVALID_PASSWORD") {
+                    throw new Error(ErrorMessages.LOGIN_FAILED);
+                }  else {
                     throw new Error(ErrorMessages.LOGIN_ERROR);
                 }
             }).then(function (result) {
