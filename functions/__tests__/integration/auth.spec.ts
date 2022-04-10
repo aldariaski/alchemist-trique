@@ -248,7 +248,7 @@ describe("POST /v1/authentication/logout 401", () => {
             .expect(httpStatus.UNAUTHORIZED);
     });
 })
-            
+
 describe("POST /v1/authentication/forgot-password success", () => {
 
     beforeAll(() => {
