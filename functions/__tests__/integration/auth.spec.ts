@@ -327,3 +327,18 @@ describe("POST /v1/authentication/signin failed", () => {
             .expect(httpStatus.BAD_REQUEST);
     });
 });
+
+describe("POST /v1/authentication/change-password 400", () => {
+    beforeAll(() => {
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 400", async () => {
+        
+        await request(app)
+            .post("/v1/authentication/change-password")
+            .set({ password: "password"})
+            .expect(httpStatus.BAD_REQUEST);
+    });
+})
