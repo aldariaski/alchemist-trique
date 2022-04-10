@@ -328,7 +328,7 @@ describe("POST /v1/authentication/signin failed", () => {
     });
 });
 
-describe("POST /v1/authentication/change-password 400", () => {
+describe("POST /v1/authentication/change-password failed", () => {
     beforeAll(() => {
         setupMockFirebaseAuthidTokenSuccess(admin)
         admin.initializeApp()
@@ -338,7 +338,14 @@ describe("POST /v1/authentication/change-password 400", () => {
         
         await request(app)
             .post("/v1/authentication/change-password")
-            .set({ password: "password"})
+            .set({ password: "password", Authorization: "Bearer dummyToken" })
             .expect(httpStatus.BAD_REQUEST);
+    });
+    it("responds with code 401", async () => {
+
+        await request(app)
+            .post("/v1/authentication/change-password")
+            .set({ password: "password"})
+            .expect(httpStatus.UNAUTHORIZED);
     });
 })
