@@ -131,7 +131,7 @@ describe("POST /v1/authentication/signup", () => {
     setupMockFirebaseAuthAndFirestoreSuccess(admin)
     admin.initializeApp()
     it("responds with code 400", async () => {
-        jest.setTimeout(8000);
+        jest.setTimeout(10000);
         await request(app)
             .post("/v1/authentication/signup")
             .expect(httpStatus.BAD_REQUEST);
