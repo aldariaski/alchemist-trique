@@ -18,6 +18,7 @@ declare namespace IAntrian {
         jadwal: IAntrian.IJadwalAntrian;
         createdAt: number;
         createdBy: IGeneral.IUserInformation;
+        deletedAt: null;
     }
 }
 
