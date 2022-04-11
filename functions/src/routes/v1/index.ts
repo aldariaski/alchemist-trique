@@ -2,6 +2,8 @@ import express from "express";
 
 import authenticationRoute from "./authentication.route";
 import locationRoute from "./location.route";
+import penggunaAntrianRoute from "./penggunaAntrian.route"
+
 
 const router = express.Router();
 
@@ -13,6 +15,10 @@ const defaultRoutes = [
   {
     path: "/location",
     route: locationRoute,
+  },
+  {
+    path: "/penggunaantrian",
+    route: penggunaAntrianRoute,
   }
 ];
 
