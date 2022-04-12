@@ -149,14 +149,6 @@ const setupMockFirebaseAuthGeneratePasswordResetLinkError = admin => {
     });
 };
 
-<<<<<<< HEAD
-describe("POST /v1/authentication/signup Negative case", () => {
-    beforeEach(() => {
-        setupMockFirebaseAuthResolvedAndFirestoreSuccess(admin)
-        admin.initializeApp()
-    })
-
-=======
 const setupMockFirebaseAuthidTokenSuccess = admin => {
     const auth = jest.fn();
     Object.defineProperty(admin, "auth", {
@@ -184,10 +176,12 @@ const setupMockFirebaseAuthidTokenSuccess = admin => {
     });
 }
 
-describe("POST /v1/authentication/signup", () => {
-    setupMockFirebaseAuthAndFirestoreSuccess(admin)
-    admin.initializeApp()
->>>>>>> acfcc4e7902c56d752141c6331802ad2ee013abe
+describe("POST /v1/authentication/signup Negative case", () => {
+    beforeEach(() => {
+        setupMockFirebaseAuthResolvedAndFirestoreSuccess(admin)
+        admin.initializeApp()
+    })
+
     it("responds with code 400", async () => {
         jest.setTimeout(10000);
         await request(app)
@@ -257,9 +251,6 @@ describe("POST v1/authentication/signup Positive Case", () => {
             .send(body)
             .expect(httpStatus.CREATED);
     });
-<<<<<<< HEAD
-})
-=======
 });
  
 describe("POST /v1/authentication/logout 200", () => {
@@ -280,7 +271,6 @@ describe("POST /v1/authentication/logout 200", () => {
 describe("POST /v1/authentication/logout 401", () => {
     setupMockFirebaseAuthAndFirestoreSuccess(admin)
     admin.initializeApp()
->>>>>>> acfcc4e7902c56d752141c6331802ad2ee013abe
 
     it("responds with code 401", async () => {
         await request(app)

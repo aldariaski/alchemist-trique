@@ -38,7 +38,6 @@ const AuthenticationService = {
                 console.log(error);
                 throw new ApiError(httpStatus.BAD_REQUEST, error.message, true)
             })
-            console.log('userss', user)
 
             await admin.firestore().collection(FirestoreCollections.USERS).doc(user.uid).set({
                 name: data.name,
@@ -50,7 +49,6 @@ const AuthenticationService = {
             })
             return
         } catch (error) {
-            console.log(error);
             functions.logger.log(error)
             if (error instanceof ApiError) {
                 throw new ApiError(httpStatus.BAD_REQUEST, error.message, true)
