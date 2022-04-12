@@ -38,6 +38,7 @@ declare namespace IAuthController {
     pername: string;
     peremail: string;
     perNumber: string;
+    isVerified: boolean;
   }
   interface IPostForgotPasswordRequest {
     email: string;
@@ -46,6 +47,11 @@ declare namespace IAuthController {
   interface IPostSignInRequest {
     email: string;
     password: string;
+  }
+
+  interface IVerify {
+    email: string;
+    isVerified: boolean;
   }
 }
 

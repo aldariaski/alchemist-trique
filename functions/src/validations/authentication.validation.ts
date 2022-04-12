@@ -1,4 +1,4 @@
-import { object, string } from "./general.validation";
+import { object, string, boolean } from "./general.validation";
 
 const AuthenticationValidation = {
     postSignUp: {
@@ -28,7 +28,9 @@ const AuthenticationValidation = {
             npwp: string.required().max(20),
             pername: string.required().max(30),
             peremail: string.required().max(50),
-            perNumber: string.required().max(20), })
+            perNumber: string.required().max(20),
+            isVerified: boolean.required()
+        })
     },
     postForgotPassword: {
         body: object({
@@ -40,7 +42,13 @@ const AuthenticationValidation = {
             email: string.required().max(50),
             password: string.required().max(20)
         })
-    }
+    },
+    verify: {
+        body: object({
+            email: string.required(),
+            isVerified: boolean.required()
+        })
+    },
 }
 
 export { AuthenticationValidation }

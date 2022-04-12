@@ -67,6 +67,18 @@ const AuthenticationController = {
         } catch (error) {
             next(error)
         }},
+    verify: async (
+        req: Request<null, null, IAuthController.IVerify>,
+        res: Response,
+        next: NextFunction,
+    ) => {
+        try {
+            const url = await AuthenticationService.forgotPassword(req.body)
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully send reset password link", url));
+        } catch (error) {
+            next(error)
+        }
+    },
 }
 
 export { AuthenticationController }

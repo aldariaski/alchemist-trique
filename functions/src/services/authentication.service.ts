@@ -160,6 +160,16 @@ const AuthenticationService = {
             functions.logger.log(error)
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
+    },
+    verify: async (
+        data: IAuthController.IPostForgotPasswordRequest
+    ) => {
+        try {
+            admin.firestore().collection("users").doc(data.email).update({isVerified: true});
+        } catch (error) {
+            functions.logger.log(error)
+            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+        }
     }
 }
 
