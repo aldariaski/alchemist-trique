@@ -2,7 +2,7 @@
 import { Request, Response, NextFunction } from "express";
 import httpStatus from "http-status";
 import { Http } from "../commons/http";
-import { IAuthController } from "../definitions";
+import { IAuth, IAuthController } from "../definitions";
 import { AuthenticationService } from "../services/authentication.service";
 
 const AuthenticationController = {
@@ -16,7 +16,23 @@ const AuthenticationController = {
             res.status(httpStatus.CREATED).json(Http.response(true, "Successfully sign up", null));
         } catch (error) {
             next(error)
-        }},
+        }
+    },
+
+    logout: async(
+        req: Request<IAuth.IToken, null, null>, 
+        res: Response,
+        next: NextFunction
+        ) => {
+            try {
+                await AuthenticationService.logout(req.params)
+                res.status(httpStatus.OK).json(Http.response(true, "Successfully logout", null));
+            }
+            catch(error) {
+                next(error)
+            }
+    },
+
     pasignUp: async(
         req: Request<null, null, IAuthController.IPostPASignUpRequest>,
         res: Response,

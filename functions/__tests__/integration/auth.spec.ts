@@ -149,13 +149,47 @@ const setupMockFirebaseAuthGeneratePasswordResetLinkError = admin => {
     });
 };
 
+<<<<<<< HEAD
 describe("POST /v1/authentication/signup Negative case", () => {
     beforeEach(() => {
         setupMockFirebaseAuthResolvedAndFirestoreSuccess(admin)
         admin.initializeApp()
     })
 
+=======
+const setupMockFirebaseAuthidTokenSuccess = admin => {
+    const auth = jest.fn();
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    verifyIdToken: jest.fn(() => {
+                        return {
+                            uid: "test",
+                            email: "mantap"
+                        }
+                    }),
+                    getUser: jest.fn(() => {
+                        return {
+                            displayName: "mocked"
+                        }
+                    }),
+                    revokeRefreshTokens: jest.fn(() => {
+                        return jest.fn()
+                    })
+                }
+            })
+        }),
+        configurable: true
+    });
+}
+
+describe("POST /v1/authentication/signup", () => {
+    setupMockFirebaseAuthAndFirestoreSuccess(admin)
+    admin.initializeApp()
+>>>>>>> acfcc4e7902c56d752141c6331802ad2ee013abe
     it("responds with code 400", async () => {
+        jest.setTimeout(10000);
         await request(app)
             .post("/v1/authentication/signup")
             .expect(httpStatus.BAD_REQUEST);
@@ -223,8 +257,38 @@ describe("POST v1/authentication/signup Positive Case", () => {
             .send(body)
             .expect(httpStatus.CREATED);
     });
+<<<<<<< HEAD
+})
+=======
+});
+ 
+describe("POST /v1/authentication/logout 200", () => {
+    beforeAll(() => {
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 200", async () => {
+        
+        await request(app)
+            .post("/v1/authentication/logout")
+            .set({ Authorization: "Bearer dummyToken" })
+            .expect(httpStatus.OK);
+    });
 })
 
+describe("POST /v1/authentication/logout 401", () => {
+    setupMockFirebaseAuthAndFirestoreSuccess(admin)
+    admin.initializeApp()
+>>>>>>> acfcc4e7902c56d752141c6331802ad2ee013abe
+
+    it("responds with code 401", async () => {
+        await request(app)
+            .post("/v1/authentication/logout")
+            .expect(httpStatus.UNAUTHORIZED);
+    });
+})
+            
 describe("POST /v1/authentication/forgot-password success", () => {
 
     beforeAll(() => {
@@ -242,7 +306,7 @@ describe("POST /v1/authentication/forgot-password success", () => {
             .post("/v1/authentication/forgot-password")
             .send(body)
             .expect(httpStatus.OK);
-    });setupMockFirebaseAuthGeneratePasswordResetLinkError
+    });
 });
 
 describe("POST /v1/authentication/forgot-password failed", () => {
