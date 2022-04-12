@@ -1,3 +1,4 @@
+// import {ApiError} from "../commons"
 import { Request, Response, NextFunction } from "express";
 import httpStatus from "http-status";
 import { Http } from "../commons/http";
@@ -22,10 +23,11 @@ const AuthenticationController = {
         next: NextFunction
     ) => {
         try {
+            // if(!req.file) throw new ApiError(httpStatus.BAD_REQUEST, "Photos is required", true);
             await AuthenticationService.pasignUp(req.body)
             res.status(httpStatus.CREATED).json(Http.response(true, "Successfully sign up", null));
         } catch (error) {
-            console.log(error)
+            console.log("errors",error)
             next(error)
         }},
     forgotPassword: async (
