@@ -48,6 +48,7 @@ describe("GET /v1/location/province", () => {
     setupMockFirebaseAuthidTokenSuccess(admin);
     admin.initializeApp();
     it("responds with code 200", async () => {
+        jest.setTimeout(8000);
         await request(app)
             .get("/v1/location/province")
             .set({ Authorization: "Bearer dummyToken" })
