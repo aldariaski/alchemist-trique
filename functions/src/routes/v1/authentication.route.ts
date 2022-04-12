@@ -17,5 +17,5 @@ router.route(
     AuthenticationController.forgotPassword,
 )
 router.post("/signin", validate(AuthenticationValidation.postSignIn), AuthenticationController.signIn);
-router.post("/signin", validate(AuthenticationValidation.verify), AuthenticationController.verify);
+router.post("/verify", validate(AuthenticationValidation.verify), AuthenticationController.verify);
 export default router;
