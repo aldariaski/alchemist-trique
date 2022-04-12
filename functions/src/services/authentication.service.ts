@@ -111,7 +111,6 @@ const AuthenticationService = {
     },
     pasignUp: async (
         data: IAuthController.IPostPASignUpRequest,
-        _picture?: Express.Multer.File,
         ) => {
         try {
             const city = await LocationService.getCityById(data.cityCode);
