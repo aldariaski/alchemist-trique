@@ -73,8 +73,8 @@ const AuthenticationController = {
         next: NextFunction,
     ) => {
         try {
-            const url = await AuthenticationService.forgotPassword(req.body)
-            res.status(httpStatus.OK).json(Http.response(true, "Successfully verified", url));
+            await AuthenticationService.verify(req.body)
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully verified", null));
         } catch (error) {
             next(error)
         }

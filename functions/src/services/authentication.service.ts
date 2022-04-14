@@ -122,7 +122,7 @@ const AuthenticationService = {
                 throw new ApiError(httpStatus.BAD_REQUEST, "Cant find with that provinceCode", true);
             }
 
-            admin.auth().createUser({
+            await admin.auth().createUser({
                 email: data.email,
                 password: data.password,
                 emailVerified: false
@@ -162,10 +162,10 @@ const AuthenticationService = {
         }
     },
     verify: async (
-        data: IAuthController.IPostForgotPasswordRequest
+        data: IAuthController.IVerify
     ) => {
         try {
-            admin.firestore().collection("users").doc(data.email).update({isVerified: true});
+            await admin.firestore().collection("users").doc(data.email).update({isVerified: true});
         } catch (error) {
             functions.logger.log(error)
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
