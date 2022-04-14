@@ -74,7 +74,7 @@ const AuthenticationController = {
     ) => {
         try {
             const url = await AuthenticationService.forgotPassword(req.body)
-            res.status(httpStatus.OK).json(Http.response(true, "Successfully send reset password link", url));
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully verified", url));
         } catch (error) {
             next(error)
         }
