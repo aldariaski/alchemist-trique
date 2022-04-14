@@ -84,7 +84,8 @@ describe("POST /v1/authentication/PAsignup", () => {
             npwp: "1101",
             pername: "name",
             peremail: "email",
-            perNumber: "phoneNumber"
+            perNumber: "phoneNumber",
+            isVerified: false
         };
 
         await request(app)
@@ -109,7 +110,8 @@ describe("POST /v1/authentication/PAsignup", () => {
             npwp: "1101",
             pername: "name",
             peremail: "email",
-            perNumber: "phoneNumber"
+            perNumber: "phoneNumber",
+            isVerified: false
         };
 
         await request(app)
@@ -134,7 +136,8 @@ describe("POST /v1/authentication/PAsignup", () => {
             npwp: "1101",
             pername: "name",
             peremail: "email",
-            perNumber: "phoneNumber"
+            perNumber: "phoneNumber",
+            isVerified: false
         };
 
         await request(app)
@@ -166,7 +169,8 @@ describe("POST /v1/authentication/PAsignup failed", () => {
             npwp: "1101",
             pername: "name",
             peremail: "email",
-            perNumber: "phoneNumber"
+            perNumber: "phoneNumber",
+            isVerified: false
         };
 
         await request(app)
