@@ -26,7 +26,6 @@ const AntrianController = {
         next: NextFunction
     ) => {
         try {
-            // TODO: Untuk model, nanti akan didiskusikan lagi.
             const { token: user } = req.params
             await AntrianService.ambilNomorAntrian(req.body, user)
             res.status(httpStatus.CREATED).json(Http.response(true, "Successfully ambil nomor Antrian", null));
