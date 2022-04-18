@@ -53,6 +53,9 @@ declare namespace IAuthController {
     oldPassword: string;
     newPassword: string;
   }
+  interface IPostPAbyNameRequest {
+    name: string;
+  }
 }
 
 export { IAuth, IAuthController };

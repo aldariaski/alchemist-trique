@@ -131,6 +131,7 @@ describe("POST /v1/authentication/signup", () => {
     setupMockFirebaseAuthAndFirestoreSuccess(admin)
     admin.initializeApp()
     it("responds with code 400", async () => {
+        jest.setTimeout(10000);
         await request(app)
             .post("/v1/authentication/signup")
             .expect(httpStatus.BAD_REQUEST);
@@ -337,14 +338,14 @@ describe("POST /v1/authentication/change-password failed", () => {
     it("responds with code 400", async () => {
         
         await request(app)
-            .post("/v1/authentication/change-password")
+            .post("/v1/authentication/changePassword")
             .set({ password: "password", Authorization: "Bearer dummyToken" })
             .expect(httpStatus.BAD_REQUEST);
     });
     it("responds with code 401", async () => {
 
         await request(app)
-            .post("/v1/authentication/change-password")
+            .post("/v1/authentication/changePassword")
             .set({ password: "password"})
             .expect(httpStatus.UNAUTHORIZED);
     });
