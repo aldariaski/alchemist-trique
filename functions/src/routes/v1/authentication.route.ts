@@ -11,10 +11,16 @@ router.post("/signup",
     validate(AuthenticationValidation.postSignUp),
     AuthenticationController.signUp,
 )
-router.route(
-    "/forgot-password").post(
+
+router.route("/forgot-password")
+    .post(
         validate(AuthenticationValidation.postForgotPassword),
         AuthenticationController.forgotPassword,
     )
-router.post("/signin", validate(AuthenticationValidation.postSignIn), AuthenticationController.signIn);
+
+router.route("/signin").post(
+    validate(AuthenticationValidation.postSignIn),
+    AuthenticationController.signIn,
+);
+
 export default router;

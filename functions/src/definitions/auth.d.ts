@@ -13,6 +13,7 @@ declare namespace IAuth {
 
 
 declare namespace IAuthController {
+  type DocumentType = "SIUP" | "NIB"
   interface IPostSignUpRequest {
     name: string;
     email: string;
@@ -25,19 +26,20 @@ declare namespace IAuthController {
   }
 
   interface IPostPASignUpRequest {
-    name: string;
-    email: string;
+    companyName: string;
+    companyEmail: string;
     password: string;
     phoneNumber: string;
     province: string;
     city: string;
     provinceCode: string;
     cityCode: string;
-    codoc: string;
+    documentType: DocumentType;
+    documentNumber: string;
     npwp: string;
-    pername: string;
-    peremail: string;
-    perNumber: string;
+    perName: string;
+    perEmail: string;
+    perPhoneNumber: string;
   }
   interface IPostForgotPasswordRequest {
     email: string;

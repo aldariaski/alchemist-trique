@@ -18,7 +18,8 @@ const AntrianService = {
                 loket: data.loket,
                 jadwal: data.jadwal,
                 createdAt: getCurrentUnixTimestamp(),
-                createdBy: user
+                createdBy: user,
+                deletedAt: null
             }
             await admin.firestore().collection(FirestoreCollections.QUEUES).add(map)
         } catch (error) {

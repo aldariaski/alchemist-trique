@@ -42,7 +42,6 @@ const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
     });
 };
 
-
 const setupMockFirebaseAuthAndFirestoreFailed = admin => {
     const firestore = jest.fn();
     const auth = jest.fn();
