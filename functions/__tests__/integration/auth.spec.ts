@@ -4,7 +4,7 @@ import httpStatus from "http-status"
 import * as admin from "firebase-admin";
 import { ApiError } from "@server/commons";
 import axios from "axios";
-// import * as functions from "firebase-functions";
+
 jest.mock("firebase-admin")
 jest.mock("firebase-functions")
 jest.mock("axios")
@@ -22,7 +22,16 @@ const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
                             return {
                                 catch: jest.fn()
                             }
-                        })
+                        }),
+                        doc: jest.fn().mockImplementationOnce(() => {
+                            return {
+                                set: jest.fn(() => {
+                                    return {
+                                        catch: jest.fn()
+                                    }
+                                })
+                            }
+                        }) 
                     }
                 })
             }
@@ -35,9 +44,49 @@ const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
                 return {
                     createUser: jest.fn(() => {
                         return {
-                            catch: jest.fn()
+                            catch: jest.fn(),
                         }
                     })
+                }
+            })
+        }),
+        configurable: true
+    });
+};
+
+const setupMockFirebaseAuthResolvedAndFirestoreSuccess = admin => {
+    const firestore = jest.fn();
+    const auth = jest.fn();
+    Object.defineProperty(admin, "firestore", {
+        get: jest.fn(() => firestore.mockImplementationOnce(() => {
+            return {
+                collection: jest.fn().mockImplementationOnce(() => {
+                    return {
+                        add: jest.fn(() => {
+                            return {
+                                catch: jest.fn()
+                            }
+                        }),
+                        doc: jest.fn().mockImplementationOnce(() => {
+                            return {
+                                set: jest.fn(() => {
+                                    return {
+                                        catch: jest.fn()
+                                    }
+                                })
+                            }
+                        }) 
+                    }
+                })
+            }
+        })),
+        configurable: true
+    });
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    createUser: jest.fn().mockImplementation(() => Promise.resolve({'uid': 'mockedUID'}))
                 }
             })
         }),
@@ -127,9 +176,12 @@ const setupMockFirebaseAuthidTokenSuccess = admin => {
     });
 }
 
-describe("POST /v1/authentication/signup", () => {
-    setupMockFirebaseAuthAndFirestoreSuccess(admin)
-    admin.initializeApp()
+describe("POST /v1/authentication/signup Negative case", () => {
+    beforeEach(() => {
+        setupMockFirebaseAuthResolvedAndFirestoreSuccess(admin)
+        admin.initializeApp()
+    })
+
     it("responds with code 400", async () => {
         jest.setTimeout(10000);
         await request(app)
@@ -137,29 +189,8 @@ describe("POST /v1/authentication/signup", () => {
             .expect(httpStatus.BAD_REQUEST);
     });
 
-    it("responds with code 201", async () => {
-
-        jest.setTimeout(6000);
-
-        const body = {
-            email: "email",
-            name: "name",
-            password: "password123",
-            phoneNumber: "phoneNumber",
-            province: "province",
-            city: "city",
-            provinceCode: "11",
-            cityCode: "1101"
-        };
-
-        await request(app)
-            .post("/v1/authentication/signup")
-            .send(body)
-            .expect(httpStatus.CREATED);
-    });
 
     it("responds with code 404, Bad cityCode", async () => {
-        jest.setTimeout(6000);
 
         const body = {
             name: "name",
@@ -177,7 +208,6 @@ describe("POST /v1/authentication/signup", () => {
     });
 
     it("responds with code 404, Bad provinceCode", async () => {
-        jest.setTimeout(6000);
 
         const body = {
             email: "email",
@@ -197,30 +227,29 @@ describe("POST /v1/authentication/signup", () => {
     });
 });
 
-describe("POST /v1/authentication/signup failed", () => {
-
-    beforeAll(() => {
-        setupMockFirebaseAuthAndFirestoreFailed(admin)
+describe("POST v1/authentication/signup Positive Case", () => {
+    beforeEach(() => {
+        setupMockFirebaseAuthResolvedAndFirestoreSuccess(admin)
         admin.initializeApp()
     })
 
-    it("responds with code 404", async () => {
+    it("responds with code 201", async () => {
 
         const body = {
             email: "email",
             name: "name",
-            password: "password",
+            password: "password123",
             phoneNumber: "phoneNumber",
             province: "province",
             city: "city",
-            provinceCode: "wow",
-            cityCode: "cityCode"
+            provinceCode: "11",
+            cityCode: "1101"
         };
 
         await request(app)
             .post("/v1/authentication/signup")
             .send(body)
-            .expect(httpStatus.BAD_REQUEST);
+            .expect(httpStatus.CREATED);
     });
 });
  

@@ -1,6 +1,6 @@
 import httpStatus from "http-status";
 import { ApiError } from "../commons";
-import { IAuth, IAuthController } from "../definitions";
+import { IAuth, IAuthController, IUser } from "../definitions";
 import * as admin from "firebase-admin"
 import * as functions from "firebase-functions"
 import { FirestoreCollections } from "../constants/firestore.collections";
@@ -8,6 +8,7 @@ import { LocationService } from "./location.service";
 import axios, { AxiosResponse } from "axios";
 import { ErrorMessages } from "../constants/error.messages";
 import config from "../config/config";
+// import { uploadFile } from "../utils/firebase.storage.uploader";
 
 const axiosInstance = axios.create({
     headers: {
@@ -29,7 +30,7 @@ const AuthenticationService = {
                 throw new ApiError(httpStatus.BAD_REQUEST, "Cant find with that provinceCode", true);
             }
 
-            await admin.auth().createUser({
+            const user = await admin.auth().createUser({
                 email: data.email,
                 password: data.password,
                 emailVerified: false
@@ -38,7 +39,7 @@ const AuthenticationService = {
                 throw new ApiError(httpStatus.BAD_REQUEST, error.message, true)
             })
 
-            await admin.firestore().collection(FirestoreCollections.USERS).add({
+            await admin.firestore().collection(FirestoreCollections.USERS).doc(user.uid).set({
                 name: data.name,
                 email: data.email,
                 password: data.password,
@@ -48,7 +49,6 @@ const AuthenticationService = {
             })
             return
         } catch (error) {
-            console.log(error);
             functions.logger.log(error)
             if (error instanceof ApiError) {
                 throw new ApiError(httpStatus.BAD_REQUEST, error.message, true)
@@ -108,7 +108,8 @@ const AuthenticationService = {
         }
     },
     pasignUp: async (
-        data: IAuthController.IPostPASignUpRequest) => {
+        data: IAuthController.IPostPASignUpRequest,
+        ) => {
         try {
             const city = await LocationService.getCityById(data.cityCode);
             if (city.length === 0) {
@@ -120,31 +121,43 @@ const AuthenticationService = {
                 throw new ApiError(httpStatus.BAD_REQUEST, "Cant find with that provinceCode", true);
             }
         
-            admin.auth().createUser({
-                email: data.email,
+            const user = await admin.auth().createUser({
+                email: data.companyEmail,
                 password: data.password,
                 emailVerified: false
+            }).catch((error) => {
+                throw new ApiError(httpStatus.BAD_REQUEST, error.message, true)
             })
-        
-            await admin.firestore().collection(FirestoreCollections.USERS).add({
-                name: data.name,
-                email: data.email,
+
+            
+            // const image = await uploadFile(picture, `company_${user.uid}`, "companies/");
+
+
+            const map: IUser.IPAUserInformation = {
+                companyName: data.companyName,
+                companyEmail: data.companyEmail,
                 password: data.password,
+                companyLogo: null,
                 phoneNumber: data.phoneNumber,
                 province: data.province,
                 city: data.city,
                 provinceCode: data.provinceCode,
                 cityCode: data.cityCode,
-                codoc: data.codoc,
+                documentType: data.documentType,
+                documentNumber: data.documentNumber,
                 npwp: data.npwp,
-                pername: data.pername,
-                peremail: data.peremail,
-                perNumber: data.perNumber,
-            })
+                perName: data.perName,
+                perEmail: data.perEmail,
+                perPhoneNumber: data.perPhoneNumber,
+            }
+        
+            await admin.firestore().collection(FirestoreCollections.PAUSERS).doc(user.uid).set(map)
             return
         }
         catch (error) {
+            console.log("errors",error);
             functions.logger.log(error)
+            if (error instanceof ApiError) throw error
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
     },
