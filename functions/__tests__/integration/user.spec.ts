@@ -5,28 +5,6 @@ import * as admin from "firebase-admin";
 
 jest.mock("firebase-admin")
 
-
-// const setupMockFirestoreSuccess = admin => {
-//     const firestore = jest.fn();
-//     Object.defineProperty(admin, "firestore", {
-//         get: jest.fn(() => firestore.mockImplementationOnce(() => {
-//             return {
-//                 collection: jest.fn().mockImplementationOnce(() => {
-//                     return {
-//                         get: jest.fn(() => {
-//                             return {
-//                                 catch: jest.fn()
-//                             }
-//                         })
-//                     }
-//                 })
-//             }
-//         })),
-//         configurable: true
-//     });
-// };
-
-
 const setupMockFirebaseAuthidTokenSuccess = admin => {
     const auth = jest.fn();
     Object.defineProperty(admin, "auth", {

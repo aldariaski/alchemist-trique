@@ -33,32 +33,6 @@ const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
     });
 };
 
-// const setupMockFirebaseAuthAndFirestoreFailed = admin => {
-//     const firestore = jest.fn();
-//     const auth = jest.fn();
-//     Object.defineProperty(admin, "firestore", {
-//         get: jest.fn(() => firestore.mockImplementationOnce(() => {
-//             return {
-//                 collection: jest.fn().mockImplementationOnce(() => {
-//                     throw Error();
-//                 })
-//             }
-//         })),
-//         configurable: true
-//     });
-//     Object.defineProperty(admin, "auth", {
-//         get: jest.fn(() => {
-//             return auth.mockImplementationOnce(() => {
-//                 return {
-//                     createUser: jest.fn()
-//                 }
-//             })
-//         }),
-//         configurable: true
-//     });
-// };
-
-
 const setupMockFirebaseAuthResolvedAndFirestoreSuccess = admin => {
     const firestore = jest.fn();
     const auth = jest.fn();

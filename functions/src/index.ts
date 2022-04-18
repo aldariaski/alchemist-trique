@@ -31,12 +31,4 @@ if (isDevelopment) {
 admin.initializeApp(firebaseConfig);
 
 import app from "./app";
-// import { FirestoreCollections } from "./constants/firestore.collections";
 exports.api = functions.https.onRequest(app)
-// exports.usersTrigger = functions.firestore
-//     .document("users/{userId}")
-//     .onCreate(() => {
-//         admin.firestore().collection(FirestoreCollections.COUNTERS).doc("users").update({
-//             total: admin.firestore.FieldValue.increment(1)
-//         })
-//     });
