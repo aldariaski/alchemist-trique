@@ -1,2 +1,3 @@
-export * from "./location.controller";
+export * from "./location.controller"
 export * from "./authentication.controller"
+export * from "./user.controller"

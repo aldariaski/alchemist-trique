@@ -7,15 +7,23 @@ functions.logger.log("projectId", projectId)
 const isDevelopment = projectId === config.DEV_PROJECT_ID;
 const isStaging = projectId === config.STG_PROJECT_ID;
 const isProduction = projectId === config.PROD_PROJECT_ID;
+
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const serviceAccount = require("../service.json");
 let firebaseConfig: any;
 if (isDevelopment) {
     firebaseConfig = functions.config().firebase;
+    firebaseConfig = {
+        credential: admin.credential.cert(serviceAccount),
+        storageBucket: "gs://trique-development.appspot.com",
+    }
 } else if (isStaging) {
     firebaseConfig = functions.config().firebase;
-} else if(isProduction) {
+} else if (isProduction) {
     firebaseConfig = functions.config().firebase;
 } else {
     firebaseConfig = {
+        credential: admin.credential.cert(serviceAccount),
         storageBucket: config.LOCAL_STORAGE_BUCKET,
     }
 }
