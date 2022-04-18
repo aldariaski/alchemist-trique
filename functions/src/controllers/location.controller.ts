@@ -9,7 +9,6 @@ const LocationController = {
   getProvinces: async (
     _req: Request<null, null, null>,
     res: Response,
-    _next: NextFunction,
   ) => {
       const result = await LocationService.getProvinces();
       res.status(httpStatus.OK).json(Http.response(true,
@@ -36,12 +35,11 @@ const LocationController = {
   getCities: async (
     req: Request<IAuth.IToken, null, null, ILocationController.IGetLocationParamRequest>,
     res: Response,
-    _next: NextFunction,
   ) => {
       const result = await LocationService.getCities(req.query.parentCode);
       res.status(httpStatus.OK).json(Http.response(true, "Successfully get cities", result));
-    
   },
+
   getCityById: async (
     req: Request<IAuth.IToken, null, null>,
     res: Response,
