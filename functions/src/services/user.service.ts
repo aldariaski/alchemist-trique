@@ -9,9 +9,9 @@ const UserService = {
     getDetailUser: async (
         uid: string) => {
         try {
-            const ref = admin.firestore().collection(FirestoreCollections.USERS).doc(uid);
-        
-            const snapshot = await ref.get()
+            const snapshot = await admin.firestore()
+                .collection(FirestoreCollections.USERS)
+                .doc(uid).get();
             if (!snapshot.exists) return null;
             return snapshot.data() as IUser.IUserInformation
         } catch (error) {

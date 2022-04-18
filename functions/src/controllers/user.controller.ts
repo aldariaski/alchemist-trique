@@ -11,16 +11,17 @@ const UserController = {
     res: Response,
     next: NextFunction,
   ) => {
-      try {
-        const result = await UserService.getDetailUser(req.params.pathId);
-        res.status(httpStatus.OK).json(Http.response(true,
-          "Successfully get user",
-          result));
+    try {
+      const result = await UserService.getDetailUser(req.params.pathId);
+      res.status(httpStatus.OK).json(Http.response(true,
+        "Successfully get user",
+        result,
+      ));
 
-      } catch (e) {
-        next(e)
-      }
-    
+    } catch (e) {
+      next(e)
+    }
+
   },
 }
 
