@@ -74,7 +74,7 @@ const AuthenticationController = {
     ) => {
         try {
             await AuthenticationService.changePassword(req.body,req.params)
-            res.status(httpStatus.CREATED).json(Http.response(true, "Successfully change password", null));
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully change password", null));
         } catch (error) {
             next(error)
         }

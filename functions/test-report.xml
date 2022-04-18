@@ -1,41 +1,39 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
-  <file path="C:\Users\Raksa\OneDrive\Desktop\a\alchemist\functions\__tests__\integration\location.spec.ts">
-    <testCase name="GET /v1/location/province responds with code 200" duration="128"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="108"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="47"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="104"/>
-    <testCase name="GET /v1/location/city responds with code 200" duration="105"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="80"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="34"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="35"/>
-  </file>
   <file path="C:\Users\Raksa\OneDrive\Desktop\a\alchemist\functions\__tests__\app.spec.ts">
-    <testCase name="GET / responds with code 200" duration="359"/>
-    <testCase name="GET /test responds with code 401" duration="75"/>
-    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="134"/>
+    <testCase name="GET / responds with code 200" duration="142"/>
+    <testCase name="GET /test responds with code 401" duration="35"/>
+    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="29"/>
   </file>
-  <file path="C:\Users\Raksa\OneDrive\Desktop\a\alchemist\functions\__tests__\integration\PAauth.spec.ts">
-    <testCase name="POST /v1/authentication/PAsignup responds with code 400" duration="365"/>
-    <testCase name="POST /v1/authentication/PAsignup responds with code 201" duration="213"/>
-    <testCase name="POST /v1/authentication/PAsignup responds with code 404, Bad cityCode" duration="139"/>
-    <testCase name="POST /v1/authentication/PAsignup responds with code 404, Bad provinceCode" duration="27"/>
-    <testCase name="POST /v1/authentication/PAsignup failed responds with code 404" duration="24"/>
+  <file path="C:\Users\Raksa\OneDrive\Desktop\a\alchemist\functions\__tests__\integration\location.spec.ts">
+    <testCase name="GET /v1/location/province responds with code 200" duration="186"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="110"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="48"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="77"/>
+    <testCase name="GET /v1/location/city responds with code 200" duration="52"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="19"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="13"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="12"/>
   </file>
   <file path="C:\Users\Raksa\OneDrive\Desktop\a\alchemist\functions\__tests__\integration\auth.spec.ts">
-    <testCase name="POST /v1/authentication/signup responds with code 400" duration="178"/>
-    <testCase name="POST /v1/authentication/signup responds with code 201" duration="132"/>
-    <testCase name="POST /v1/authentication/signup responds with code 404, Bad cityCode" duration="42"/>
-    <testCase name="POST /v1/authentication/signup responds with code 404, Bad provinceCode" duration="127"/>
-    <testCase name="POST /v1/authentication/signup failed responds with code 404" duration="45"/>
-    <testCase name="POST /v1/authentication/logout 200 responds with code 200" duration="57"/>
-    <testCase name="POST /v1/authentication/logout 401 responds with code 401" duration="27"/>
-    <testCase name="POST /v1/authentication/forgot-password success responds with code 200" duration="14"/>
-    <testCase name="POST /v1/authentication/forgot-password failed responds with code 400" duration="13"/>
-    <testCase name="POST /v1/authentication/signin responds with code 400" duration="10"/>
+    <testCase name="POST /v1/authentication/signup responds with code 400" duration="220"/>
+    <testCase name="POST /v1/authentication/signup responds with code 201" duration="191"/>
+    <testCase name="POST /v1/authentication/signup responds with code 404, Bad cityCode" duration="49"/>
+    <testCase name="POST /v1/authentication/signup responds with code 404, Bad provinceCode" duration="147"/>
+    <testCase name="POST /v1/authentication/signup failed responds with code 404" duration="73"/>
+    <testCase name="POST /v1/authentication/logout 200 responds with code 200" duration="23"/>
+    <testCase name="POST /v1/authentication/logout 401 responds with code 401" duration="34"/>
+    <testCase name="POST /v1/authentication/forgot-password success responds with code 200" duration="15"/>
+    <testCase name="POST /v1/authentication/forgot-password failed responds with code 400" duration="15"/>
+    <testCase name="POST /v1/authentication/signin responds with code 400" duration="12"/>
     <testCase name="POST /v1/authentication/signin responds with code 200" duration="0"/>
-    <testCase name="POST /v1/authentication/signin failed responds with code 404" duration="12"/>
-    <testCase name="POST /v1/authentication/change-password failed responds with code 400" duration="21"/>
-    <testCase name="POST /v1/authentication/change-password failed responds with code 401" duration="14"/>
+    <testCase name="POST /v1/authentication/signin failed responds with code 404" duration="14"/>
+  </file>
+  <file path="C:\Users\Raksa\OneDrive\Desktop\a\alchemist\functions\__tests__\integration\PAauth.spec.ts">
+    <testCase name="POST /v1/authentication/PAsignup responds with code 400" duration="495"/>
+    <testCase name="POST /v1/authentication/PAsignup responds with code 201" duration="279"/>
+    <testCase name="POST /v1/authentication/PAsignup responds with code 404, Bad cityCode" duration="40"/>
+    <testCase name="POST /v1/authentication/PAsignup responds with code 404, Bad provinceCode" duration="16"/>
+    <testCase name="POST /v1/authentication/PAsignup failed responds with code 404" duration="17"/>
   </file>
 </testExecutions>
