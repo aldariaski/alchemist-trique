@@ -11,8 +11,9 @@ router.post("/signup",
     validate(AuthenticationValidation.postSignUp),
     AuthenticationController.signUp,
 )
-router.route(
-    "/forgot-password").post(
+
+router.route("/forgot-password")
+    .post(
         validate(AuthenticationValidation.postForgotPassword),
         AuthenticationController.forgotPassword,
     )

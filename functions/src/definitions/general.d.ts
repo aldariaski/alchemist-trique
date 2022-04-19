@@ -12,8 +12,8 @@ declare namespace IGeneral {
   
     interface IUserInformation {
       uid: string;
-      email?: string;
-      name?: string;
+      displayName: string | undefined;
+      email: string | undefined;
     }
   
     interface ICreated {

@@ -5,7 +5,7 @@ import { ApiError } from "../commons";
 import * as functions from "firebase-functions"
 import * as admin from "firebase-admin"
 import { FirestoreCollections } from "../constants/firestore.collections";
-import { getCurrentUnixTimestamp } from ".././utils/datetime";
+import { getCurrentUnixDate, getCurrentUnixTimestamp } from ".././utils/datetime";
 
 const AntrianService = {
     createAntrian: async (
@@ -24,6 +24,51 @@ const AntrianService = {
             await admin.firestore().collection(FirestoreCollections.QUEUES).add(map)
         } catch (error) {
             functions.logger.log(error)
+            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+        }
+    },
+
+    ambilNomorAntrian: async (
+        data: IAntrianController.IAmbilNomorAntrianController,
+        user: IAuth.IUserInformationData) => {
+        try {
+            const date = getCurrentUnixDate()
+            let queueNumber = 1
+
+            const validateSnapshot = await admin.firestore().collection(FirestoreCollections.QUEUES).
+                doc(data.antrianId).collection(date.toString()).
+                where("takenBy.uid", "==", user.uid).limit(1).get()
+
+            if(!validateSnapshot.empty) {
+                throw new ApiError(httpStatus.BAD_REQUEST, "Kamu sedang dalam antrian ini", true)
+            }
+
+            const snapshot = await admin.firestore().collection(FirestoreCollections.QUEUES).
+                doc(data.antrianId).collection(date.toString()).
+                orderBy("queueNumber", "desc").limit(1).get()
+
+            if(!snapshot.empty) {
+                queueNumber = snapshot.docs[0]?.data()?.queueNumber||1
+            }
+
+            const map: IAntrian.IAntrianTiket = {
+                takenBy: user,
+                createdAt: getCurrentUnixTimestamp(),
+                queueDate: date,
+                deletedAt: null,
+                queueNumber: queueNumber,
+                antrianId: data.antrianId,
+                status: "WAITING"
+            }
+
+            await admin.firestore().collection(FirestoreCollections.QUEUES).
+                doc(data.antrianId).collection(date.toString()).add(map)
+
+        } catch (error) {
+            functions.logger.log(error)
+            if(error instanceof ApiError) {
+                throw error
+            }
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
     }

@@ -28,35 +28,6 @@ SonarScanner Analysis:
       -Dsonar.sources=src
       -Dsonar.testExecutionReportPaths=test-report.xml
       -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
-  
-SonarScanner Analysis Merge Request:
-  image:
-    name: sonarsource/sonar-scanner-cli:4.7
-    entrypoint: [""]
-  stage: sonarqube
-  dependencies:
-    - coverage
-  before_script:
-    - apk update
-    - apk add --no-cache nginx
-    - apk add --update nodejs npm
-    - cd functions
-    - npm install
-  script:
-    - sonar-scanner
-      -Dsonar.projectKey=$SONARQUBE_PROJECT_KEY
-      -Dsonar.host.url=$SONARQUBE_HOST
-      -Dsonar.login=$SONARQUBE_TOKEN
-      -Dsonar.branch.name=$CI_COMMIT_REF_NAME
-      -Dsonar.pullrequest.base=$CI_MERGE_REQUEST_TARGET_BRANCH_NAME
-      -Dsonar.pullrequest.branch=$CI_MERGE_REQUEST_SOURCE_BRANCH_NAME
-      -Dsonar.pullrequest.gitlab.instanceUrl=$CI_API_V4_URL 
-      -Dsonar.pullrequest.gitlab.projectId=$CI_PROJECT_PATH 
-      -Dsonar.pullrequest.gitlab.projectUrl=$CI_MERGE_REQUEST_PROJECT_URL 
-      -Dcom.github.mc1arke.sonarqube.plugin.branch.pullrequest.gitlab.pipelineId=$CI_PIPELINE_ID
-      -Dcom.github.mc1arke.sonarqube.plugin.branch.pullrequest.gitlab.token=$SONARQUBE_ACCESS_TOKEN
-  only:
-    - merge_requests
 
 eslint:
   image: node:latest
