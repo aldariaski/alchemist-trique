@@ -5,6 +5,11 @@ const AntrianValidation = {
         body: object({
             antrianId: string.required().max(100),
         })
+    },
+    searchAntrian: {
+        query: object({
+            searchKey: string.required().max(50),
+        })
     }
 }
 

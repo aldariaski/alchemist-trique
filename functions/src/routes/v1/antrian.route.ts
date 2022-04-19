@@ -7,4 +7,5 @@ import validate from "../../commons/validate";
 const router = express.Router();
 router.route("/").post(appAuth, AntrianController.createAntrian)
 router.post("/take", appAuth, validate(AntrianValidation.postTakeQueueNumber), AntrianController.ambilNomorAntrian);
+router.get("/detail/:pathId",AntrianController.getDetailAntrian);
 export default router

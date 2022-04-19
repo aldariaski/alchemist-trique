@@ -71,6 +71,19 @@ const AntrianService = {
             }
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
+    },
+    getDetailAntrian: async (
+        idAntrian: string) => {
+        try {
+            const snapshot = await admin.firestore()
+                .collection(FirestoreCollections.QUEUES)
+                .doc(idAntrian).get();
+            if (!snapshot.exists) return null;
+            return snapshot.data() as IAntrian.IAntrianInformation
+        } catch (error) {
+            functions.logger.log(error)
+            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+        }
     }
 }
 

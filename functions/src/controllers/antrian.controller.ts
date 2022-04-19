@@ -32,7 +32,24 @@ const AntrianController = {
         } catch (error) {
             next(error)
         }
-    }
+    },
+    getDetailAntrian: async (
+        req: Request<IAuth.IToken, null, null>,
+        res: Response,
+        next: NextFunction,
+      ) => {
+        try {
+          const result = await AntrianService.getDetailAntrian(req.params.pathId);
+          res.status(httpStatus.OK).json(Http.response(true,
+            "Successfully get Antrian",
+            result,
+          ));
+    
+        } catch (e) {
+          next(e)
+        }
+    
+      },
 }
 
 export { AntrianController }
