@@ -2,11 +2,12 @@ import app from "@server/app"
 import request from "supertest"
 import httpStatus from "http-status"
 import * as admin from "firebase-admin";
+//import {ApiError} from "@server/commons";
 jest.mock("firebase-admin")
 jest.mock("firebase-functions")
 jest.mock("axios")
 
-/*
+
 const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
     const firestore = jest.fn();
     const auth = jest.fn();
@@ -42,7 +43,7 @@ const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
     });
 };
 
-const setupMockFirebaseAuthAndFirestoreFailed = admin => {
+/*const setupMockFirebaseAuthAndFirestoreFailed = admin => {
     const firestore = jest.fn();
     const auth = jest.fn();
     Object.defineProperty(admin, "firestore", {
@@ -124,7 +125,7 @@ const setupMockFirebaseAuthidTokenSuccess = admin => {
         configurable: true
     });
 }
-/*
+
 describe("POST /v1/queue/", () => {
     beforeAll(() => {
         setupMockFirebaseAuthidTokenSuccess(admin)
@@ -138,13 +139,13 @@ describe("POST /v1/queue/", () => {
     });
     
 })
-*/
+
 
 describe("POST /v1/queue/take Negative test", () => {
     beforeAll(() => {
         
         setupMockFirebaseAuthidTokenSuccess(admin)
-        //setupMockFirebaseAuthAndFirestoreSuccess(admin)
+        setupMockFirebaseAuthAndFirestoreSuccess(admin)
         admin.initializeApp()
     })
 
@@ -159,12 +160,21 @@ describe("POST /v1/queue/take Negative test", () => {
             .send(body)
             .expect(httpStatus.UNAUTHORIZED);
     });
-    
-    /*
-    it("responds with code 201", async () => {
+
+})
+
+describe("POST /v1/queue/take Positive test", () => {
+    beforeAll(() => {
+
+        setupMockFirebaseAuthidTokenSuccess(admin)
         setupMockFirebaseAuthAndFirestoreSuccess(admin)
         admin.initializeApp()
-        
+    })
+
+    it("responds with code 201", async () => {
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        admin.initializeApp()
+
         const body = {
             antrianId: "cRlasZ84ZwrmXe9ekRwl"
         }
@@ -175,5 +185,5 @@ describe("POST /v1/queue/take Negative test", () => {
             .send(body)
             .expect(httpStatus.CREATED);
     });
-    */
+
 })

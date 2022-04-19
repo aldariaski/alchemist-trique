@@ -1,44 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
-  <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\app.spec.ts">
-    <testCase name="GET / responds with code 200" duration="50"/>
-    <testCase name="GET /test responds with code 401" duration="54"/>
-    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="50"/>
-  </file>
-  <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\user.spec.ts">
-    <testCase name="GET /v1/users/detail/:pathId Negative Case responds with code 404" duration="132"/>
-    <testCase name="GET /v1/users/detail/:pathId Positive Case responds with code 200" duration="30"/>
-  </file>
-  <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\antrian.spec.ts">
-    <testCase name="POST /v1/queue/take Negative test responds with code 401" duration="133"/>
-  </file>
-  <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\location.spec.ts">
-    <testCase name="GET /v1/location/province responds with code 200" duration="139"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="65"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="25"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="72"/>
-    <testCase name="GET /v1/location/city responds with code 200" duration="31"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="23"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="21"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="20"/>
-  </file>
-  <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\PAauth.spec.ts">
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 400" duration="173"/>
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad cityCode" duration="75"/>
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad provinceCode" duration="171"/>
-    <testCase name="POST /v1/authentication/PAsignup Positive Case responds with code 201" duration="34"/>
-  </file>
-  <file path="D:\Kuliah\Semester 6\PPL\TK\alchemist\functions\__tests__\integration\auth.spec.ts">
-    <testCase name="POST /v1/authentication/signup Negative case responds with code 400" duration="185"/>
-    <testCase name="POST /v1/authentication/signup Negative case responds with code 404, Bad cityCode" duration="97"/>
-    <testCase name="POST /v1/authentication/signup Negative case responds with code 404, Bad provinceCode" duration="32"/>
-    <testCase name="POST v1/authentication/signup Positive Case responds with code 201" duration="12"/>
-    <testCase name="POST /v1/authentication/logout 200 responds with code 200" duration="32"/>
-    <testCase name="POST /v1/authentication/logout 401 responds with code 401" duration="77"/>
-    <testCase name="POST /v1/authentication/forgot-password success responds with code 200" duration="25"/>
-    <testCase name="POST /v1/authentication/forgot-password failed responds with code 400" duration="42"/>
-    <testCase name="POST /v1/authentication/signin responds with code 400" duration="38"/>
-    <testCase name="POST /v1/authentication/signin responds with code 200" duration="0"/>
-    <testCase name="POST /v1/authentication/signin failed responds with code 404" duration="16"/>
+  <file path="C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\antrian.spec.ts">
+    <testCase name="POST /v1/queue/ responds with code 401" duration="161"/>
+    <testCase name="POST /v1/queue/take Negative test responds with code 401" duration="258"/>
+    <testCase name="POST /v1/queue/take Positive test responds with code 201" duration="137">
+      <failure message="Error: expected 201 &quot;Created&quot;, got 400 &quot;Bad Request&quot;"><![CDATA[Error: expected 201 "Created", got 400 "Bad Request"
+    at C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\antrian.spec.ts:186:14
+    at Generator.next (<anonymous>)
+    at C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\tslib\tslib.js:117:75
+    at new Promise (<anonymous>)
+    at __awaiter (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\tslib\tslib.js:113:16)
+    at Object.<anonymous> (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\antrian.spec.ts:174:45)
+    at Promise.then.completed (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\jest-circus\build\utils.js:391:28)
+    at new Promise (<anonymous>)
+----
+    at Test._assertStatus (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:252:14)
+    at C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:306:17
+    at Test._assertFunction (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:285:13)
+    at Test.assert (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:164:23)
+    at Server.localAssert (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:120:14)
+    at Object.onceWrapper (node:events:509:28)
+    at Server.emit (node:events:390:28)
+    at Server.emit (node:domain:475:12)
+    at emitCloseNT (node:net:1681:8)
+    at processTicksAndRejections (node:internal/process/task_queues:82:21)]]></failure>
+    </testCase>
   </file>
 </testExecutions>
