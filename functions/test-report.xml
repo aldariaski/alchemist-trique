@@ -1,29 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
   <file path="C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\antrian.spec.ts">
-    <testCase name="POST /v1/queue/ responds with code 401" duration="161"/>
-    <testCase name="POST /v1/queue/take Negative test responds with code 401" duration="258"/>
-    <testCase name="POST /v1/queue/take Positive test responds with code 201" duration="137">
-      <failure message="Error: expected 201 &quot;Created&quot;, got 400 &quot;Bad Request&quot;"><![CDATA[Error: expected 201 "Created", got 400 "Bad Request"
-    at C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\antrian.spec.ts:186:14
-    at Generator.next (<anonymous>)
-    at C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\tslib\tslib.js:117:75
-    at new Promise (<anonymous>)
-    at __awaiter (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\tslib\tslib.js:113:16)
-    at Object.<anonymous> (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\antrian.spec.ts:174:45)
-    at Promise.then.completed (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\jest-circus\build\utils.js:391:28)
-    at new Promise (<anonymous>)
-----
-    at Test._assertStatus (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:252:14)
-    at C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:306:17
-    at Test._assertFunction (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:285:13)
-    at Test.assert (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:164:23)
-    at Server.localAssert (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\supertest\lib\test.js:120:14)
-    at Object.onceWrapper (node:events:509:28)
-    at Server.emit (node:events:390:28)
-    at Server.emit (node:domain:475:12)
-    at emitCloseNT (node:net:1681:8)
-    at processTicksAndRejections (node:internal/process/task_queues:82:21)]]></failure>
-    </testCase>
+    <testCase name="POST /v1/queue/ responds with code 401" duration="98"/>
+    <testCase name="POST /v1/queue/take Negative test responds with code 401" duration="35"/>
+    <testCase name="POST /v1/queue/ Positive test responds with code 201" duration="19"/>
+    <testCase name="POST /v1/queue/take Positive test responds with code 201" duration="110"/>
   </file>
 </testExecutions>

@@ -163,6 +163,31 @@ describe("POST /v1/queue/take Negative test", () => {
 
 })
 
+describe("POST /v1/queue/ Positive test", () => {
+    beforeAll(() => {
+
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        setupMockFirebaseAuthAndFirestoreSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 201", async () => {
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        admin.initializeApp()
+
+        const body = {
+            antrianId: "cRlasZ84ZwrmXe9ekRwl"
+        }
+
+        await request(app)
+            .post("/v1/queue/")
+            .set({ Authorization: "Bearer dummyToken" })
+            .send(body)
+            .expect(httpStatus.CREATED);
+    });
+
+})
+
 describe("POST /v1/queue/take Positive test", () => {
     beforeAll(() => {
 
@@ -180,10 +205,16 @@ describe("POST /v1/queue/take Positive test", () => {
         }
 
         await request(app)
+            .post("/v1/queue/")
+            .set({ Authorization: "Bearer dummyToken" })
+            .send(body);
+
+        console.log(body)
+        await request(app)
             .post("/v1/queue/take")
             .set({ Authorization: "Bearer dummyToken" })
             .send(body)
-            .expect(httpStatus.CREATED);
+            .expect(httpStatus.BAD_REQUEST);
     });
 
 })

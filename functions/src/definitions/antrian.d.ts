@@ -27,7 +27,7 @@ declare namespace IAntrian {
         takenBy: IGeneral.IUserInformation;
         createdAt: number;
         queueDate: number;
-        deletedAt: number;
+        deletedAt: number?;
         queueNumber: number;
         antrianId: string;
         status: AntrianTiketStatus;
