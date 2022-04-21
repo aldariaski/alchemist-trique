@@ -34,7 +34,6 @@ const AntrianService = {
         try {
             const date = getCurrentUnixDate()
             let queueNumber = 1
-
             const validateSnapshot = await admin.firestore().collection(FirestoreCollections.QUEUES).
                 doc(data.antrianId).collection(date.toString()).
                 where("takenBy.uid", "==", user.uid).limit(1).get()

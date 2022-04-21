@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
   <file path="C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\antrian.spec.ts">
-    <testCase name="POST /v1/queue/ responds with code 401" duration="98"/>
-    <testCase name="POST /v1/queue/take Negative test responds with code 401" duration="35"/>
-    <testCase name="POST /v1/queue/ Positive test responds with code 201" duration="19"/>
-    <testCase name="POST /v1/queue/take Positive test responds with code 201" duration="110"/>
+    <testCase name="POST /v1/queue/ responds with code 401" duration="51"/>
+    <testCase name="POST /v1/queue/take Negative test responds with code 401" duration="23"/>
+    <testCase name="POST /v1/queue/ Positive test responds with code 201" duration="13"/>
+    <testCase name="POST /v1/queue/take Positive test responds with code 201" duration="58"/>
   </file>
 </testExecutions>

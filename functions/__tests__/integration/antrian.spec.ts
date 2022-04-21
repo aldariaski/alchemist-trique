@@ -214,7 +214,7 @@ describe("POST /v1/queue/take Positive test", () => {
             .post("/v1/queue/take")
             .set({ Authorization: "Bearer dummyToken" })
             .send(body)
-            .expect(httpStatus.BAD_REQUEST);
+            .expect(httpStatus.CREATED);
     });
 
 })
