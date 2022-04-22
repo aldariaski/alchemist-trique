@@ -16,7 +16,7 @@ SonarScanner Analysis:
     - apk add --no-cache nginx
     - apk add --update nodejs npm
     - cd functions
-    - npm install
+    - rm -rf node_modules && rm ./package-lock.json && npm install
     - npm run test
   script:
     - sonar-scanner
@@ -34,7 +34,7 @@ eslint:
   stage: test
   before_script:
     - cd functions
-    - npm install
+    - rm -rf node_modules && rm ./package-lock.json && npm install
     - npm install -g eslint
     - npm install eslint-plugin-react@latest --save-dev
   script:
@@ -50,7 +50,7 @@ coverage:
   coverage: '/Lines\s*:\s*(\d+.?\d*)%/'
   before_script:
     - cd functions
-    - npm install
+    - rm -rf node_modules && rm ./package-lock.json && npm install
   script:
     - npm run test
 
