@@ -2,7 +2,6 @@ import app from "@server/app"
 import request from "supertest"
 import httpStatus from "http-status"
 import * as admin from "firebase-admin";
-//import {ApiError} from "@server/commons";
 jest.mock("firebase-admin")
 jest.mock("firebase-functions")
 jest.mock("axios")
@@ -126,6 +125,82 @@ const setupMockFirebaseAuthidTokenSuccess = admin => {
     });
 }
 
+const setupMockFirebaseCreateAntrian = admin  => {
+    const auth = jest.fn();
+    const firestore = jest.fn();
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    verifyIdToken: jest.fn(() => {
+                        return {
+                            uid: "test",
+                            email: "mantap"
+                        }
+                    }),
+                    getUser: jest.fn(() => {
+                        return {
+                            displayName: "mocked"
+                        }
+                    }),
+                    revokeRefreshTokens: jest.fn(() => {
+                        return jest.fn()
+                    })
+                }
+            })
+        }),
+        configurable: true
+    });
+    Object.defineProperty(admin, "firestore", {
+        get: jest.fn(() => {
+            return firestore.mockImplementationOnce(() => {
+                return {
+                    collection: jest.fn(() => {
+                        return {
+                            doc: jest.fn(() => {
+                                return {
+                                    collection: jest.fn(() => {
+                                        return {
+                                            where: jest.fn(() => {
+                                                return {
+                                                    limit: jest.fn(() => {
+                                                        return {
+                                                            get: jest.fn(() => {
+                                                                return {
+                                                                    empty: true
+                                                                }
+                                                            })
+                                                        }
+                                                    })
+                                                }
+                                            }),
+                                            orderBy: jest.fn(() => {
+                                                return {
+                                                    limit: jest.fn(() => {
+                                                        return {
+                                                            get: jest.fn(() => {
+                                                                return {
+                                                                    empty: true
+                                                                }
+                                                            })
+                                                        }
+                                                    })
+                                                }
+                                            }),
+                                            add: jest.fn()
+                                        }
+                                    })
+                                }
+                            })
+                        }
+                    })
+
+                }
+            }
+        )})
+    })
+}
+
 describe("POST /v1/queue/", () => {
     beforeAll(() => {
         setupMockFirebaseAuthidTokenSuccess(admin)
@@ -197,7 +272,7 @@ describe("POST /v1/queue/take Positive test", () => {
     })
 
     it("responds with code 201", async () => {
-        setupMockFirebaseAuthidTokenSuccess(admin)
+        setupMockFirebaseCreateAntrian(admin)
         admin.initializeApp()
 
         const body = {
