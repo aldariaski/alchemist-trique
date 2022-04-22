@@ -1,12 +1,11 @@
+import httpStatus from "http-status"
 import app from "@server/app"
 import request from "supertest"
-import httpStatus from "http-status"
 import * as admin from "firebase-admin";
 jest.mock("firebase-admin")
 jest.mock("firebase-functions")
 jest.mock("axios")
 
-/*
 const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
     const firestore = jest.fn();
     const auth = jest.fn();
@@ -42,138 +41,16 @@ const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
     });
 };
 
-const setupMockFirebaseAuthAndFirestoreFailed = admin => {
-    const firestore = jest.fn();
-    const auth = jest.fn();
-    Object.defineProperty(admin, "firestore", {
-        get: jest.fn(() => firestore.mockImplementationOnce(() => {
-            return {
-                collection: jest.fn().mockImplementationOnce(() => {
-                    throw Error();
-                })
-            }
-        })),
-        configurable: true
-    });
-    Object.defineProperty(admin, "auth", {
-        get: jest.fn(() => {
-            return auth.mockImplementationOnce(() => {
-                return {
-                    createUser: jest.fn()
-                }
-            })
-        }),
-        configurable: true
-    });
-};
-
-const setupMockFirebaseAuthGeneratePasswordResetLinkSuccess = admin => {
-    const auth = jest.fn();
-    Object.defineProperty(admin, "auth", {
-        get: jest.fn(() => {
-            return auth.mockImplementationOnce(() => {
-                return {
-                    generatePasswordResetLink: jest.fn()
-                }
-            })
-        }),
-        configurable: true
-    });
-};
-
-const setupMockFirebaseAuthGeneratePasswordResetLinkError = admin => {
-    const auth = jest.fn();
-    Object.defineProperty(admin, "auth", {
-        get: jest.fn(() => {
-            return auth.mockImplementationOnce(() => {
-                return {
-                    generatePasswordResetLink: jest.fn(() => {
-                        throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
-                    })
-                }
-            })
-        }),
-        configurable: true
-    });
-};
-*/
-
-const setupMockFirebaseAuthidTokenSuccess = admin => {
-    const auth = jest.fn();
-    Object.defineProperty(admin, "auth", {
-        get: jest.fn(() => {
-            return auth.mockImplementationOnce(() => {
-                return {
-                    verifyIdToken: jest.fn(() => {
-                        return {
-                            uid: "test",
-                            email: "mantap"
-                        }
-                    }),
-                    getUser: jest.fn(() => {
-                        return {
-                            displayName: "mocked"
-                        }
-                    }),
-                    revokeRefreshTokens: jest.fn(() => {
-                        return jest.fn()
-                    })
-                }
-            })
-        }),
-        configurable: true
-    });
-}
-/*
-describe("POST /v1/queue/", () => {
+describe("POST /v1/queue/createQueue", () => {
     beforeAll(() => {
-        setupMockFirebaseAuthidTokenSuccess(admin)
-        admin.initializeApp()
-    })
-    
-    it("responds with code 401", async () => {
-        await request(app)
-            .post("/v1/queue/")
-            .expect(httpStatus.UNAUTHORIZED);
-    });
-    
-})
-*/
-
-describe("POST /v1/queue/take Negative test", () => {
-    beforeAll(() => {
-        
-        setupMockFirebaseAuthidTokenSuccess(admin)
-        //setupMockFirebaseAuthAndFirestoreSuccess(admin)
-        admin.initializeApp()
-    })
-
-    it("responds with code 401", async () => {
-
-        const body = {
-            antrianId: "cRlasZ84ZwrmXe9ekRwl"
-        }
-        
-        await request(app)
-            .post("/v1/queue/take")
-            .send(body)
-            .expect(httpStatus.UNAUTHORIZED);
-    });
-    
-    /*
-    it("responds with code 201", async () => {
         setupMockFirebaseAuthAndFirestoreSuccess(admin)
         admin.initializeApp()
-        
-        const body = {
-            antrianId: "cRlasZ84ZwrmXe9ekRwl"
-        }
-
+    })
+    
+    it("responds with code 401", async () => {
         await request(app)
-            .post("/v1/queue/take")
-            .set({ Authorization: "Bearer dummyToken" })
-            .send(body)
-            .expect(httpStatus.CREATED);
+            .post("/v1/queue/createQueue")
+            .expect(httpStatus.UNAUTHORIZED);
     });
-    */
+    
 })
