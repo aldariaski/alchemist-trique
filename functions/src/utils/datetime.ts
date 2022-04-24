@@ -10,4 +10,9 @@ function getCurrentUnixDate(): number {
   return Math.ceil(new Date(now.getFullYear(), now.getMonth(), now.getDate()).valueOf() / 1000)
 }
   
-export { getCurrentUnixTimestamp, getCurrentUnixDate };
+function getCurrentUnixMonth(): number {
+  const now = new Date()
+  return Math.ceil(new Date(now.getFullYear(), now.getMonth()).valueOf() / 1000)
+}
+
+export { getCurrentUnixTimestamp, getCurrentUnixDate, getCurrentUnixMonth };

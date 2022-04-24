@@ -5,12 +5,13 @@ import { ApiError } from "../commons";
 import * as functions from "firebase-functions"
 import * as admin from "firebase-admin"
 import { FirestoreCollections } from "../constants/firestore.collections";
-import { getCurrentUnixDate, getCurrentUnixTimestamp } from ".././utils/datetime";
+import { getCurrentUnixTimestamp, getCurrentUnixMonth } from ".././utils/datetime";
 
 const AntrianService = {
     createAntrian: async (
         data: IAntrianController.ICreateAntrianController,
-        user: IAuth.IUserInformationData) => {
+        user: IAuth.IUserInformationData,
+    ) => {
         try {
             const map: IAntrian.IAntrianListInformation = {
                 name: data.name,
@@ -30,12 +31,13 @@ const AntrianService = {
 
     ambilNomorAntrian: async (
         data: IAntrianController.IAmbilNomorAntrianController,
-        user: IAuth.IUserInformationData) => {
+        user: IAuth.IUserInformationData,
+    ) => {
         try {
-            const date = getCurrentUnixDate()
+            const month = getCurrentUnixMonth()
             let queueNumber = 1
             const validateSnapshot = await admin.firestore().collection(FirestoreCollections.QUEUES).
-                doc(data.queueId).collection(date.toString()).
+                doc(data.queueId).collection(month.toString()).
                 where("takenBy.uid", "==", user.uid).limit(1).get()
 
             if (!validateSnapshot.empty) {
@@ -43,7 +45,7 @@ const AntrianService = {
             }
 
             const snapshot = await admin.firestore().collection(FirestoreCollections.QUEUES).
-                doc(data.queueId).collection(date.toString()).
+                doc(data.queueId).collection(month.toString()).
                 orderBy("queueNumber", "desc").limit(1).get()
 
             if (!snapshot.empty) {
@@ -53,7 +55,7 @@ const AntrianService = {
             const map: IAntrian.IAntrianTiket = {
                 takenBy: user,
                 createdAt: getCurrentUnixTimestamp(),
-                queueDate: date,
+                queueDate: month,
                 deletedAt: null,
                 queueNumber: queueNumber,
                 queueId: data.queueId,
@@ -61,7 +63,7 @@ const AntrianService = {
             }
 
             await admin.firestore().collection(FirestoreCollections.QUEUES).
-                doc(data.queueId).collection(date.toString()).add(map)
+                doc(data.queueId).collection(month.toString()).add(map)
 
         } catch (error) {
             functions.logger.log(error)
@@ -75,7 +77,10 @@ const AntrianService = {
     getAllQueue: async () => {
         try {
             const list: Array<any> = []
-            const snapshot = await admin.firestore().collection(FirestoreCollections.QUEUES).limit(10).get();
+            const snapshot = await admin.firestore()
+                .collection(FirestoreCollections.QUEUES)
+                .limit(10)
+                .get();
             if (snapshot.empty) return list
             snapshot.docs.forEach((e) => {
                 const record = e.data();
@@ -85,9 +90,6 @@ const AntrianService = {
             return list
         } catch (error) {
             functions.logger.log(error)
-            if (error instanceof ApiError) {
-                throw error
-            }
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
     },
@@ -98,20 +100,20 @@ const AntrianService = {
         queueId: string,
     ) => {
         try {
-            
+
             let queueNumber = 1
-            const date = getCurrentUnixDate()
+            const month = getCurrentUnixMonth()
             const queueRef = admin.firestore()
                 .collection(FirestoreCollections.QUEUES)
                 .doc(queueId);
-            const ref = queueRef.collection(date.toString());
+            const ref = queueRef.collection(month.toString());
 
-            
+
             const queueSnapshot = await queueRef.get();
             if (!queueSnapshot.exists) throw new ApiError(httpStatus.NOT_FOUND, "Not Found", true);
 
             const currentNumberSnapshot = await ref.where("status", "==", "WAITING").orderBy("queueNumber", "asc").limit(1).get();
-            
+
             if (!currentNumberSnapshot.empty) {
                 queueNumber = currentNumberSnapshot.docs[0]?.data()?.queueNumber || 1
             }
