@@ -13,14 +13,14 @@ declare namespace IAntrian {
         saturday: number;
     }
 
-    interface IAntrianInformation {
+    interface IAntrianListInformation {
         name: string;
         description: string;
         loket: string;
-        jadwal: IAntrian.IJadwalAntrian;
+        schedule: IAntrian.IJadwalAntrian;
         createdAt: number;
         createdBy: IGeneral.IUserInformation;
-        deletedAt: null;
+        deletedAt: number?;
     }
 
     interface IAntrianTiket {
@@ -29,8 +29,26 @@ declare namespace IAntrian {
         queueDate: number;
         deletedAt: number;
         queueNumber: number;
-        antrianId: string;
+        queueId: string;
         status: AntrianTiketStatus;
+    }
+
+    
+    interface IAntrialDetailInformation {
+        queueId: string;
+        name: string;
+        description: string;
+        loket: string;
+        schedule: IAntrian.IJadwalAntrian;
+        createdAt: number;
+        createdBy: IGeneral.IUserInformation;
+        hasTaken: boolean;
+        queueDate: number?;
+        deletedAt: number?;
+        queueNumber: number?;
+        currentNumber: number?;
+        status: AntrianTiketStatus?;
+        estimation: string?
     }
 }
 
@@ -39,11 +57,11 @@ declare namespace IAntrianController {
         name: string;
         description: string;
         loket: string;
-        jadwal: IAntrian.IJadwalAntrian;
+        schedule: IAntrian.IJadwalAntrian;
     }
     
     interface IAmbilNomorAntrianController {
-        antrianId: string;
+        queueId: string;
     }
 }
 

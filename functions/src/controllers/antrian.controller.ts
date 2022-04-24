@@ -14,7 +14,7 @@ const AntrianController = {
         try {
             const { token: user } = req.params
             await AntrianService.createAntrian(req.body, user)
-            res.status(httpStatus.CREATED).json(Http.response(true, "Successfully created Antrian", null));
+            res.status(httpStatus.CREATED).json(Http.response(true, "Successfully created Queue", null));
         } catch (error) {
             next(error)
         }
@@ -28,11 +28,41 @@ const AntrianController = {
         try {
             const { token: user } = req.params
             await AntrianService.ambilNomorAntrian(req.body, user)
-            res.status(httpStatus.CREATED).json(Http.response(true, "Successfully ambil nomor Antrian", null));
+            res.status(httpStatus.CREATED).json(Http.response(true, "Successfully take Queue", null));
         } catch (error) {
             next(error)
         }
-    }
+    },
+
+    
+    getAllQueue: async (
+        _req: Request<IAuth.IToken, null, null>,
+        res: Response,
+        next: NextFunction
+    ) => {
+        try {
+            const queues = await AntrianService.getAllQueue()
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully get all queue", queues));
+        } catch (error) {
+            next(error)
+        }
+    },
+    detailQueueToday: async (
+        req: Request<IAuth.IToken, null, null>,
+        res: Response,
+        next: NextFunction
+    ) => {
+        try {
+            const { token: user } = req.params
+            const queues = await AntrianService.detailQueueToday(
+                user,
+                req.params.pathId,
+            )
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully get detail queue", queues));
+        } catch (error) {
+            next(error)
+        }
+    },
 }
 
 export { AntrianController }

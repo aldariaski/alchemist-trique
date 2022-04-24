@@ -21,7 +21,7 @@ export const appAuth =  async (
             
             req.params.token = {
               uid: decodedIdToken.uid,
-              displayName: user.displayName||decodedIdToken.email,
+              displayName: user.displayName ?? decodedIdToken.email.split("@")[0],
               email: decodedIdToken.email,
             };
             return next();
