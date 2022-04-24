@@ -331,25 +331,29 @@ describe("POST /v1/queue/take Positive test", () => {
     });
 })
 
-
-describe("GET /v1/queue tests", () => {
-
-    it("responds with code 400", async () => {
-
+describe("GET /v1/queue Negative test", () => {
+    beforeAll(() => {
         setupMockFirebaseAuthidTokenSuccess(admin)
         admin.initializeApp()
+    })
+
+    it("responds with code 400", async () => {
         await request(app)
             .get("/v1/queue/")
             .set({ Authorization: "Bearer dummyToken" })
             .send()
             .expect(httpStatus.BAD_REQUEST);
     });
+})
 
-    it("responds with code 201", async () => {
-
+describe("GET /v1/queue Positive test", () => {
+    beforeAll(() => {
         setupMockFirebaseAuthidTokenSuccess(admin)
         setupMockFirebaseFirestoreGetQueueSuccess(admin)
         admin.initializeApp()
+    })
+
+    it("responds with code 201", async () => {
         await request(app)
             .get("/v1/queue/")
             .set({ Authorization: "Bearer dummyToken" })
@@ -360,10 +364,12 @@ describe("GET /v1/queue tests", () => {
 
 describe("GET /v1/queue/:path tests", () => {
 
-    it("responds with code 400", async () => {
-
+    beforeAll(() => {
         setupMockFirebaseAuthidTokenSuccess(admin)
         admin.initializeApp()
+    })
+
+    it("responds with code 400", async () => {
         await request(app)
             .get("/v1/queue/123")
             .set({ Authorization: "Bearer dummyToken" })
