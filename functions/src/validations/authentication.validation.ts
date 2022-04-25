@@ -1,5 +1,6 @@
 import { object, string, boolean } from "./general.validation";
 
+const documentType = string.valid("SIUP", "NIB")
 const AuthenticationValidation = {
     postSignUp: {
         body: object({
@@ -16,22 +17,21 @@ const AuthenticationValidation = {
 
     postPASignUp: {
         body: object({
-            name: string.required().max(30),
-            email: string.required().max(50),
+            companyName: string.required().max(100),
+            companyEmail: string.required().max(50),
             password: string.required().max(20),
             phoneNumber: string.required().max(20),
             province: string.required().max(20),
             city: string.required().max(20),
             provinceCode: string.required().max(10),
             cityCode: string.required().max(10),
-            codoc: string.required().max(20),
+            documentType: documentType,
+            documentNumber: string.required().max(50),
             npwp: string.required().max(20),
-            pername: string.required().max(30),
-            peremail: string.required().max(50),
-            perNumber: string.required().max(20),
-            isVerified: boolean.required()
-        })
-    },
+            perName: string.required().max(100),
+            perEmail: string.required().max(50),
+            perPhoneNumber: string.required().max(20), })
+        },
     postForgotPassword: {
         body: object({
             email: string.required()
