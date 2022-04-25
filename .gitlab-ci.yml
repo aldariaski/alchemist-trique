@@ -16,9 +16,6 @@ SonarScanner Analysis:
     - apk add --no-cache nginx
     - apk add --update nodejs npm
     - cd functions
-    - npm cache clean --force
-    - rm -rf node_modules && rm ./package-lock.json && npm install
-    - npm install -g npm@7.6.0
     - npm install
     - npm run test
   script:
