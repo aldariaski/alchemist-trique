@@ -125,7 +125,7 @@ const setupMockFirebaseAuthidTokenSuccess = admin => {
     });
 }
 
-const setupMockFirebaseCreateAntrian = admin  => {
+const setupMockFirebaseCreateAntrian = admin => {
     const auth = jest.fn();
     const firestore = jest.fn();
     Object.defineProperty(admin, "auth", {
@@ -197,7 +197,8 @@ const setupMockFirebaseCreateAntrian = admin  => {
 
                 }
             }
-        )})
+            )
+        })
     })
 }
 
@@ -206,19 +207,19 @@ describe("POST /v1/queue/", () => {
         setupMockFirebaseAuthidTokenSuccess(admin)
         admin.initializeApp()
     })
-    
+
     it("responds with code 401", async () => {
         await request(app)
             .post("/v1/queue/")
             .expect(httpStatus.UNAUTHORIZED);
     });
-    
+
 })
 
 
 describe("POST /v1/queue/take Negative test", () => {
     beforeAll(() => {
-        
+
         setupMockFirebaseAuthidTokenSuccess(admin)
         setupMockFirebaseAuthAndFirestoreSuccess(admin)
         admin.initializeApp()
@@ -227,9 +228,9 @@ describe("POST /v1/queue/take Negative test", () => {
     it("responds with code 401", async () => {
 
         const body = {
-            antrianId: "cRlasZ84ZwrmXe9ekRwl"
+            queueId: "cRlasZ84ZwrmXe9ekRwl"
         }
-        
+
         await request(app)
             .post("/v1/queue/take")
             .send(body)
@@ -251,7 +252,7 @@ describe("POST /v1/queue/ Positive test", () => {
         admin.initializeApp()
 
         const body = {
-            antrianId: "cRlasZ84ZwrmXe9ekRwl"
+            queueId: "cRlasZ84ZwrmXe9ekRwl"
         }
 
         await request(app)
@@ -276,7 +277,7 @@ describe("POST /v1/queue/take Positive test", () => {
         admin.initializeApp()
 
         const body = {
-            antrianId: "cRlasZ84ZwrmXe9ekRwl"
+            queueId: "cRlasZ84ZwrmXe9ekRwl"
         }
 
         await request(app)
@@ -291,5 +292,4 @@ describe("POST /v1/queue/take Positive test", () => {
             .send(body)
             .expect(httpStatus.CREATED);
     });
-
 })
