@@ -33,7 +33,7 @@ SonarScanner Analysis:
       -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
 
 eslint:
-  image: node:latest
+  image: node:17.9.0
   stage: test
   before_script:
     - cd functions
@@ -47,7 +47,7 @@ eslint:
     - eslint src/**/*.ts
 
 coverage:
-  image: node:latest
+  image: node:17.9.0
   stage: test
   artifacts:
     name: coverage
