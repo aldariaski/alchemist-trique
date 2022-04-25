@@ -6,7 +6,6 @@ jest.mock("firebase-admin")
 jest.mock("firebase-functions")
 jest.mock("axios")
 
-
 const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
     const firestore = jest.fn();
     const auth = jest.fn();
@@ -41,62 +40,6 @@ const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
         configurable: true
     });
 };
-
-/*const setupMockFirebaseAuthAndFirestoreFailed = admin => {
-    const firestore = jest.fn();
-    const auth = jest.fn();
-    Object.defineProperty(admin, "firestore", {
-        get: jest.fn(() => firestore.mockImplementationOnce(() => {
-            return {
-                collection: jest.fn().mockImplementationOnce(() => {
-                    throw Error();
-                })
-            }
-        })),
-        configurable: true
-    });
-    Object.defineProperty(admin, "auth", {
-        get: jest.fn(() => {
-            return auth.mockImplementationOnce(() => {
-                return {
-                    createUser: jest.fn()
-                }
-            })
-        }),
-        configurable: true
-    });
-};
-
-const setupMockFirebaseAuthGeneratePasswordResetLinkSuccess = admin => {
-    const auth = jest.fn();
-    Object.defineProperty(admin, "auth", {
-        get: jest.fn(() => {
-            return auth.mockImplementationOnce(() => {
-                return {
-                    generatePasswordResetLink: jest.fn()
-                }
-            })
-        }),
-        configurable: true
-    });
-};
-
-const setupMockFirebaseAuthGeneratePasswordResetLinkError = admin => {
-    const auth = jest.fn();
-    Object.defineProperty(admin, "auth", {
-        get: jest.fn(() => {
-            return auth.mockImplementationOnce(() => {
-                return {
-                    generatePasswordResetLink: jest.fn(() => {
-                        throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
-                    })
-                }
-            })
-        }),
-        configurable: true
-    });
-};
-*/
 
 const setupMockFirebaseAuthidTokenSuccess = admin => {
     const auth = jest.fn();
