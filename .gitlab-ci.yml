@@ -16,6 +16,9 @@ SonarScanner Analysis:
     - apk add --no-cache nginx
     - apk add --update nodejs npm
     - cd functions
+    - npm cache clean --force
+    - rm -rf node_modules && rm ./package-lock.json && npm install
+    - npm install -g npm@7.6.0
     - npm install
     - npm run test
   script:
@@ -30,10 +33,13 @@ SonarScanner Analysis:
       -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info
 
 eslint:
-  image: node:latest
+  image: node:17.9.0
   stage: test
   before_script:
     - cd functions
+    - npm cache clean --force
+    - rm -rf node_modules && rm ./package-lock.json && npm install
+    - npm install -g npm@7.6.0
     - npm install
     - npm install -g eslint
     - npm install eslint-plugin-react@latest --save-dev
@@ -41,7 +47,7 @@ eslint:
     - eslint src/**/*.ts
 
 coverage:
-  image: node:latest
+  image: node:17.9.0
   stage: test
   artifacts:
     name: coverage
@@ -50,6 +56,9 @@ coverage:
   coverage: '/Lines\s*:\s*(\d+.?\d*)%/'
   before_script:
     - cd functions
+    - npm cache clean --force
+    - rm -rf node_modules && rm ./package-lock.json && npm install
+    - npm install -g npm@7.6.0
     - npm install
   script:
     - npm run test

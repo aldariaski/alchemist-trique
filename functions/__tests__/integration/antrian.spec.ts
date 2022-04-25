@@ -1,8 +1,7 @@
-import httpStatus from "http-status"
 import app from "@server/app"
 import request from "supertest"
+import httpStatus from "http-status"
 import * as admin from "firebase-admin";
-// import * as functions from "firebase-functions";
 jest.mock("firebase-admin")
 jest.mock("firebase-functions")
 jest.mock("axios")
@@ -42,16 +41,198 @@ const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
     });
 };
 
-describe("POST /v1/queue/createQueue", () => {
+const setupMockFirebaseAuthidTokenSuccess = admin => {
+    const auth = jest.fn();
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    verifyIdToken: jest.fn(() => {
+                        return {
+                            uid: "test",
+                            email: "mantap"
+                        }
+                    }),
+                    getUser: jest.fn(() => {
+                        return {
+                            displayName: "mocked"
+                        }
+                    }),
+                    revokeRefreshTokens: jest.fn(() => {
+                        return jest.fn()
+                    })
+                }
+            })
+        }),
+        configurable: true
+    });
+}
+
+const setupMockFirebaseCreateAntrian = admin => {
+    const auth = jest.fn();
+    const firestore = jest.fn();
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    verifyIdToken: jest.fn(() => {
+                        return {
+                            uid: "test",
+                            email: "mantap"
+                        }
+                    }),
+                    getUser: jest.fn(() => {
+                        return {
+                            displayName: "mocked"
+                        }
+                    }),
+                    revokeRefreshTokens: jest.fn(() => {
+                        return jest.fn()
+                    })
+                }
+            })
+        }),
+        configurable: true
+    });
+    Object.defineProperty(admin, "firestore", {
+        get: jest.fn(() => {
+            return firestore.mockImplementationOnce(() => {
+                return {
+                    collection: jest.fn(() => {
+                        return {
+                            doc: jest.fn(() => {
+                                return {
+                                    collection: jest.fn(() => {
+                                        return {
+                                            where: jest.fn(() => {
+                                                return {
+                                                    limit: jest.fn(() => {
+                                                        return {
+                                                            get: jest.fn(() => {
+                                                                return {
+                                                                    empty: true
+                                                                }
+                                                            })
+                                                        }
+                                                    })
+                                                }
+                                            }),
+                                            orderBy: jest.fn(() => {
+                                                return {
+                                                    limit: jest.fn(() => {
+                                                        return {
+                                                            get: jest.fn(() => {
+                                                                return {
+                                                                    empty: true
+                                                                }
+                                                            })
+                                                        }
+                                                    })
+                                                }
+                                            }),
+                                            add: jest.fn()
+                                        }
+                                    })
+                                }
+                            })
+                        }
+                    })
+
+                }
+            }
+            )
+        })
+    })
+}
+
+describe("POST /v1/queue/", () => {
     beforeAll(() => {
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 401", async () => {
+        await request(app)
+            .post("/v1/queue/")
+            .expect(httpStatus.UNAUTHORIZED);
+    });
+
+})
+
+
+describe("POST /v1/queue/take Negative test", () => {
+    beforeAll(() => {
+
+        setupMockFirebaseAuthidTokenSuccess(admin)
         setupMockFirebaseAuthAndFirestoreSuccess(admin)
         admin.initializeApp()
     })
-    
+
     it("responds with code 401", async () => {
+
+        const body = {
+            queueId: "cRlasZ84ZwrmXe9ekRwl"
+        }
+
         await request(app)
-            .post("/v1/queue/createQueue")
+            .post("/v1/queue/take")
+            .send(body)
             .expect(httpStatus.UNAUTHORIZED);
     });
-    
+
+})
+
+describe("POST /v1/queue/ Positive test", () => {
+    beforeAll(() => {
+
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        setupMockFirebaseAuthAndFirestoreSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 201", async () => {
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        admin.initializeApp()
+
+        const body = {
+            queueId: "cRlasZ84ZwrmXe9ekRwl"
+        }
+
+        await request(app)
+            .post("/v1/queue/")
+            .set({ Authorization: "Bearer dummyToken" })
+            .send(body)
+            .expect(httpStatus.CREATED);
+    });
+
+})
+
+describe("POST /v1/queue/take Positive test", () => {
+    beforeAll(() => {
+
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        setupMockFirebaseAuthAndFirestoreSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 201", async () => {
+        setupMockFirebaseCreateAntrian(admin)
+        admin.initializeApp()
+
+        const body = {
+            queueId: "cRlasZ84ZwrmXe9ekRwl"
+        }
+
+        await request(app)
+            .post("/v1/queue/")
+            .set({ Authorization: "Bearer dummyToken" })
+            .send(body);
+
+        console.log(body)
+        await request(app)
+            .post("/v1/queue/take")
+            .set({ Authorization: "Bearer dummyToken" })
+            .send(body)
+            .expect(httpStatus.CREATED);
+    });
 })
