@@ -1,9 +1,8 @@
-import { IAntrianController } from "../definitions/antrian";
+import { IAuth, IAntrianController } from "../definitions";
 import { Request, Response, NextFunction } from "express";
 import { AntrianService } from "../services/antrian.service";
 import httpStatus from "http-status";
 import { Http } from "../commons/http";
-import { IAuth } from "@definitions/auth";
 
 const AntrianController = {
     createAntrian: async (

@@ -1,5 +1,5 @@
-import { IAntrian, IAntrianController } from "@definitions/antrian"
-import { IAuth } from "@definitions/auth"
+import { IAntrian, IAntrianController } from "../definitions"
+import { IAuth } from "../definitions"
 import httpStatus from "http-status";
 import { ApiError } from "../commons";
 import * as functions from "firebase-functions"
