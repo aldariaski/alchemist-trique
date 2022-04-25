@@ -1,22 +1,23 @@
-import { IAntrian, IAntrianController } from "@definitions/antrian"
-import { IAuth } from "@definitions/auth"
+import { IAntrian, IAntrianController } from "../definitions"
+import { IAuth } from "../definitions"
 import httpStatus from "http-status";
 import { ApiError } from "../commons";
 import * as functions from "firebase-functions"
 import * as admin from "firebase-admin"
 import { FirestoreCollections } from "../constants/firestore.collections";
-import { getCurrentUnixDate, getCurrentUnixTimestamp } from ".././utils/datetime";
+import { getCurrentUnixTimestamp, getCurrentUnixMonth } from ".././utils/datetime";
 
 const AntrianService = {
     createAntrian: async (
         data: IAntrianController.ICreateAntrianController,
-        user: IAuth.IUserInformationData) => {
+        user: IAuth.IUserInformationData,
+    ) => {
         try {
-            const map: IAntrian.IAntrianInformation = {
+            const map: IAntrian.IAntrianListInformation = {
                 name: data.name,
                 description: data.description,
                 loket: data.loket,
-                jadwal: data.jadwal,
+                schedule: data.schedule,
                 createdAt: getCurrentUnixTimestamp(),
                 createdBy: user,
                 deletedAt: null
@@ -30,47 +31,47 @@ const AntrianService = {
 
     ambilNomorAntrian: async (
         data: IAntrianController.IAmbilNomorAntrianController,
-        user: IAuth.IUserInformationData) => {
+        user: IAuth.IUserInformationData,
+    ) => {
         try {
-            const date = getCurrentUnixDate()
+            const month = getCurrentUnixMonth()
             let queueNumber = 1
             const validateSnapshot = await admin.firestore().collection(FirestoreCollections.QUEUES).
-                doc(data.antrianId).collection(date.toString()).
+                doc(data.queueId).collection(month.toString()).
                 where("takenBy.uid", "==", user.uid).limit(1).get()
 
-            if(!validateSnapshot.empty) {
+            if (!validateSnapshot.empty) {
                 throw new ApiError(httpStatus.BAD_REQUEST, "Kamu sedang dalam antrian ini", true)
             }
 
             const snapshot = await admin.firestore().collection(FirestoreCollections.QUEUES).
-                doc(data.antrianId).collection(date.toString()).
+                doc(data.queueId).collection(month.toString()).
                 orderBy("queueNumber", "desc").limit(1).get()
 
-            if(!snapshot.empty) {
-                queueNumber = snapshot.docs[0]?.data()?.queueNumber||1
+            if (!snapshot.empty) {
+                queueNumber = snapshot.docs[0]?.data()?.queueNumber || 1
             }
 
             const map: IAntrian.IAntrianTiket = {
                 takenBy: user,
                 createdAt: getCurrentUnixTimestamp(),
-                queueDate: date,
+                queueDate: month,
                 deletedAt: null,
                 queueNumber: queueNumber,
-                antrianId: data.antrianId,
+                queueId: data.queueId,
                 status: "WAITING"
             }
 
             await admin.firestore().collection(FirestoreCollections.QUEUES).
-                doc(data.antrianId).collection(date.toString()).add(map)
+                doc(data.queueId).collection(month.toString()).add(map)
 
         } catch (error) {
             functions.logger.log(error)
-            if(error instanceof ApiError) {
+            if (error instanceof ApiError) {
                 throw error
             }
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
     }
 }
-
 export { AntrianService }
