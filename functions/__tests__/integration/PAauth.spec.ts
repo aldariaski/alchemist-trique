@@ -65,13 +65,53 @@ const setupMockFirebaseAuthResolvedAndFirestoreSuccess = admin => {
         get: jest.fn(() => {
             return auth.mockImplementationOnce(() => {
                 return {
-                    createUser: jest.fn().mockImplementation(() => Promise.resolve({'uid': 'mockedUID'}))
+                    createUser: jest.fn().mockImplementation(() => Promise.resolve({"uid": "mockedUID"}))
                 }
             })
         }),
         configurable: true
     });
 };
+
+const setupMockFirebaseCreateUser = admin => {
+    const firestore = jest.fn();
+    const auth = jest.fn();
+    Object.defineProperty(admin, "firestore", {
+        get: jest.fn(() => firestore.mockImplementationOnce(() => {
+            return {
+                collection: jest.fn().mockImplementationOnce(() => {
+                    return {
+                        add: jest.fn(() => {
+                            return {
+                                catch: jest.fn()
+                            }
+                        }),
+                        doc: jest.fn().mockImplementationOnce(() => {
+                            return {
+                                set: jest.fn(() => {
+                                    return {
+                                        catch: jest.fn()
+                                    }
+                                })
+                            }
+                        })
+                    }
+                })
+            }
+        })),
+        configurable: true
+    });
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    createUser: jest.fn().mockImplementation(() => Promise.resolve({"uid": "mockedUID"}))
+                }
+            })
+        }),
+        configurable: true
+    });
+}
 
 describe("POST /v1/authentication/PAsignup Negative Case", () => {
     beforeEach(() => {    
@@ -170,5 +210,42 @@ describe("POST /v1/authentication/PAsignup Positive Case", () => {
             .post("/v1/authentication/PAsignup")
             .send(body)
             .expect(httpStatus.CREATED);
+    });
+});
+
+describe("POST /v1/authentication/verify Positive Case", () => {
+
+    beforeAll(() => {
+        setupMockFirebaseAuthResolvedAndFirestoreSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 201", async () => {
+        setupMockFirebaseCreateUser(admin);
+        const body = {
+            companyName: "companyName",
+            companyEmail: "companyEmail",
+            password: "password",
+            phoneNumber: "phoneNumber",
+            province: "province",
+            city: "city",
+            provinceCode: "11",
+            cityCode: "1101",
+            documentType: "SIUP",
+            documentNumber: "documentNumber",
+            npwp: "npwp",
+            perName: "perName",
+            perEmail: "perEmail",
+            perPhoneNumber: "perPhoneNumber",
+        };
+
+        await request(app)
+            .post("/v1/authentication/PAsignup")
+            .send(body)
+
+        await request(app)
+            .post("/v1/authentication/verify")
+            .send({perEmail: "perEmail"})
+            //.expect(httpStatus.CREATED);
     });
 });

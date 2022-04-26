@@ -52,7 +52,7 @@ declare namespace IAuthController {
 
   interface IVerify {
     email: string;
-    isVerified: boolean;
+    //isVerified: true;
   }
 }
 
