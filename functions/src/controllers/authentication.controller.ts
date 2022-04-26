@@ -67,6 +67,30 @@ const AuthenticationController = {
             res.status(httpStatus.CREATED).json(Http.response(true, "Successfully sign in", null));
         } catch (error) {
             next(error)
+        }},
+        
+    changePassword: async (
+        req: Request<IAuth.IToken, null, IAuthController.IPostChangePasswordRequest>,
+        res: Response,
+        next: NextFunction
+    ) => {
+        try {
+            await AuthenticationService.changePassword(req.body,req.params)
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully change password", null));
+        } catch (error) {
+            next(error)
+        }
+    },
+    PAbyName: async (
+        req: Request<null, null, IAuthController.IPostPAbyNameRequest>,
+        res: Response,
+        next: NextFunction,
+    ) => {
+        try {
+            const url = await AuthenticationService.PembukaAntrianByName(req.body)
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully send reset password link", url));
+        } catch (error) {
+            next(error)
         }
     },
 }
