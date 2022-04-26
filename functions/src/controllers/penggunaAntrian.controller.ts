@@ -6,12 +6,12 @@ import { PenggunaAntrianService } from "../services/penggunaAntrian.service"
 
 const PenggunaAntrianController ={
     finduser: async (
-        req: Request<null, null, IPenggunaAntrian.IUserFind>,
+        req: Request<null, null, IPenggunaAntrian.IFindUser>,
         res: Response,
         next: NextFunction,
     ) => {
         try {
-            await PenggunaAntrianService.Finduser(req.body)
+            await PenggunaAntrianService.findUser(req.body)
             res.status(httpStatus.CREATED).json(Http.response(true, "Successfully Found", null));
         } catch (error) {
             next(error)

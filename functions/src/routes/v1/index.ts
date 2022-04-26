@@ -18,7 +18,7 @@ const defaultRoutes = [
     route: locationRoute,
   },
   {
-    path: "/penggunaantrian",
+    path: "/penggunaAntrian",
     route: penggunaAntrianRoute,
   },
   {

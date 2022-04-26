@@ -1,5 +1,5 @@
 declare namespace IPenggunaAntrian {
-  interface IUserFind {
+  interface IFindUser {
     name:string;
   }
 }
