@@ -68,6 +68,7 @@ const AuthenticationController = {
         } catch (error) {
             next(error)
         }},
+        
     changePassword: async (
         req: Request<IAuth.IToken, null, IAuthController.IPostChangePasswordRequest>,
         res: Response,

@@ -183,7 +183,7 @@ describe("POST /v1/authentication/signup Negative case", () => {
     })
 
     it("responds with code 400", async () => {
-        jest.setTimeout(10000);
+        jest.setTimeout(8000);
         await request(app)
             .post("/v1/authentication/signup")
             .expect(httpStatus.BAD_REQUEST);
