@@ -175,7 +175,7 @@ const setupMockFirebaseAuthidTokenSuccess = admin => {
         configurable: true
     });
 }
-
+/*
 const setupMockFirebasePembukaAntrianByName = admin => {
     const auth = jest.fn();
     const firestore = jest.fn();
@@ -226,6 +226,7 @@ const setupMockFirebasePembukaAntrianByName = admin => {
         })
     })
 }
+*/
 /*
 const setupMockFirebaseChangePassword = admin => {
     const auth = jest.fn();
@@ -446,7 +447,7 @@ describe("POST /v1/authentication/change-password failed", () => {
             .expect(httpStatus.UNAUTHORIZED);
     });
 })
-
+/*
 describe("POST /v1/authentication/getPAbyName success", () => {
     
     it("responds with code 200", async() => {
@@ -470,7 +471,7 @@ describe("POST /v1/authentication/getPAbyName success", () => {
             .expect(httpStatus.OK);
     })
 })
-/*
+
 describe("POST /v1/authentication/changePassword success", () => {
     
     it("responds with code 200", async() => {
