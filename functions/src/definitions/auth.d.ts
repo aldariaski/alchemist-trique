@@ -11,7 +11,6 @@ declare namespace IAuth {
   }
 }
 
-
 declare namespace IAuthController {
   type DocumentType = "SIUP" | "NIB"
   interface IPostSignUpRequest {

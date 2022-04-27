@@ -18,6 +18,20 @@ const AntrianController = {
         } catch (error) {
             next(error)
         }
+    },
+
+    ambilNomorAntrian: async (
+        req: Request<IAuth.IToken, null, IAntrianController.IAmbilNomorAntrianController>,
+        res: Response,
+        next: NextFunction
+    ) => {
+        try {
+            const { token: user } = req.params
+            await AntrianService.ambilNomorAntrian(req.body, user)
+            res.status(httpStatus.CREATED).json(Http.response(true, "Successfully ambil nomor Antrian", null));
+        } catch (error) {
+            next(error)
+        }
     }
 }
 
