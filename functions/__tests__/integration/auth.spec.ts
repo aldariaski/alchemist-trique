@@ -176,6 +176,73 @@ const setupMockFirebaseAuthidTokenSuccess = admin => {
     });
 }
 
+const setupMockFirebasePembukaAntrianByName = admin => {
+    const auth = jest.fn();
+    const firestore = jest.fn();
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    verifyIdToken: jest.fn(() => {
+                        return {
+                            uid: "test",
+                            email: "mantap"
+                        }
+                    }),
+                    getUser: jest.fn(() => {
+                        return {
+                            displayName: "mocked"
+                        }
+                    }),
+                    revokeRefreshTokens: jest.fn(() => {
+                        return jest.fn()
+                    })
+                }
+            })
+        }),
+        configurable: true
+    });
+    Object.defineProperty(admin, "firestore", {
+        get: jest.fn(() => {
+            return firestore.mockImplementationOnce(() => {
+                return {
+                    collection: jest.fn(() => {
+                        return {
+                            get: jest.fn(() => {
+                                return {
+                                    forEach: jest.fn(() => {
+                                        return {
+                                            dataPAName: "ravi"
+                                        }
+                                    })
+                                }
+                            })
+                        }
+                    })
+
+                }
+            }
+            )
+        })
+    })
+}
+/*
+const setupMockFirebaseChangePassword = admin => {
+    const auth = jest.fn();
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    updateUser: jest.fn(() => {
+                        return jest.fn()
+                    }) 
+                }
+            })
+        }),
+        configurable: true
+    });
+}
+*/
 describe("POST /v1/authentication/signup Negative case", () => {
     beforeEach(() => {
         setupMockFirebaseAuthResolvedAndFirestoreSuccess(admin)
@@ -379,3 +446,52 @@ describe("POST /v1/authentication/change-password failed", () => {
             .expect(httpStatus.UNAUTHORIZED);
     });
 })
+
+describe("POST /v1/authentication/getPAbyName success", () => {
+    
+    it("responds with code 200", async() => {
+        setupMockFirebasePembukaAntrianByName(admin)
+        admin.initializeApp()
+
+        const body = {
+            name: "ravi"
+        }
+
+        await request(app)
+            .post("/v1/authentication/getPAbyName")
+            .set({ Authorization: "Bearer dummyToken" })
+            .send(body);
+
+        console.log(body)
+        await request(app)
+            .post("/v1/authentication/getPAbyName")
+            .set({ Authorization: "Bearer dummyToken" })
+            .send(body)
+            .expect(httpStatus.OK);
+    })
+})
+/*
+describe("POST /v1/authentication/changePassword success", () => {
+    
+    it("responds with code 200", async() => {
+        setupMockFirebaseChangePassword(admin)
+        admin.initializeApp()
+
+        const body = {
+            password: "ravi"
+        }
+
+        await request(app)
+            .post("/v1/authentication/changePassword")
+            .set({ Authorization: "Bearer dummyToken" })
+            .send(body);
+
+        console.log(body)
+        await request(app)
+            .post("/v1/authentication/changePassword")
+            .set({ Authorization: "Bearer dummyToken" })
+            .send(body)
+            .expect(httpStatus.OK);
+    })
+})
+*/
