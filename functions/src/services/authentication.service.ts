@@ -161,23 +161,6 @@ const AuthenticationService = {
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
     },
-    PembukaAntrianByName: async (
-        data: IAuthController.IPostPAbyNameRequest) => {
-        try {
-            const listDataPA = [];
-            (await admin.firestore().collection(FirestoreCollections.USERS).get()).forEach( (dataPA) => {
-                if(dataPA.data.name == data.name){
-                    listDataPA.push(dataPA)
-                }
-            });
-                
-            return listDataPA
-        }
-        catch (error) {
-            functions.logger.log(error)
-            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
-        }
-    },
 
     logout: async (
         data: IAuth.IToken) => {
@@ -195,7 +178,6 @@ const AuthenticationService = {
             await admin.auth().updateUser(uid.token.uid,{
                 password: data.newPassword
             }).catch((error) => {
-                console.log(error);
                 throw new ApiError(httpStatus.BAD_REQUEST, error.message, true)
             })
             return
