@@ -371,4 +371,11 @@ describe("POST /v1/authentication/change-password failed", () => {
             .set({ password: "password", Authorization: "Bearer dummyToken" })
             .expect(httpStatus.BAD_REQUEST);
     });
+    it("responds with code 401", async () => {
+
+        await request(app)
+            .post("/v1/authentication/changePassword")
+            .set({ password: "password"})
+            .expect(httpStatus.UNAUTHORIZED);
+    });
 })
