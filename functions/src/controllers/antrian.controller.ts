@@ -21,9 +21,9 @@ const AntrianController = {
     },
 
     ambilNomorAntrian: async (
-        req: Request<IAuth.IToken, null, IAntrianController.IAmbilNomorAntrianController>,
-        res: Response,
-        next: NextFunction
+      req: Request<IAuth.IToken, null, IAntrianController.IAmbilNomorAntrianController>,
+      res: Response,
+      next: NextFunction
     ) => {
         try {
             const { token: user } = req.params
