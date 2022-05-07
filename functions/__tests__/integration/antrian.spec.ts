@@ -145,6 +145,55 @@ const setupMockFirebaseCreateAntrian = admin => {
     })
 }
 
+const setupMockFirebaseAuthidTokenAndFirestoreSuccess = admin => {
+    const auth = jest.fn();
+    const firestore = jest.fn();
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    verifyIdToken: jest.fn(() => {
+                        return {
+                            uid: "test",
+                            email: "mantap"
+                        }
+                    }),
+                    getUser: jest.fn(() => {
+                        return {
+                            displayName: "mocked"
+                        }
+                    }),
+                    revokeRefreshTokens: jest.fn(() => {
+                        return jest.fn()
+                    })
+                }
+            })
+        }),
+        configurable: true
+    });
+    Object.defineProperty(admin, "firestore", {
+        get: jest.fn(() => firestore.mockImplementationOnce(() => {
+            return {
+                collection: jest.fn().mockImplementationOnce(() => {
+                    return {
+                        add: jest.fn(() => {
+                            return {
+                                catch: jest.fn()
+                            }
+                        }),
+                        doc: jest.fn().mockImplementationOnce(() => {
+                            return {
+                                get: jest.fn().mockImplementation(() => Promise.resolve({}))
+                            }
+                        }) 
+                    }
+                })
+            }
+        })),
+        configurable: true
+    });
+}
+
 
 describe("POST /v1/queue/", () => {
     beforeAll(() => {
@@ -235,3 +284,34 @@ describe("POST /v1/queue/take Positive test", () => {
             .expect(httpStatus.CREATED);
     });
 })
+
+describe("GET /v1/queue/detail/:pathId Negative Case", () => {
+
+    beforeAll(() => {
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 404", async () => {
+
+        await request(app)
+            .get("/v1/queue/detail/123asd")
+            .set({ Authorization: "Bearer dummyToken" })
+            .expect(httpStatus.BAD_REQUEST);
+    });
+});
+
+describe("GET /v1/queue/detail/:pathId Positive Case", () => {
+
+    beforeAll(() => {
+        setupMockFirebaseAuthidTokenAndFirestoreSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 200", async () => {
+        await request(app)
+            .get("/v1/queue/detail/123asd")
+            .set({ Authorization: "Bearer dummyToken" })
+            .expect(httpStatus.OK);
+    });
+});
