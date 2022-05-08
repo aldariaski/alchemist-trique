@@ -30,7 +30,7 @@ const UserController = {
     ) => {
         try {
             const url = await UserService.PembukaAntrianByName(req.body)
-            res.status(httpStatus.OK).json(Http.response(true, "Successfully send reset password link", url));
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully Search Pembuka Antrian by name", url));
         } catch (error) {
             next(error)
         }
