@@ -163,7 +163,7 @@ describe("POST /v1/authentication/PAsignup Negative Case", () => {
                 phoneNumber: "phoneNumber",
                 province: "province",
                 city: "city",
-                provinceCode: "999999999",
+                provinceCode: "11",
                 cityCode: "1101",
                 documentType: "SIUP",
                 documentNumber: "documentNumber",

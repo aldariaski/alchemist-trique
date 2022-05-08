@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
   <file path="C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\PAauth.spec.ts">
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 400" duration="150"/>
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad cityCode" duration="52"/>
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad provinceCode" duration="51"/>
-    <testCase name="POST /v1/authentication/PAsignup Positive Case responds with code 201" duration="17"/>
-    <testCase name="POST /v1/authentication/verify Positive Case responds with code 201" duration="36"/>
+    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 400" duration="426"/>
+    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad cityCode" duration="40"/>
+    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad provinceCode" duration="40"/>
+    <testCase name="POST /v1/authentication/PAsignup Positive Case responds with code 201" duration="14"/>
+    <testCase name="POST /v1/authentication/verify Positive Case responds with code 201" duration="23"/>
   </file>
 </testExecutions>
