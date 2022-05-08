@@ -24,7 +24,11 @@ const UserService = {
         try {
             const listDataPA = [];
             (await admin.firestore().collection(FirestoreCollections.USERS).limit(100).get()).forEach( (dataPA) => {
-                if(dataPA.data.name == data.name){
+                
+                if (dataPA.data().name == null) {
+                    return 
+                }
+                if((dataPA.data().name.toLowerCase()).includes((data.name).toLowerCase())) {
                     listDataPA.push(dataPA)
                 }
             });
