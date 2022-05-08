@@ -68,18 +68,7 @@ const AuthenticationController = {
         } catch (error) {
             next(error)
         }},
-    PAbyName: async (
-        req: Request<null, null, IAuthController.IPostPAbyNameRequest>,
-        res: Response,
-        next: NextFunction,
-    ) => {
-        try {
-            const url = await AuthenticationService.PembukaAntrianByName(req.body)
-            res.status(httpStatus.OK).json(Http.response(true, "Successfully send reset password link", url));
-        } catch (error) {
-            next(error)
-        }
-    },
+    
 }
 
 export { AuthenticationController }

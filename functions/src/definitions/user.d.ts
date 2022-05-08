@@ -40,6 +40,9 @@ declare namespace IUserController {
         searchKey?: string;
         startAfter?: string;
     }
+    interface ISearchPAbyNameRequest {
+        name: string;
+    }
 }
 
 export { IUser, IUserController }

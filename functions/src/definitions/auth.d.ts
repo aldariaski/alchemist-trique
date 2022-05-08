@@ -50,9 +50,7 @@ declare namespace IAuthController {
     password: string;
   }
 
-  interface IPostPAbyNameRequest {
-    name: string;
-  }
+  
 }
 
 export { IAuth, IAuthController };
