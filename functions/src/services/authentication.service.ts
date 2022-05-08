@@ -166,9 +166,16 @@ const AuthenticationService = {
         try {
             const listDataPA = [];
             (await admin.firestore().collection(FirestoreCollections.USERS).get()).forEach( (dataPA) => {
-                if(dataPA.data.name == data.name){
+                
+                if (dataPA.data().name == null) {
+                    return      // continue forEach
+                }
+                if((dataPA.data().name.toLowerCase()).includes((data.name).toLowerCase())) {
                     listDataPA.push(dataPA)
                 }
+                // if(dataPA.data.name == data.name){
+                //     listDataPA.push(dataPA)
+                // }
             });
                 
             return listDataPA
