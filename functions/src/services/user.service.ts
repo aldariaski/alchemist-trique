@@ -23,12 +23,12 @@ const UserService = {
         data: IUserController.ISearchPAbyNameRequest) => {
         try {
             const listDataPA = [];
-            (await admin.firestore().collection(FirestoreCollections.USERS).limit(100).get()).forEach( (dataPA) => {
+            (await admin.firestore().collection(FirestoreCollections.PAUSERS).limit(100).get()).forEach( (dataPA) => {
                 
-                if (dataPA.data().name == null) {
+                if (dataPA.data().perName == null) {
                     return 
                 }
-                if((dataPA.data().name.toLowerCase()).includes((data.name).toLowerCase())) {
+                if((dataPA.data().perName.toLowerCase()).includes((data.name).toLowerCase())) {
                     listDataPA.push(dataPA)
                 }
             });
