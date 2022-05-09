@@ -103,6 +103,25 @@ const setupMockFirestoreUpdateUserSuccess = admin => {
     });
 }
 
+
+const setupMockFirestoreUpdateUserFailed = admin => {
+    const firestore = jest.fn();
+    Object.defineProperty(admin, "firestore", {
+        get: jest.fn(() => firestore.mockImplementationOnce(() => {
+            return {
+                collection: jest.fn().mockImplementationOnce(() => {
+                    return {
+                        doc: jest.fn().mockImplementationOnce(() => {
+                            throw Error
+                        }) 
+                    }
+                })
+            }
+        })),
+        configurable: true
+    });
+}
+
 describe("GET /v1/users/detail/:pathId Negative Case", () => {
 
     beforeAll(() => {
@@ -166,13 +185,15 @@ describe("PUT /v1/users Positive Case", () => {
 describe("PUT /v1/users Negative Case", () => {
 
     beforeAll(() => {
-        setupMockFirebaseAuthidTokenAndFirestoreSuccess(admin)
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        setupMockFirestoreUpdateUserFailed(admin)
         admin.initializeApp()
     })
 
-    it("responds with code 403", async () => {
+    it("responds with code 400", async () => {
         await request(app)
             .put("/v1/users")
-            .expect(httpStatus.UNAUTHORIZED);
+            .set({ Authorization: "Bearer dummyToken" })
+            .expect(httpStatus.BAD_REQUEST);
     });
 });
