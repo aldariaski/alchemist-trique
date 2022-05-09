@@ -3,7 +3,7 @@ import { ApiError } from "../commons";
 import * as admin from "firebase-admin"
 import * as functions from "firebase-functions"
 import { FirestoreCollections } from "../constants/firestore.collections";
-import { IUser } from "../definitions"
+import { IUser, IUserController } from "../definitions"
 
 const UserService = {
     getDetailUser: async (
@@ -19,6 +19,21 @@ const UserService = {
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
     },
+    updateProfile: async (
+        uid: string,
+        data: IUserController.IPutUserRequest,
+    ) => {
+        try {
+        
+            await admin.firestore()
+                .collection(FirestoreCollections.USERS)
+                .doc(uid).update(data);
+        } catch (error) {
+            functions.logger.log(error)
+            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+        }
+    },
+
 }
 
 export { UserService }

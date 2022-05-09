@@ -40,6 +40,16 @@ declare namespace IUserController {
         searchKey?: string;
         startAfter?: string;
     }
+
+    interface IPutUserRequest {
+        name: string;
+        email: string;
+        phoneNumber: string;
+        province: string;
+        city: string;
+        provinceCode: string;
+        cityCode: string;
+    }
 }
 
 export { IUser, IUserController }

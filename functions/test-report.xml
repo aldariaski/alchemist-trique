@@ -1,52 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
-  <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\antrian.spec.ts">
-    <testCase name="POST /v1/queue/ responds with code 401" duration="168"/>
-    <testCase name="POST /v1/queue/take Negative test responds with code 401" duration="134"/>
-    <testCase name="POST /v1/queue/ Positive test responds with code 201" duration="86"/>
-    <testCase name="POST /v1/queue/take Positive test responds with code 201" duration="531"/>
-    <testCase name="GET /v1/queue Negative test responds with code 400" duration="73"/>
-    <testCase name="GET /v1/queue Positive test responds with code 201" duration="50"/>
-    <testCase name="GET /v1/queue/:path tests responds with code 400" duration="20"/>
-  </file>
   <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\app.spec.ts">
-    <testCase name="GET / responds with code 200" duration="130"/>
-    <testCase name="GET /test responds with code 401" duration="112"/>
-    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="178"/>
+    <testCase name="GET / responds with code 200" duration="112"/>
+    <testCase name="GET /test responds with code 401" duration="78"/>
+    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="135"/>
+  </file>
+  <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\user.spec.ts">
+    <testCase name="GET /v1/users/detail/:pathId Negative Case responds with code 404" duration="142"/>
+    <testCase name="GET /v1/users/detail/:pathId Positive Case responds with code 200" duration="51"/>
+    <testCase name="PUT /v1/users Positive Case responds with code 200" duration="203"/>
+    <testCase name="PUT /v1/users Negative Case responds with code 403" duration="132"/>
   </file>
   <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\location.spec.ts">
     <testCase name="GET /v1/location/province responds with code 200" duration="145"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="64"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="11"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="45"/>
-    <testCase name="GET /v1/location/city responds with code 200" duration="57"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="52"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="58"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="60"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="136"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="51"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="69"/>
+    <testCase name="GET /v1/location/city responds with code 200" duration="76"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="69"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="86"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="61"/>
   </file>
-  <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\PAauth.spec.ts">
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 400" duration="201"/>
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad cityCode" duration="92"/>
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad provinceCode" duration="153"/>
-    <testCase name="POST /v1/authentication/PAsignup Positive Case responds with code 201" duration="73"/>
+  <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\antrian.spec.ts">
+    <testCase name="POST /v1/queue/ responds with code 401" duration="138"/>
+    <testCase name="POST /v1/queue/take Negative test responds with code 401" duration="104"/>
+    <testCase name="POST /v1/queue/ Positive test responds with code 201" duration="71"/>
+    <testCase name="POST /v1/queue/take Positive test responds with code 201" duration="369"/>
+    <testCase name="GET /v1/queue Negative test responds with code 400" duration="64"/>
+    <testCase name="GET /v1/queue Positive test responds with code 201" duration="50"/>
+    <testCase name="GET /v1/queue/:path tests responds with code 400" duration="66"/>
   </file>
   <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\auth.spec.ts">
-    <testCase name="POST /v1/authentication/signup Negative case responds with code 400" duration="301"/>
-    <testCase name="POST /v1/authentication/signup Negative case responds with code 404, Bad cityCode" duration="164"/>
-    <testCase name="POST /v1/authentication/signup Negative case responds with code 404, Bad provinceCode" duration="85"/>
-    <testCase name="POST v1/authentication/signup Positive Case responds with code 201" duration="70"/>
-    <testCase name="POST /v1/authentication/logout 200 responds with code 200" duration="68"/>
-    <testCase name="POST /v1/authentication/logout 401 responds with code 401" duration="113"/>
-    <testCase name="POST /v1/authentication/forgot-password success responds with code 200" duration="45"/>
-    <testCase name="POST /v1/authentication/forgot-password failed responds with code 400" duration="49"/>
-    <testCase name="POST /v1/authentication/signin responds with code 400" duration="52"/>
-    <testCase name="POST /v1/authentication/signin responds with code 200" duration="0"/>
-    <testCase name="POST /v1/authentication/signin failed responds with code 404" duration="44"/>
+    <testCase name="POST /v1/authentication/signup Negative case responds with code 400" duration="593"/>
+    <testCase name="POST /v1/authentication/signup Negative case responds with code 404, Bad cityCode" duration="54"/>
+    <testCase name="POST /v1/authentication/signup Negative case responds with code 404, Bad provinceCode" duration="35"/>
+    <testCase name="POST v1/authentication/signup Positive Case responds with code 201" duration="17"/>
+    <testCase name="POST /v1/authentication/logout 200 responds with code 200" duration="22"/>
+    <testCase name="POST /v1/authentication/logout 401 responds with code 401" duration="61"/>
+    <testCase name="POST /v1/authentication/forgot-password success responds with code 200" duration="15"/>
+    <testCase name="POST /v1/authentication/forgot-password failed responds with code 400" duration="23"/>
+    <testCase name="POST /v1/authentication/signin responds with code 400" duration="68"/>
+    <testCase name="POST /v1/authentication/signin responds with code 200" duration="2"/>
+    <testCase name="POST /v1/authentication/signin failed responds with code 404" duration="12"/>
   </file>
-  <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\user.spec.ts">
-    <testCase name="GET /v1/users/detail/:pathId Negative Case responds with code 404" duration="191"/>
-    <testCase name="GET /v1/users/detail/:pathId Positive Case responds with code 200" duration="64"/>
-    <testCase name="PUT /v1/users Positive Case responds with code 200" duration="181"/>
-    <testCase name="PUT /v1/users Negative Case responds with code 403" duration="93"/>
+  <file path="C:\Users\evan1\Desktop\projectgit\kuliah\Alchemist\functions\__tests__\integration\PAauth.spec.ts">
+    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 400" duration="608"/>
+    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad cityCode" duration="91"/>
+    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad provinceCode" duration="101"/>
+    <testCase name="POST /v1/authentication/PAsignup Positive Case responds with code 201" duration="61"/>
   </file>
 </testExecutions>
