@@ -19,7 +19,6 @@ const UserService = {
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
     },
-
 }
 
 export { UserService }

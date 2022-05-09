@@ -21,7 +21,6 @@ const UserController = {
     } catch (e) {
       next(e)
     }
-
   },
 }
 

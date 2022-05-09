@@ -5,7 +5,7 @@ import { ApiError } from "../commons";
 import * as functions from "firebase-functions"
 import * as admin from "firebase-admin"
 import { FirestoreCollections } from "../constants/firestore.collections";
-import { getCurrentUnixTimestamp, getCurrentUnixMonth } from ".././utils/datetime";
+import { getCurrentUnixTimestamp, getCurrentUnixMonth, getCurrentUnixDate } from ".././utils/datetime";
 
 const AntrianService = {
     createAntrian: async (
@@ -17,7 +17,9 @@ const AntrianService = {
                 name: data.name,
                 description: data.description,
                 loket: data.loket,
-                schedule: data.schedule,
+                startSchedule: data.startSchedule,
+                endSchedule: data.endSchedule,
+                address: data.address,
                 createdAt: getCurrentUnixTimestamp(),
                 createdBy: user,
                 deletedAt: null
@@ -35,26 +37,37 @@ const AntrianService = {
     ) => {
         try {
             const month = getCurrentUnixMonth()
+            const day = getCurrentUnixDate()
             let queueNumber = 1
-            const validateSnapshot = await admin.firestore().collection(FirestoreCollections.QUEUES).
-                doc(data.queueId).collection(month.toString()).
-                where("takenBy.uid", "==", user.uid).limit(1).get()
+            const validateSnapshot = await admin.firestore()
+                .collection(FirestoreCollections.QUEUES)
+                .doc(data.queueId)
+                .collection(month.toString())
+                .where("takenBy.uid", "==", user.uid)
+                .where("createdDay", "==", day)
+                .limit(1).get()
 
             if (!validateSnapshot.empty) {
                 throw new ApiError(httpStatus.BAD_REQUEST, "Kamu sedang dalam antrian ini", true)
             }
 
-            const snapshot = await admin.firestore().collection(FirestoreCollections.QUEUES).
-                doc(data.queueId).collection(month.toString()).
-                orderBy("queueNumber", "desc").limit(1).get()
+            const snapshot = await admin.firestore()
+                .collection(FirestoreCollections.QUEUES)
+                .doc(data.queueId)
+                .collection(month.toString())
+                .where("createdDay", "==", day)
+                .orderBy("queueNumber", "desc")
+                .limit(1).get()
 
             if (!snapshot.empty) {
-                queueNumber = snapshot.docs[0]?.data()?.queueNumber || 1
+                queueNumber = snapshot.docs[0]?.data()?.queueNumber || 0
+                queueNumber++
             }
 
             const map: IAntrian.IAntrianTiket = {
                 takenBy: user,
                 createdAt: getCurrentUnixTimestamp(),
+                createdDay: day,
                 queueDate: month,
                 deletedAt: null,
                 queueNumber: queueNumber,
@@ -62,10 +75,20 @@ const AntrianService = {
                 status: "WAITING"
             }
 
-            await admin.firestore().collection(FirestoreCollections.QUEUES).
-                doc(data.queueId).collection(month.toString()).add(map)
+            await admin.firestore()
+                .collection(FirestoreCollections.QUEUES)
+                .doc(data.queueId)
+                .collection(month.toString()).add(map)
+
+            await admin.firestore()
+                .collection(FirestoreCollections.USERS)
+                .doc(user.uid)
+                .update({
+                    queues: admin.firestore.FieldValue.arrayUnion(map)
+                })
 
         } catch (error) {
+            console.log("errorrr", error)
             functions.logger.log(error)
             if (error instanceof ApiError) {
                 throw error
@@ -79,8 +102,10 @@ const AntrianService = {
             const list: Array<any> = []
             const snapshot = await admin.firestore()
                 .collection(FirestoreCollections.QUEUES)
-                .limit(10)
+                .limit(100)
                 .get();
+            // const snapshot = await admin.firestore()
+            //     .collectionGroup('1648771200').get()
             if (snapshot.empty) return list
             snapshot.docs.forEach((e) => {
                 const record = e.data();
@@ -101,8 +126,9 @@ const AntrianService = {
     ) => {
         try {
 
-            let queueNumber = 1
-            const month = getCurrentUnixMonth()
+            let queueNumber = 1;
+            const month = getCurrentUnixMonth();
+            const day = getCurrentUnixDate();
             const queueRef = admin.firestore()
                 .collection(FirestoreCollections.QUEUES)
                 .doc(queueId);
@@ -112,12 +138,18 @@ const AntrianService = {
             const queueSnapshot = await queueRef.get();
             if (!queueSnapshot.exists) throw new ApiError(httpStatus.NOT_FOUND, "Not Found", true);
 
-            const currentNumberSnapshot = await ref.where("status", "==", "WAITING").orderBy("queueNumber", "asc").limit(1).get();
+            const currentNumberSnapshot = await ref
+                .where("status", "==", "WAITING")
+                .where("createdDay", "==", day)
+                .orderBy("queueNumber", "asc").limit(1).get();
 
             if (!currentNumberSnapshot.empty) {
                 queueNumber = currentNumberSnapshot.docs[0]?.data()?.queueNumber || 1
             }
-            const myTicketSnapshot = await ref.where("takenBy.uid", "==", user.uid).limit(1).get();
+            const myTicketSnapshot = await ref
+                .where("takenBy.uid", "==", user.uid)
+                .where("createdDay", "==", day)
+                .limit(1).get();
             const hasTaken = !myTicketSnapshot.empty;
             const queueData = queueSnapshot.data() as IAntrian.IAntrianListInformation;
             let myTicketData: IAntrian.IAntrianTiket | null;
@@ -130,10 +162,12 @@ const AntrianService = {
                 name: queueData.name,
                 description: queueData.description,
                 loket: queueData.loket,
-                schedule: queueData.schedule,
+                startSchedule: queueData.startSchedule,
+                endSchedule: queueData.endSchedule,
                 createdBy: queueData.createdBy,
                 createdAt: queueData.createdAt,
                 deletedAt: queueData.deletedAt,
+                address: queueData.address,
                 hasTaken: hasTaken,
                 currentNumber: queueNumber,
                 queueDate: myTicketData?.queueDate ?? null,

@@ -82,6 +82,27 @@ const setupMockFirebaseAuthidTokenAndFirestoreSuccess = admin => {
     });
 }
 
+
+const setupMockFirestoreUpdateUserSuccess = admin => {
+    const firestore = jest.fn();
+    Object.defineProperty(admin, "firestore", {
+        get: jest.fn(() => firestore.mockImplementationOnce(() => {
+            return {
+                collection: jest.fn().mockImplementationOnce(() => {
+                    return {
+                        doc: jest.fn().mockImplementationOnce(() => {
+                            return {
+                                update: jest.fn()
+                            }
+                        }) 
+                    }
+                })
+            }
+        })),
+        configurable: true
+    });
+}
+
 describe("GET /v1/users/detail/:pathId Negative Case", () => {
 
     beforeAll(() => {
@@ -110,5 +131,48 @@ describe("GET /v1/users/detail/:pathId Positive Case", () => {
             .get("/v1/users/detail/123asd")
             .set({ Authorization: "Bearer dummyToken" })
             .expect(httpStatus.OK);
+    });
+});
+
+
+describe("PUT /v1/users Positive Case", () => {
+
+    beforeAll(() => {
+        setupMockFirestoreUpdateUserSuccess(admin)
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 200", async () => {
+        const body = {
+            "name": "Fauzi Ridwan",
+            "email": "evan1001t@gmail.com",
+            "phoneNumber": "087816649043",
+            "province": "JAWA BARAT",
+            "city": "SUKABUMI",
+            "provinceCode": "11",
+            "cityCode": "1111"
+        };
+
+        await request(app)
+            .put("/v1/users")
+            .set({ Authorization: "Bearer dummyToken" })
+            .send(body)
+            .expect(httpStatus.OK);
+    });
+});
+
+
+describe("PUT /v1/users Negative Case", () => {
+
+    beforeAll(() => {
+        setupMockFirebaseAuthidTokenAndFirestoreSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 403", async () => {
+        await request(app)
+            .put("/v1/users")
+            .expect(httpStatus.UNAUTHORIZED);
     });
 });

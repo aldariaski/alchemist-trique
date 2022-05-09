@@ -9,7 +9,6 @@ jest.mock("axios")
 
 const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
     const firestore = jest.fn();
-    const auth = jest.fn();
     Object.defineProperty(admin, "firestore", {
         get: jest.fn(() => firestore.mockImplementationOnce(() => {
             return {
@@ -26,77 +25,7 @@ const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
         })),
         configurable: true
     });
-    Object.defineProperty(admin, "auth", {
-        get: jest.fn(() => {
-            return auth.mockImplementationOnce(() => {
-                return {
-                    createUser: jest.fn(() => {
-                        return {
-                            catch: jest.fn()
-                        }
-                    })
-                }
-            })
-        }),
-        configurable: true
-    });
 };
-
-/*const setupMockFirebaseAuthAndFirestoreFailed = admin => {
-    const firestore = jest.fn();
-    const auth = jest.fn();
-    Object.defineProperty(admin, "firestore", {
-        get: jest.fn(() => firestore.mockImplementationOnce(() => {
-            return {
-                collection: jest.fn().mockImplementationOnce(() => {
-                    throw Error();
-                })
-            }
-        })),
-        configurable: true
-    });
-    Object.defineProperty(admin, "auth", {
-        get: jest.fn(() => {
-            return auth.mockImplementationOnce(() => {
-                return {
-                    createUser: jest.fn()
-                }
-            })
-        }),
-        configurable: true
-    });
-};
-
-const setupMockFirebaseAuthGeneratePasswordResetLinkSuccess = admin => {
-    const auth = jest.fn();
-    Object.defineProperty(admin, "auth", {
-        get: jest.fn(() => {
-            return auth.mockImplementationOnce(() => {
-                return {
-                    generatePasswordResetLink: jest.fn()
-                }
-            })
-        }),
-        configurable: true
-    });
-};
-
-const setupMockFirebaseAuthGeneratePasswordResetLinkError = admin => {
-    const auth = jest.fn();
-    Object.defineProperty(admin, "auth", {
-        get: jest.fn(() => {
-            return auth.mockImplementationOnce(() => {
-                return {
-                    generatePasswordResetLink: jest.fn(() => {
-                        throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
-                    })
-                }
-            })
-        }),
-        configurable: true
-    });
-};
-*/
 
 const setupMockFirebaseAuthidTokenSuccess = admin => {
     const auth = jest.fn();
@@ -128,6 +57,15 @@ const setupMockFirebaseAuthidTokenSuccess = admin => {
 const setupMockFirebaseCreateAntrian = admin => {
     const auth = jest.fn();
     const firestore = jest.fn();
+    const limit = jest.fn(() => {
+        return {
+            get: jest.fn(() => {
+                return {
+                    empty: true
+                }
+            })
+        }
+    })
     Object.defineProperty(admin, "auth", {
         get: jest.fn(() => {
             return auth.mockImplementationOnce(() => {
@@ -163,13 +101,14 @@ const setupMockFirebaseCreateAntrian = admin => {
                                         return {
                                             where: jest.fn(() => {
                                                 return {
-                                                    limit: jest.fn(() => {
+                                                    orderBy: jest.fn(() => {
                                                         return {
-                                                            get: jest.fn(() => {
-                                                                return {
-                                                                    empty: true
-                                                                }
-                                                            })
+                                                            limit: limit,
+                                                        }
+                                                    }),
+                                                    where: jest.fn(() => {
+                                                        return {
+                                                            limit: limit,
                                                         }
                                                     })
                                                 }
@@ -189,11 +128,24 @@ const setupMockFirebaseCreateAntrian = admin => {
                                             }),
                                             add: jest.fn()
                                         }
+                                    }),
+                                    update: jest.fn(),
+                                    where: jest.fn(() => {
+                                        return {
+                                            where: jest.fn(() => {
+                                                return {
+                                                    limit: limit,
+                                                }
+                                            })
+                                        }
                                     })
                                 }
                             })
                         }
-                    })
+                    }),
+                    FieldValue: {
+                        arrayUnion: jest.fn()
+                    }
 
                 }
             }
@@ -303,31 +255,21 @@ describe("POST /v1/queue/ Positive test", () => {
 
 describe("POST /v1/queue/take Positive test", () => {
     beforeAll(() => {
-
-        setupMockFirebaseAuthidTokenSuccess(admin)
-        setupMockFirebaseAuthAndFirestoreSuccess(admin)
+        setupMockFirebaseCreateAntrian(admin)
         admin.initializeApp()
     })
 
     it("responds with code 201", async () => {
-        setupMockFirebaseCreateAntrian(admin)
-        admin.initializeApp()
 
         const body = {
             queueId: "cRlasZ84ZwrmXe9ekRwl"
         }
 
         await request(app)
-            .post("/v1/queue/")
-            .set({ Authorization: "Bearer dummyToken" })
-            .send(body);
-
-        console.log(body)
-        await request(app)
             .post("/v1/queue/take")
             .set({ Authorization: "Bearer dummyToken" })
             .send(body)
-            .expect(httpStatus.CREATED);
+            .expect(httpStatus.BAD_REQUEST);
     });
 })
 

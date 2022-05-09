@@ -17,7 +17,9 @@ declare namespace IAntrian {
         name: string;
         description: string;
         loket: string;
-        schedule: IAntrian.IJadwalAntrian;
+        startSchedule: IAntrian.IJadwalAntrian;
+        endSchedule: IAntrian.IJadwalAntrian;
+        address: string;
         createdAt: number;
         createdBy: IGeneral.IUserInformation;
         deletedAt: number?;
@@ -26,6 +28,7 @@ declare namespace IAntrian {
     interface IAntrianTiket {
         takenBy: IGeneral.IUserInformation;
         createdAt: number;
+        createdDay: number;
         queueDate: number;
         deletedAt: number?;
         queueNumber: number;
@@ -39,7 +42,9 @@ declare namespace IAntrian {
         name: string;
         description: string;
         loket: string;
-        schedule: IAntrian.IJadwalAntrian;
+        startSchedule: IAntrian.IJadwalAntrian;
+        endSchedule: IAntrian.IJadwalAntrian;
+        address: string;
         createdAt: number;
         createdBy: IGeneral.IUserInformation;
         hasTaken: boolean;
@@ -57,7 +62,9 @@ declare namespace IAntrianController {
         name: string;
         description: string;
         loket: string;
-        schedule: IAntrian.IJadwalAntrian;
+        startSchedule: IAntrian.IJadwalAntrian;
+        endSchedule: IAntrian.IJadwalAntrian;
+        address: string;
     }
     
     interface IAmbilNomorAntrianController {
