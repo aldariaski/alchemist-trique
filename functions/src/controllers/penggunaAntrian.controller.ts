@@ -11,8 +11,8 @@ const PenggunaAntrianController ={
         next: NextFunction,
     ) => {
         try {
-            await PenggunaAntrianService.findUser(req.body)
-            res.status(httpStatus.CREATED).json(Http.response(true, "Successfully Found", null));
+            const url = await PenggunaAntrianService.findUser(req.body)
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully Found", url));
         } catch (error) {
             next(error)
         }},
