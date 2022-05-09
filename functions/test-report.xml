@@ -1,44 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
-  <file path="C:\Users\Ghifari ZR\OneDrive\Documents\TRIQU\BE2\alchemist\functions\__tests__\app.spec.ts">
-    <testCase name="GET / responds with code 200" duration="575"/>
-    <testCase name="GET /test responds with code 401" duration="63"/>
-    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="23"/>
+  <file path="C:\Users\Raksa\OneDrive\Desktop\a\alchemist\functions\__tests__\integration\user.spec.ts">
+    <testCase name="GET /v1/users/detail/:pathId Negative Case responds with code 404" duration="200"/>
+    <testCase name="GET /v1/users/detail/:pathId Positive Case responds with code 200" duration="44"/>
   </file>
-  <file path="C:\Users\Ghifari ZR\OneDrive\Documents\TRIQU\BE2\alchemist\functions\__tests__\integration\location.spec.ts">
-    <testCase name="GET /v1/location/province responds with code 200" duration="681"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="28"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="7"/>
-    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="15"/>
-    <testCase name="GET /v1/location/city responds with code 200" duration="11"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="8"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="7"/>
-    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="6"/>
+  <file path="C:\Users\Raksa\OneDrive\Desktop\a\alchemist\functions\__tests__\app.spec.ts">
+    <testCase name="GET / responds with code 200" duration="151"/>
+    <testCase name="GET /test responds with code 401" duration="77"/>
+    <testCase name="GET /v1/authentication/notfound responds with code 404" duration="74"/>
   </file>
-  <file path="C:\Users\Ghifari ZR\OneDrive\Documents\TRIQU\BE2\alchemist\functions\__tests__\integration\antrian.spec.ts">
-    <testCase name="POST /v1/queue/createQueue responds with code 401" duration="573"/>
+  <file path="C:\Users\Raksa\OneDrive\Desktop\a\alchemist\functions\__tests__\integration\PAauth.spec.ts">
+    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 400" duration="1192"/>
+    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad cityCode" duration="230"/>
+    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad provinceCode" duration="215"/>
+    <testCase name="POST /v1/authentication/PAsignup Positive Case responds with code 201" duration="50"/>
   </file>
-  <file path="C:\Users\Ghifari ZR\OneDrive\Documents\TRIQU\BE2\alchemist\functions\__tests__\integration\auth.spec.ts">
-    <testCase name="POST /v1/authentication/signup Negative case responds with code 400" duration="630"/>
-    <testCase name="POST /v1/authentication/signup Negative case responds with code 404, Bad cityCode" duration="909"/>
-    <testCase name="POST /v1/authentication/signup Negative case responds with code 404, Bad provinceCode" duration="9"/>
-    <testCase name="POST v1/authentication/signup Positive Case responds with code 201" duration="11"/>
-    <testCase name="POST /v1/authentication/logout 200 responds with code 200" duration="14"/>
-    <testCase name="POST /v1/authentication/logout 401 responds with code 401" duration="47"/>
-    <testCase name="POST /v1/authentication/forgot-password success responds with code 200" duration="8"/>
-    <testCase name="POST /v1/authentication/forgot-password failed responds with code 400" duration="6"/>
-    <testCase name="POST /v1/authentication/signin responds with code 400" duration="7"/>
-    <testCase name="POST /v1/authentication/signin responds with code 200" duration="0"/>
-    <testCase name="POST /v1/authentication/signin failed responds with code 404" duration="53"/>
+  <file path="C:\Users\Raksa\OneDrive\Desktop\a\alchemist\functions\__tests__\integration\location.spec.ts">
+    <testCase name="GET /v1/location/province responds with code 200" duration="203"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 404" duration="169"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 200" duration="56"/>
+    <testCase name="GET /v1/location/province/:pathId responds with code 401 Without Atuhorization and with Basic Authroziation" duration="102"/>
+    <testCase name="GET /v1/location/city responds with code 200" duration="108"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 404" duration="97"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="54"/>
+    <testCase name="GET /v1/location/city/:pathId responds with code 200" duration="61"/>
   </file>
-  <file path="C:\Users\Ghifari ZR\OneDrive\Documents\TRIQU\BE2\alchemist\functions\__tests__\integration\user.spec.ts">
-    <testCase name="GET /v1/users/detail/:pathId Negative Case responds with code 404" duration="574"/>
-    <testCase name="GET /v1/users/detail/:pathId Positive Case responds with code 200" duration="16"/>
+  <file path="C:\Users\Raksa\OneDrive\Desktop\a\alchemist\functions\__tests__\integration\auth.spec.ts">
+    <testCase name="POST /v1/authentication/signup Negative case responds with code 400" duration="1442"/>
+    <testCase name="POST /v1/authentication/signup Negative case responds with code 404, Bad cityCode" duration="160"/>
+    <testCase name="POST /v1/authentication/signup Negative case responds with code 404, Bad provinceCode" duration="68"/>
+    <testCase name="POST v1/authentication/signup Positive Case responds with code 201" duration="54"/>
+    <testCase name="POST /v1/authentication/logout 200 responds with code 200" duration="64"/>
+    <testCase name="POST /v1/authentication/logout 401 responds with code 401" duration="194"/>
+    <testCase name="POST /v1/authentication/forgot-password success responds with code 200" duration="43"/>
+    <testCase name="POST /v1/authentication/forgot-password failed responds with code 400" duration="46"/>
+    <testCase name="POST /v1/authentication/signin responds with code 400" duration="43"/>
+    <testCase name="POST /v1/authentication/signin responds with code 200" duration="4"/>
+    <testCase name="POST /v1/authentication/signin failed responds with code 404" duration="40"/>
+    <testCase name="POST /v1/authentication/change-password failed responds with code 400" duration="130"/>
+    <testCase name="POST /v1/authentication/change-password failed responds with code 401" duration="79"/>
   </file>
-  <file path="C:\Users\Ghifari ZR\OneDrive\Documents\TRIQU\BE2\alchemist\functions\__tests__\integration\PAauth.spec.ts">
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 400" duration="630"/>
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad cityCode" duration="909"/>
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad provinceCode" duration="40"/>
-    <testCase name="POST /v1/authentication/PAsignup Positive Case responds with code 201" duration="17"/>
+  <file path="C:\Users\Raksa\OneDrive\Desktop\a\alchemist\functions\__tests__\integration\antrian.spec.ts">
+    <testCase name="POST /v1/queue/ responds with code 401" duration="877"/>
+    <testCase name="POST /v1/queue/take Negative test responds with code 401" duration="1507"/>
+    <testCase name="POST /v1/queue/ Positive test responds with code 201" duration="64"/>
+    <testCase name="POST /v1/queue/take Positive test responds with code 201" duration="470"/>
   </file>
 </testExecutions>

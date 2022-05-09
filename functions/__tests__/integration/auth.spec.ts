@@ -183,7 +183,7 @@ describe("POST /v1/authentication/signup Negative case", () => {
     })
 
     it("responds with code 400", async () => {
-        jest.setTimeout(10000);
+        jest.setTimeout(8000);
         await request(app)
             .post("/v1/authentication/signup")
             .expect(httpStatus.BAD_REQUEST);
@@ -278,7 +278,7 @@ describe("POST /v1/authentication/logout 401", () => {
             .expect(httpStatus.UNAUTHORIZED);
     });
 })
-            
+
 describe("POST /v1/authentication/forgot-password success", () => {
 
     beforeAll(() => {
@@ -357,3 +357,25 @@ describe("POST /v1/authentication/signin failed", () => {
             .expect(httpStatus.BAD_REQUEST);
     });
 });
+
+describe("POST /v1/authentication/change-password failed", () => {
+    beforeAll(() => {
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 400", async () => {
+        
+        await request(app)
+            .post("/v1/authentication/changePassword")
+            .set({ password: "password", Authorization: "Bearer dummyToken" })
+            .expect(httpStatus.BAD_REQUEST);
+    });
+    it("responds with code 401", async () => {
+
+        await request(app)
+            .post("/v1/authentication/changePassword")
+            .set({ password: "password"})
+            .expect(httpStatus.UNAUTHORIZED);
+    });
+})

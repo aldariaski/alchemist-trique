@@ -1,6 +1,8 @@
 import { IGeneral } from "./general";
 
 declare namespace IAntrian {
+    type AntrianTiketStatus = "CANCELED" | "FINISHED" | "WAITING"
+
     interface IJadwalAntrian {
         sunday: number;
         monday: number;
@@ -11,14 +13,42 @@ declare namespace IAntrian {
         saturday: number;
     }
 
-    interface IAntrianInformation {
+    interface IAntrianListInformation {
         name: string;
         description: string;
         loket: string;
-        jadwal: IAntrian.IJadwalAntrian;
+        schedule: IAntrian.IJadwalAntrian;
         createdAt: number;
         createdBy: IGeneral.IUserInformation;
-        deletedAt: null;
+        deletedAt: number?;
+    }
+
+    interface IAntrianTiket {
+        takenBy: IGeneral.IUserInformation;
+        createdAt: number;
+        queueDate: number;
+        deletedAt: number?;
+        queueNumber: number;
+        queueId: string;
+        status: AntrianTiketStatus;
+    }
+
+    
+    interface IAntrialDetailInformation {
+        queueId: string;
+        name: string;
+        description: string;
+        loket: string;
+        schedule: IAntrian.IJadwalAntrian;
+        createdAt: number;
+        createdBy: IGeneral.IUserInformation;
+        hasTaken: boolean;
+        queueDate: number?;
+        deletedAt: number?;
+        queueNumber: number?;
+        currentNumber: number?;
+        status: AntrianTiketStatus?;
+        estimation: string?
     }
 }
 
@@ -27,7 +57,11 @@ declare namespace IAntrianController {
         name: string;
         description: string;
         loket: string;
-        jadwal: IAntrian.IJadwalAntrian;
+        schedule: IAntrian.IJadwalAntrian;
+    }
+    
+    interface IAmbilNomorAntrianController {
+        queueId: string;
     }
 }
 
