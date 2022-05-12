@@ -27,7 +27,7 @@ const setupMockFirebaseAuthAndFirestoreSuccess = admin => {
                             return {
                                 set: jest.fn(() => {
                                     return {
-                                        catch: jest.fn()
+                                        catch: jest.fn() 
                                     }
                                 })
                             }

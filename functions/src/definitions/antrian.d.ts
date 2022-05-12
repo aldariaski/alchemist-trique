@@ -34,7 +34,7 @@ declare namespace IAntrian {
     }
 
     
-    interface IAntrialDetailInformation {
+    interface IAntrianDetailInformation {
         queueId: string;
         name: string;
         description: string;
