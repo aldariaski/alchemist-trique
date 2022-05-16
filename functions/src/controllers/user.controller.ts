@@ -1,5 +1,5 @@
 
-import { IAuth } from "../definitions";
+import { IAuth, IUserController } from "../definitions";
 import { UserService } from "../services/user.service";
 import { NextFunction, Request, Response } from "express";
 import httpStatus from "http-status";
@@ -23,6 +23,18 @@ const UserController = {
     }
 
   },
+  PAbyName: async (
+        req: Request<null, null, IUserController.ISearchPAbyNameRequest>,
+        res: Response,
+        next: NextFunction,
+    ) => {
+        try {
+            const url = await UserService.PembukaAntrianByName(req.body)
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully Search Pembuka Antrian by name", url));
+        } catch (error) {
+            next(error)
+        }
+    },
 }
 
 export { UserController }
