@@ -50,6 +50,18 @@ const AntrianController = {
         }
     
       },
+      changeAntrian: async (
+        req: Request<IAuth.IToken, null, IAntrianController.IPostChangeAntrianRequest>,
+        res: Response,
+        next: NextFunction
+        ) => {
+            try {
+                const newAntrian = await AntrianService.changeAntrian(req.body,req.params.pathId)
+                res.status(httpStatus.OK).json(Http.response(true, "Successfully change Antrian", newAntrian));
+            } catch (error) {
+                next(error)
+            }
+        },
 }
 
 export { AntrianController }
