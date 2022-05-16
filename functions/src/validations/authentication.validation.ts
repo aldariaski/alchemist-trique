@@ -43,6 +43,15 @@ const AuthenticationValidation = {
             password: string.required().max(20)
         })
     },
+    postChangePassword: {
+        body: object({
+            newPassword: string.required().max(20)
+        })
+    },
+    postPAbyName: {
+        body: object({
+            name: string.required().max(30) })
+        },
 }
 
 export { AuthenticationValidation }

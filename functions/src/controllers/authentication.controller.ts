@@ -68,7 +68,19 @@ const AuthenticationController = {
         } catch (error) {
             next(error)
         }},
-    
+        
+    changePassword: async (
+        req: Request<IAuth.IToken, null, IAuthController.IPostChangePasswordRequest>,
+        res: Response,
+        next: NextFunction
+    ) => {
+        try {
+            await AuthenticationService.changePassword(req.body,req.params)
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully change password", null));
+        } catch (error) {
+            next(error)
+        }
+    }
 }
 
 export { AuthenticationController }
