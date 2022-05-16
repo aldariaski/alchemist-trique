@@ -97,49 +97,49 @@ const setupMockFirebaseCreateAntrian = admin => {
     Object.defineProperty(admin, "firestore", {
         get: jest.fn(() => {
             return firestore.mockImplementationOnce(() => {
-                return {
-                    collection: jest.fn(() => {
-                        return {
-                            doc: jest.fn(() => {
-                                return {
-                                    collection: jest.fn(() => {
-                                        return {
-                                            where: jest.fn(() => {
-                                                return {
-                                                    limit: jest.fn(() => {
-                                                        return {
-                                                            get: jest.fn(() => {
-                                                                return {
-                                                                    empty: true
-                                                                }
-                                                            })
-                                                        }
-                                                    })
-                                                }
-                                            }),
-                                            orderBy: jest.fn(() => {
-                                                return {
-                                                    limit: jest.fn(() => {
-                                                        return {
-                                                            get: jest.fn(() => {
-                                                                return {
-                                                                    empty: true
-                                                                }
-                                                            })
-                                                        }
-                                                    })
-                                                }
-                                            }),
-                                            add: jest.fn()
-                                        }
-                                    })
-                                }
-                            })
-                        }
-                    })
+                    return {
+                        collection: jest.fn(() => {
+                            return {
+                                doc: jest.fn(() => {
+                                    return {
+                                        collection: jest.fn(() => {
+                                            return {
+                                                where: jest.fn(() => {
+                                                    return {
+                                                        limit: jest.fn(() => {
+                                                            return {
+                                                                get: jest.fn(() => {
+                                                                    return {
+                                                                        empty: true
+                                                                    }
+                                                                })
+                                                            }
+                                                        })
+                                                    }
+                                                }),
+                                                orderBy: jest.fn(() => {
+                                                    return {
+                                                        limit: jest.fn(() => {
+                                                            return {
+                                                                get: jest.fn(() => {
+                                                                    return {
+                                                                        empty: true
+                                                                    }
+                                                                })
+                                                            }
+                                                        })
+                                                    }
+                                                }),
+                                                add: jest.fn()
+                                            }
+                                        })
+                                    }
+                                })
+                            }
+                        })
 
+                    }
                 }
-            }
             )
         })
     })

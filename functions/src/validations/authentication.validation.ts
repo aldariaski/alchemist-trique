@@ -43,12 +43,24 @@ const AuthenticationValidation = {
             password: string.required().max(20)
         })
     },
+<<<<<<< HEAD
     verify: {
         body: object({
             email: string.required(),
             isVerified: boolean.required()
         })
     },
+=======
+    postChangePassword: {
+        body: object({
+            newPassword: string.required().max(20)
+        })
+    },
+    postPAbyName: {
+        body: object({
+            name: string.required().max(30) })
+        },
+>>>>>>> ecf03d6808cbb2a6b951308cc44d1234fab29a51
 }
 
 export { AuthenticationValidation }
