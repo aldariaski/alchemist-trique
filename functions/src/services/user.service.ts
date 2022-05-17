@@ -24,7 +24,7 @@ const UserService = {
         data: IUserController.IPutUserRequest,
     ) => {
         try {
-        
+
             await admin.firestore()
                 .collection(FirestoreCollections.USERS)
                 .doc(uid).update(data);
@@ -33,7 +33,38 @@ const UserService = {
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
     },
+    blockUser: async (
+        uid: string,
+    ) => {
+        try {
 
+            await admin.firestore()
+                .collection(FirestoreCollections.USERS)
+                .doc(uid).update({
+                    isBlocked: true,
+                });
+            await admin.auth().updateUser(uid, {
+                disabled: true,
+            })
+        } catch (error) {
+            functions.logger.log(error)
+            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+        }
+    },
+    verifyUser: async (
+        uid: string,
+    ) => {
+        try {
+            await admin.firestore()
+                .collection(FirestoreCollections.USERS)
+                .doc(uid).update({
+                    isVerified: true,
+                });
+        } catch (error) {
+            functions.logger.log(error)
+            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+        }
+    },
 }
 
 export { UserService }

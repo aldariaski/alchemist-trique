@@ -17,14 +17,30 @@ router.route("/take").post(
     AntrianController.ambilNomorAntrian,
 );
 
+router.route("/report").post(
+    appAuth,
+    validate(AntrianValidation.postReportQueue),
+    AntrianController.ambilNomorAntrian,
+);
+
 router.route("/").get(
     appAuth,
     AntrianController.getAllQueue,
 );
 
+router.route("/today/me").get(
+    appAuth,
+    AntrianController.getMyTodayQueue,
+);
+
 router.route("/:pathId").get(
     appAuth,
     AntrianController.detailQueueToday,
+);
+
+router.route("/:pathId/next").get(
+    appAuth,
+    AntrianController.nextQueue,
 );
 
 export default router

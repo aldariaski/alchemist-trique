@@ -3,4 +3,6 @@ export const FirestoreCollections = {
     PAUSERS: "pausers",
     COUNTERS: "counters",
     QUEUES: "queues",
+    REPORTS: "reports",
+    NOTIFICATIONS: "notifications",
 } as const

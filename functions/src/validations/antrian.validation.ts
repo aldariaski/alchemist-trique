@@ -5,7 +5,13 @@ const AntrianValidation = {
         body: object({
             queueId: string.required().max(100),
         })
-    }
+    },
+    postReportQueue: {
+        body: object({
+            queueId: string.required().max(100),
+            reason: string.required().max(2000)
+        })
+    },
 }
 
 export { AntrianValidation }

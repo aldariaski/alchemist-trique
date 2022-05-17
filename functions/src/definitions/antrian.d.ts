@@ -58,7 +58,7 @@ declare namespace IAntrian {
 }
 
 declare namespace IAntrianController {
-    interface ICreateAntrianController {
+    interface ICreateAntrianRequest {
         name: string;
         description: string;
         loket: string;
@@ -67,8 +67,12 @@ declare namespace IAntrianController {
         address: string;
     }
     
-    interface IAmbilNomorAntrianController {
+    interface IAmbilNomorAntrianRequest {
         queueId: string;
+    }
+    interface IReportAntrianRequest {
+        queueId: string;
+        reason: string;
     }
 }
 

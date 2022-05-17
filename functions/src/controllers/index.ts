@@ -1,3 +1,5 @@
 export * from "./location.controller"
 export * from "./authentication.controller"
 export * from "./user.controller"
+export * from "./antrian.controller"
+export * from "./notification.controller"

@@ -41,7 +41,42 @@ const UserController = {
       next(e)
     }
   },
+  blockUser: async (
+    req: Request<IAuth.IToken, null, null>,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const result = await UserService.blockUser(
+        req.params.pathId,
+      );
+      res.status(httpStatus.OK).json(Http.response(true,
+        "Successfully update profile user",
+        result,
+      ));
 
+    } catch (e) {
+      next(e)
+    }
+  },
+  verifyUser: async (
+    req: Request<IAuth.IToken, null, null>,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const result = await UserService.verifyUser(
+        req.params.pathId,
+      );
+      res.status(httpStatus.OK).json(Http.response(true,
+        "Successfully update profile user",
+        result,
+      ));
+
+    } catch (e) {
+      next(e)
+    }
+  },
 }
 
 export { UserController }
