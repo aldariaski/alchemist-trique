@@ -83,12 +83,12 @@ const AuthenticationController = {
     },
 
     verify: async (
-        req: Request<null, null, IAuthController.IVerify>,
+        req: Request<IAuth.IToken, null, IAuthController.IVerify>,
         res: Response,
         next: NextFunction,
     ) => {
         try {
-            await AuthenticationService.verify(req.body)
+            await AuthenticationService.verify(req.body, req.params)
             res.status(httpStatus.OK).json(Http.response(true, "Successfully verified", null));
         } catch (error) {
             next(error)

@@ -33,7 +33,7 @@ declare namespace IAntrian {
         status: AntrianTiketStatus;
     }
 
-    interface IAntrialDetailInformation {
+    interface IAntrianDetailInformation {
         queueId: string;
         name: string;
         description: string;

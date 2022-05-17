@@ -173,12 +173,21 @@ const AuthenticationService = {
         }
     },
     verify: async (
-        data: IAuthController.IVerify) => {
+        data: IAuthController.IVerify, uid: IAuth.IToken) => {
         try {
-            await admin.firestore().collection("users").doc(data.email).update({isVerified: true});
+            throw new ApiError(httpStatus.CREATED, "A", true)
+            console.log("BAAAA")
+            await admin.auth().updateUser(uid.token.uid,{
+                emailVerified: true
+            }).catch((error) => {
+                throw new ApiError(httpStatus.CREATED, error.message, true)
+            })
+            return
         } catch (error) {
+            console.log("AAAA")
+            functions.logger.log(data.email)
             functions.logger.log(error)
-            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+            throw new ApiError(httpStatus.CREATED, "Bad Request", true)
         }
         },
     changePassword: async (

@@ -113,6 +113,21 @@ const setupMockFirebaseCreateUser = admin => {
     });
 }
 
+const setupMockFirebaseAuthVerify = admin => {
+    const auth = jest.fn();
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    verify: jest.fn()
+                }
+            })
+        }),
+        configurable: true
+    });
+};
+
+
 describe("POST /v1/authentication/PAsignup Negative Case", () => {
     beforeEach(() => {    
         setupMockFirebaseAuthAndFirestoreSuccess(admin)
@@ -216,36 +231,16 @@ describe("POST /v1/authentication/PAsignup Positive Case", () => {
 describe("POST /v1/authentication/verify Positive Case", () => {
 
     beforeAll(() => {
-        setupMockFirebaseAuthResolvedAndFirestoreSuccess(admin)
+        setupMockFirebaseAuthVerify(admin)
         admin.initializeApp()
     })
 
     it("responds with code 201", async () => {
         setupMockFirebaseCreateUser(admin);
-        const body = {
-            companyName: "companyName",
-            companyEmail: "companyEmail",
-            password: "password",
-            phoneNumber: "phoneNumber",
-            province: "province",
-            city: "city",
-            provinceCode: "11",
-            cityCode: "1101",
-            documentType: "SIUP",
-            documentNumber: "documentNumber",
-            npwp: "npwp",
-            perName: "perName",
-            perEmail: "perEmail",
-            perPhoneNumber: "perPhoneNumber",
-        };
-
-        await request(app)
-            .post("/v1/authentication/PAsignup")
-            .send(body)
 
         await request(app)
             .post("/v1/authentication/verify")
-            .send({perEmail: "perEmail"})
-            //.expect(httpStatus.CREATED);
+            .send({perEmail: "perEmail", Authorization: "Bearer dummyToken"})
+            .expect(httpStatus.CREATED);
     });
 });
