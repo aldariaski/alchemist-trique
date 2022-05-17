@@ -22,7 +22,6 @@ router.route("/").get(
     AntrianController.getAllQueue,
 );
 
-
 router.route("/:pathId").get(
     appAuth,
     AntrianController.detailQueueToday,

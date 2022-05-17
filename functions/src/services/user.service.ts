@@ -13,6 +13,7 @@ const UserService = {
                 .collection(FirestoreCollections.USERS)
                 .doc(uid).get();
             if (!snapshot.exists) return null;
+            snapshot.
             return snapshot.data() as IUser.IUserInformation
         } catch (error) {
             functions.logger.log(error)

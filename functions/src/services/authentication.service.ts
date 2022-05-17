@@ -171,7 +171,25 @@ const AuthenticationService = {
                 functions.logger.log(error)
                 throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
             }
+        },
+    changePassword: async (
+        data: IAuthController.IPostChangePasswordRequest, uid: IAuth.IToken) => {
+        try {
+            await admin.auth().updateUser(uid.token.uid,{
+                password: data.newPassword
+            }).catch((error) => {
+                throw new ApiError(httpStatus.BAD_REQUEST, error.message, true)
+            })
+            return
+        } catch (error) {
+            console.log(error);
+            functions.logger.log(error)
+            if (error instanceof ApiError) {
+                throw new ApiError(httpStatus.BAD_REQUEST, error.message, true)
+            }
+            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
+    }
 }
 
 export { AuthenticationService }

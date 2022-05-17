@@ -185,5 +185,4 @@ const AntrianService = {
         }
     },
 }
-
 export { AntrianService }

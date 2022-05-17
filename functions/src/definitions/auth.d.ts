@@ -11,7 +11,6 @@ declare namespace IAuth {
   }
 }
 
-
 declare namespace IAuthController {
   type DocumentType = "SIUP" | "NIB"
   interface IPostSignUpRequest {
@@ -48,6 +47,15 @@ declare namespace IAuthController {
   interface IPostSignInRequest {
     email: string;
     password: string;
+  }
+
+  interface IPostChangePasswordRequest {
+    email: string;
+    oldPassword: string;
+    newPassword: string;
+  }
+  interface IPostPAbyNameRequest {
+    name: string;
   }
 }
 
