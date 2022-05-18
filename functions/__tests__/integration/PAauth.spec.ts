@@ -73,7 +73,7 @@ const setupMockFirebaseAuthResolvedAndFirestoreSuccess = admin => {
     });
 };
 
-const setupMockFirebaseCreateUser = admin => {
+/*const setupMockFirebaseCreateUser = admin => {
     const firestore = jest.fn();
     const auth = jest.fn();
     Object.defineProperty(admin, "firestore", {
@@ -112,7 +112,7 @@ const setupMockFirebaseCreateUser = admin => {
         configurable: true
     });
 }
-
+*/
 /*const setupMockFirebaseAuthVerify = admin => {
     const auth = jest.fn();
     Object.defineProperty(admin, "auth", {
@@ -263,11 +263,9 @@ describe("POST /v1/authentication/verify Positive Case", () => {
     })
 
     it("responds with code 201", async () => {
-        setupMockFirebaseCreateUser(admin);
-
         await request(app)
             .post("/v1/authentication/verify")
             .set({perEmail: "perEmail", Authorization: "Bearer dummyToken"})
-            .expect(httpStatus.BAD_REQUEST);
+            .expect(httpStatus.CREATED);
     });
 });

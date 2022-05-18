@@ -1,4 +1,4 @@
-import { object, string, boolean } from "./general.validation";
+import { object, string } from "./general.validation";
 
 const documentType = string.valid("SIUP", "NIB")
 const AuthenticationValidation = {
@@ -45,8 +45,6 @@ const AuthenticationValidation = {
     },
     verify: {
         body: object({
-            email: string.required(),
-            isVerified: boolean.required()
         })
     },
     postChangePassword: {
