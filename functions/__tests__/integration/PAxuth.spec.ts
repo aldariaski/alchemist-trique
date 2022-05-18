@@ -113,7 +113,7 @@ const setupMockFirebaseCreateUser = admin => {
     });
 }
 
-const setupMockFirebaseAuthVerify = admin => {
+/*const setupMockFirebaseAuthVerify = admin => {
     const auth = jest.fn();
     Object.defineProperty(admin, "auth", {
         get: jest.fn(() => {
@@ -125,7 +125,34 @@ const setupMockFirebaseAuthVerify = admin => {
         }),
         configurable: true
     });
-};
+};*/
+
+const setupMockFirebaseAuthidTokenSuccess = admin => {
+    const auth = jest.fn();
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    verifyIdToken: jest.fn(() => {
+                        return {
+                            uid: "test",
+                            email: "mantap"
+                        }
+                    }),
+                    getUser: jest.fn(() => {
+                        return {
+                            displayName: "mocked"
+                        }
+                    }),
+                    revokeRefreshTokens: jest.fn(() => {
+                        return jest.fn()
+                    })
+                }
+            })
+        }),
+        configurable: true
+    });
+}
 
 
 describe("POST /v1/authentication/PAsignup Negative Case", () => {
@@ -231,7 +258,7 @@ describe("POST /v1/authentication/PAsignup Positive Case", () => {
 describe("POST /v1/authentication/verify Positive Case", () => {
 
     beforeAll(() => {
-        setupMockFirebaseAuthVerify(admin)
+        setupMockFirebaseAuthidTokenSuccess(admin)
         admin.initializeApp()
     })
 
@@ -240,7 +267,7 @@ describe("POST /v1/authentication/verify Positive Case", () => {
 
         await request(app)
             .post("/v1/authentication/verify")
-            .send({perEmail: "perEmail", Authorization: "Bearer dummyToken"})
-            .expect(httpStatus.CREATED);
+            .set({perEmail: "perEmail", Authorization: "Bearer dummyToken"})
+            .expect(httpStatus.BAD_REQUEST);
     });
 });

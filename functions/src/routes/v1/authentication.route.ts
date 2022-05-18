@@ -19,6 +19,7 @@ router.route("/forgot-password")
     )
 
 router.post("/verify", validate(AuthenticationValidation.verify), AuthenticationController.verify);
+//router.route("/verify").post(appAuth, AuthenticationController.verify);
 router.post("/signin", validate(AuthenticationValidation.postSignIn), AuthenticationController.signIn);
 router.route("/changePassword").post(appAuth, AuthenticationController.changePassword);
 

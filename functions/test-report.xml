@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <testExecutions version="1">
-  <file path="C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\PAauth.spec.ts">
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 400" duration="130"/>
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad cityCode" duration="58"/>
-    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad provinceCode" duration="46"/>
-    <testCase name="POST /v1/authentication/PAsignup Positive Case responds with code 201" duration="20"/>
-    <testCase name="POST /v1/authentication/verify Positive Case responds with code 201" duration="18">
+  <file path="C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\PAxuth.spec.ts">
+    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 400" duration="131"/>
+    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad cityCode" duration="33"/>
+    <testCase name="POST /v1/authentication/PAsignup Negative Case responds with code 404, Bad provinceCode" duration="41"/>
+    <testCase name="POST /v1/authentication/PAsignup Positive Case responds with code 201" duration="11"/>
+    <testCase name="POST /v1/authentication/verify Positive Case responds with code 201" duration="16">
       <failure message="Error: expected 201 &quot;Created&quot;, got 400 &quot;Bad Request&quot;"><![CDATA[Error: expected 201 "Created", got 400 "Bad Request"
-    at C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\PAauth.spec.ts:244:14
+    at C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\PAxuth.spec.ts:271:14
     at Generator.next (<anonymous>)
     at C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\tslib\tslib.js:117:75
     at new Promise (<anonymous>)
     at __awaiter (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\tslib\tslib.js:113:16)
-    at Object.<anonymous> (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\PAauth.spec.ts:238:45)
+    at Object.<anonymous> (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\__tests__\integration\PAxuth.spec.ts:265:45)
     at Promise.then.completed (C:\Users\yusuf\OneDrive\Documents\Fasilkom\Semester 6\PPL\trique\alchemist\functions\node_modules\jest-circus\build\utils.js:391:28)
     at new Promise (<anonymous>)
 ----
