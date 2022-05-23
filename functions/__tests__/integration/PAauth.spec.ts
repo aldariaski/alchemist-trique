@@ -73,59 +73,6 @@ const setupMockFirebaseAuthResolvedAndFirestoreSuccess = admin => {
     });
 };
 
-/*const setupMockFirebaseCreateUser = admin => {
-    const firestore = jest.fn();
-    const auth = jest.fn();
-    Object.defineProperty(admin, "firestore", {
-        get: jest.fn(() => firestore.mockImplementationOnce(() => {
-            return {
-                collection: jest.fn().mockImplementationOnce(() => {
-                    return {
-                        add: jest.fn(() => {
-                            return {
-                                catch: jest.fn()
-                            }
-                        }),
-                        doc: jest.fn().mockImplementationOnce(() => {
-                            return {
-                                set: jest.fn(() => {
-                                    return {
-                                        catch: jest.fn()
-                                    }
-                                })
-                            }
-                        })
-                    }
-                })
-            }
-        })),
-        configurable: true
-    });
-    Object.defineProperty(admin, "auth", {
-        get: jest.fn(() => {
-            return auth.mockImplementationOnce(() => {
-                return {
-                    createUser: jest.fn().mockImplementation(() => Promise.resolve({"uid": "mockedUID"}))
-                }
-            })
-        }),
-        configurable: true
-    });
-}
-*/
-/*const setupMockFirebaseAuthVerify = admin => {
-    const auth = jest.fn();
-    Object.defineProperty(admin, "auth", {
-        get: jest.fn(() => {
-            return auth.mockImplementationOnce(() => {
-                return {
-                    verify: jest.fn()
-                }
-            })
-        }),
-        configurable: true
-    });
-};*/
 
 const setupMockFirebaseAuthidTokenSuccess = admin => {
     const auth = jest.fn();

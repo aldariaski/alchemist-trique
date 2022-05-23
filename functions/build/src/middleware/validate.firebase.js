@@ -8,39 +8,17 @@ const error_messages_1 = require("../constants/error.messages");
 const error_codes_1 = require("../constants/error.codes");
 const http_status_1 = (0, tslib_1.__importDefault)(require("http-status"));
 const validateFirebaseIdToken = (req, res, next) => (0, tslib_1.__awaiter)(void 0, void 0, void 0, function* () {
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-=======
->>>>>>> 1c1d1d4f291b6865754c79fbd3ddb717bed6d147
-<<<<<<< HEAD
+
     if (req.path.startsWith("/v1/authentication")) {
         return next();
     }
-=======
-    console.log(req.path);
-<<<<<<< HEAD
->>>>>>> feature/PBI-10_registrasi_pembuka_antrian_api
-=======
-=======
->>>>>>> ef3c317b3026d7a75da57342fcca12270440ece5
->>>>>>> 1c1d1d4f291b6865754c79fbd3ddb717bed6d147
     if (req.path.startsWith("/v1/authentication")) {
         return next();
     }
     if (req.path.startsWith("/v1/location")) {
         return next();
     }
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
->>>>>>> 3b703902ad58baefe357ba76da943e3e6cd1e8a5
->>>>>>> feature/PBI-10_registrasi_pembuka_antrian_api
-=======
->>>>>>> 3b703902ad58baefe357ba76da943e3e6cd1e8a5
-=======
->>>>>>> ef3c317b3026d7a75da57342fcca12270440ece5
->>>>>>> 1c1d1d4f291b6865754c79fbd3ddb717bed6d147
+
     functions.logger.log("Check if request is authorized with Firebase ID token");
     const authorization = req.headers.authorization;
     if ((!authorization || !authorization.startsWith("Bearer "))) {

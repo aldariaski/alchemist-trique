@@ -228,7 +228,6 @@ describe("POST /v1/queue/take Positive test", () => {
             .set({ Authorization: "Bearer dummyToken" })
             .send(body);
 
-        console.log(body)
         await request(app)
             .post("/v1/queue/take")
             .set({ Authorization: "Bearer dummyToken" })
