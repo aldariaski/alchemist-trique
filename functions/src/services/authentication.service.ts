@@ -175,8 +175,6 @@ const AuthenticationService = {
     verify: async (
         data: IAuthController.IVerify, uid: IAuth.IToken) => {
         try {
-            throw new ApiError(httpStatus.CREATED, "A", true)
-            console.log("BAAAA")
             await admin.auth().updateUser(uid.token.uid,{
                 emailVerified: true
             }).catch((error) => {
@@ -184,7 +182,6 @@ const AuthenticationService = {
             })
             return
         } catch (error) {
-            console.log("AAAA")
             functions.logger.log(data.email)
             functions.logger.log(error)
             throw new ApiError(httpStatus.CREATED, "Bad Request", true)
