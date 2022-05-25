@@ -39,6 +39,7 @@ declare namespace IAntrian {
     
     interface IAntrialDetailInformation {
         queueId: string;
+        queueTicketId: string;
         name: string;
         description: string;
         loket: string;
@@ -53,7 +54,8 @@ declare namespace IAntrian {
         queueNumber: number?;
         currentNumber: number?;
         status: AntrianTiketStatus?;
-        estimation: string?
+        estimation: string?;
+        users: any?;
     }
 }
 
@@ -69,10 +71,24 @@ declare namespace IAntrianController {
     
     interface IAmbilNomorAntrianRequest {
         queueId: string;
+        name: string;
     }
     interface IReportAntrianRequest {
         queueId: string;
         reason: string;
+    }
+    interface INextQueueRequest {
+        queueId: string;
+        ticketId: string;
+        nexts: string[];
+    }
+    interface IDeleteTicketRequest {
+        queueId: string;
+        queueTicketId: string;
+    }
+    interface INotifyUserRequest {
+        queueId: string;
+        uid: string;
     }
 }
 

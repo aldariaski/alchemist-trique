@@ -32,6 +32,8 @@ declare namespace IUser {
         phoneNumber: string;
         province: string;
         city: string;
+        provinceCode: string;
+        cityCode: string;
     }
 }
 

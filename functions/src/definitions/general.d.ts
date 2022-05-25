@@ -47,6 +47,9 @@ declare namespace IGeneral {
     interface ICountAggregateResult {
       count: number;
     }
+    interface ISearchParamRequest {
+      search?: string;
+    }
   }
   
   export { IGeneral };

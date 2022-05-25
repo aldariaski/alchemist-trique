@@ -1,4 +1,4 @@
-import { IAuth, IAntrianController } from "../definitions";
+import { IAuth, IAntrianController, IGeneral } from "../definitions";
 import { Request, Response, NextFunction } from "express";
 import { AntrianService } from "../services/antrian.service";
 import httpStatus from "http-status";
@@ -90,16 +90,61 @@ const AntrianController = {
     },
     
     nextQueue: async (
-        req: Request<IAuth.IToken, null, null>,
+        req: Request<IAuth.IToken, null, IAntrianController.INextQueueRequest>,
         res: Response,
         next: NextFunction
     ) => {
         try {
-            const { token: user } = req.params
-            const queues = await AntrianService.getMyTodayQueue(
-                user,
+            const queues = await AntrianService.nextQueue(
+                req.body
             )
-            res.status(httpStatus.OK).json(Http.response(true, "Successfully get today queue", queues));
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully next ticket", queues));
+        } catch (error) {
+            next(error)
+        }
+    },
+
+    cancelQueue: async (
+        req: Request<IAuth.IToken, null, IAntrianController.IDeleteTicketRequest>,
+        res: Response,
+        next: NextFunction
+    ) => {
+        try {
+            const queues = await AntrianService.cancelQueue(
+                req.body,
+                req.params.token,
+            )
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully cancel queue ticket", queues));
+        } catch (error) {
+            next(error)
+        }
+    },
+
+    notifyUser: async (
+        req: Request<IAuth.IToken, null, IAntrianController.INotifyUserRequest>,
+        res: Response,
+        next: NextFunction
+    ) => {
+        try {
+            const queues = await AntrianService.notifyUser(
+                req.body,
+            )
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully Notify User", queues));
+        } catch (error) {
+            next(error)
+        }
+    },
+    myQueue: async (
+        req: Request<IAuth.IToken, null, null, IGeneral.ISearchParamRequest>,
+        res: Response,
+        next: NextFunction
+    ) => {
+        try {
+            const queues = await AntrianService.myQueue(
+                req.params.token,
+                req.query,
+            )
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully get queues", queues));
         } catch (error) {
             next(error)
         }

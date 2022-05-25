@@ -20,7 +20,7 @@ router.route("/take").post(
 router.route("/report").post(
     appAuth,
     validate(AntrianValidation.postReportQueue),
-    AntrianController.ambilNomorAntrian,
+    AntrianController.reportQueue,
 );
 
 router.route("/").get(
@@ -31,6 +31,21 @@ router.route("/").get(
 router.route("/today/me").get(
     appAuth,
     AntrianController.getMyTodayQueue,
+);
+
+router.route("/cancel").delete(
+    appAuth,
+    AntrianController.cancelQueue,
+);
+
+router.route("/me").get(
+    appAuth,
+    AntrianController.myQueue,
+);
+
+router.route("/notify").put(
+    appAuth,
+    AntrianController.notifyUser,
 );
 
 router.route("/:pathId").get(

@@ -13,8 +13,8 @@ const NotificationController = {
     ) => {
         try {
             const { token: user } = req.params
-            await NotificationService.registerFCMToken(req.query.token!, user)
-            res.status(httpStatus.OK).json(Http.response(true, 'Successfully register token', null))
+            await NotificationService.registerFCMToken(req.query.token, user)
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully register token", null))
         } catch (e) {
             console.log(e)
             next(e)
@@ -28,7 +28,7 @@ const NotificationController = {
         try {
             const { token: user } = req.params
             const result = await NotificationService.getMyNotification(user)
-            res.status(httpStatus.OK).json(Http.response(true, 'Successfully get notification', result))
+            res.status(httpStatus.OK).json(Http.response(true, "Successfully get notification", result))
         } catch (e) {
             console.log(e)
             next(e)

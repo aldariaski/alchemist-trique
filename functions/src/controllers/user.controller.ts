@@ -1,5 +1,5 @@
 
-import { IAuth, IUserController } from "../definitions";
+import { IAuth, IGeneral, IUserController } from "../definitions";
 import { UserService } from "../services/user.service";
 import { NextFunction, Request, Response } from "express";
 import httpStatus from "http-status";
@@ -13,6 +13,22 @@ const UserController = {
   ) => {
     try {
       const result = await UserService.getDetailUser(req.params.pathId);
+      res.status(httpStatus.OK).json(Http.response(true,
+        "Successfully get user",
+        result,
+      ));
+
+    } catch (e) {
+      next(e)
+    }
+  },
+  getDetailPAUser: async (
+    req: Request<IAuth.IToken, null, null>,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const result = await UserService.getDetailPAUser(req.params.pathId);
       res.status(httpStatus.OK).json(Http.response(true,
         "Successfully get user",
         result,
@@ -51,7 +67,25 @@ const UserController = {
         req.params.pathId,
       );
       res.status(httpStatus.OK).json(Http.response(true,
-        "Successfully update profile user",
+        "Successfully block user",
+        result,
+      ));
+
+    } catch (e) {
+      next(e)
+    }
+  },
+  unblockUser: async (
+    req: Request<IAuth.IToken, null, null>,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const result = await UserService.unblockUser(
+        req.params.pathId,
+      );
+      res.status(httpStatus.OK).json(Http.response(true,
+        "Successfully unblock user",
         result,
       ));
 
@@ -70,6 +104,38 @@ const UserController = {
       );
       res.status(httpStatus.OK).json(Http.response(true,
         "Successfully update profile user",
+        result,
+      ));
+
+    } catch (e) {
+      next(e)
+    }
+  },
+  searchUser: async (
+    req: Request<IAuth.IToken, null, null,IGeneral.ISearchParamRequest>,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const result = await UserService.searchUser(req.query);
+      res.status(httpStatus.OK).json(Http.response(true,
+        "Successfully get users",
+        result,
+      ));
+
+    } catch (e) {
+      next(e)
+    }
+  },
+  searchpaUser: async (
+    req: Request<IAuth.IToken, null, null, IGeneral.ISearchParamRequest>,
+    res: Response,
+    next: NextFunction,
+  ) => {
+    try {
+      const result = await UserService.searchpaUser(req.query);
+      res.status(httpStatus.OK).json(Http.response(true,
+        "Successfully get users",
         result,
       ));
 

@@ -1,5 +1,3 @@
-import { IGeneral } from ".";
-
 declare namespace INotification {
 
     interface INotificationInformationData {

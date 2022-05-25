@@ -4,6 +4,7 @@ const AntrianValidation = {
     postTakeQueueNumber: {
         body: object({
             queueId: string.required().max(100),
+            name: string.required().max(100)
         })
     },
     postReportQueue: {
