@@ -65,13 +65,42 @@ const setupMockFirebaseAuthResolvedAndFirestoreSuccess = admin => {
         get: jest.fn(() => {
             return auth.mockImplementationOnce(() => {
                 return {
-                    createUser: jest.fn().mockImplementation(() => Promise.resolve({'uid': 'mockedUID'}))
+                    createUser: jest.fn().mockImplementation(() => Promise.resolve({"uid": "mockedUID"}))
                 }
             })
         }),
         configurable: true
     });
 };
+
+
+const setupMockFirebaseAuthidTokenSuccess = admin => {
+    const auth = jest.fn();
+    Object.defineProperty(admin, "auth", {
+        get: jest.fn(() => {
+            return auth.mockImplementationOnce(() => {
+                return {
+                    verifyIdToken: jest.fn(() => {
+                        return {
+                            uid: "test",
+                            email: "mantap"
+                        }
+                    }),
+                    getUser: jest.fn(() => {
+                        return {
+                            displayName: "mocked"
+                        }
+                    }),
+                    revokeRefreshTokens: jest.fn(() => {
+                        return jest.fn()
+                    })
+                }
+            })
+        }),
+        configurable: true
+    });
+}
+
 
 describe("POST /v1/authentication/PAsignup Negative Case", () => {
     beforeEach(() => {    
@@ -123,7 +152,7 @@ describe("POST /v1/authentication/PAsignup Negative Case", () => {
                 phoneNumber: "phoneNumber",
                 province: "province",
                 city: "city",
-                provinceCode: "999999999",
+                provinceCode: "11",
                 cityCode: "1101",
                 documentType: "SIUP",
                 documentNumber: "documentNumber",
@@ -169,6 +198,21 @@ describe("POST /v1/authentication/PAsignup Positive Case", () => {
         await request(app)
             .post("/v1/authentication/PAsignup")
             .send(body)
+            .expect(httpStatus.CREATED);
+    });
+});
+
+describe("POST /v1/authentication/verify Positive Case", () => {
+
+    beforeAll(() => {
+        setupMockFirebaseAuthidTokenSuccess(admin)
+        admin.initializeApp()
+    })
+
+    it("responds with code 201", async () => {
+        await request(app)
+            .post("/v1/authentication/verify")
+            .set({perEmail: "perEmail", Authorization: "Bearer dummyToken"})
             .expect(httpStatus.CREATED);
     });
 });

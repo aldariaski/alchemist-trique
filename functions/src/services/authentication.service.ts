@@ -115,7 +115,7 @@ const AuthenticationService = {
             if (city.length === 0) {
                 throw new ApiError(httpStatus.BAD_REQUEST, "Cant find with that cityCode", true);
             }
-        
+
             const province = await LocationService.getProvinceById(data.provinceCode);
             if (province.length === 0) {
                 throw new ApiError(httpStatus.BAD_REQUEST, "Cant find with that provinceCode", true);
@@ -164,13 +164,31 @@ const AuthenticationService = {
 
     logout: async (
         data: IAuth.IToken) => {
-            try {
-                await admin.auth().revokeRefreshTokens(data.token.uid)
-            }
-            catch(error) {
-                functions.logger.log(error)
-                throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
-            }
+        try {
+            await admin.auth().revokeRefreshTokens(data.token.uid)
+        }
+        catch(error) {
+            functions.logger.log(error)
+            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+        }
+    },
+    verify: async (
+        data: IAuthController.IVerify, uid: IAuth.IToken) => {
+        try {
+            throw new ApiError(httpStatus.CREATED, "A", true)
+            console.log("BAAAA")
+            await admin.auth().updateUser(uid.token.uid,{
+                emailVerified: true
+            }).catch((error) => {
+                throw new ApiError(httpStatus.CREATED, error.message, true)
+            })
+            return
+        } catch (error) {
+            console.log("AAAA")
+            functions.logger.log(data.email)
+            functions.logger.log(error)
+            throw new ApiError(httpStatus.CREATED, "Bad Request", true)
+        }
         },
     changePassword: async (
         data: IAuthController.IPostChangePasswordRequest, uid: IAuth.IToken) => {

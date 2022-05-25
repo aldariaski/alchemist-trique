@@ -43,6 +43,10 @@ const AuthenticationValidation = {
             password: string.required().max(20)
         })
     },
+    verify: {
+        body: object({
+        })
+    },
     postChangePassword: {
         body: object({
             newPassword: string.required().max(20)

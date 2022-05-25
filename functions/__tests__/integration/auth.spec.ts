@@ -252,7 +252,7 @@ describe("POST v1/authentication/signup Positive Case", () => {
             .expect(httpStatus.CREATED);
     });
 });
- 
+
 describe("POST /v1/authentication/logout 200", () => {
     beforeAll(() => {
         setupMockFirebaseAuthidTokenSuccess(admin)
@@ -260,7 +260,7 @@ describe("POST /v1/authentication/logout 200", () => {
     })
 
     it("responds with code 200", async () => {
-        
+
         await request(app)
             .post("/v1/authentication/logout")
             .set({ Authorization: "Bearer dummyToken" })

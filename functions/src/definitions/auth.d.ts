@@ -49,6 +49,10 @@ declare namespace IAuthController {
     password: string;
   }
 
+  interface IVerify {
+    email: string;
+    //isVerified: true;
+  }
   interface IPostChangePasswordRequest {
     email: string;
     oldPassword: string;

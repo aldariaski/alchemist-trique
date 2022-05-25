@@ -18,8 +18,15 @@ beforeEach(() => (0, tslib_1.__awaiter)(void 0, void 0, void 0, function* () {
     // Now we can require index.js and save the exports inside a namespace called myFunctions.
 }));
 <<<<<<< HEAD
+<<<<<<< HEAD
+const admin = (0, tslib_1.__importStar)(require("firebase-admin"));
+admin.initializeApp();
+=======
+>>>>>>> feature/PBI-10_registrasi_pembuka_antrian_api
+=======
 =======
 const admin = (0, tslib_1.__importStar)(require("firebase-admin"));
 admin.initializeApp();
 >>>>>>> ef3c317b3026d7a75da57342fcca12270440ece5
+>>>>>>> 1c1d1d4f291b6865754c79fbd3ddb717bed6d147
 //# sourceMappingURL=setup.js.map

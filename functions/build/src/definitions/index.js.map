@@ -2,8 +2,17 @@
 <<<<<<< HEAD
 {"version":3,"file":"index.js","sourceRoot":"","sources":["../../../src/definitions/index.ts"],"names":[],"mappings":";;;AAAA,yDAA0B;AAC1B,uDAAwB;AACxB,sDAAuB;AACvB,sDAAuB"}
 =======
+=======
+>>>>>>> 1c1d1d4f291b6865754c79fbd3ddb717bed6d147
+<<<<<<< HEAD
+{"version":3,"file":"index.js","sourceRoot":"","sources":["../../../src/definitions/index.ts"],"names":[],"mappings":";;;AAAA,yDAA0B;AAC1B,uDAAwB;AACxB,sDAAuB;AACvB,sDAAuB"}
+=======
 {"version":3,"file":"index.js","sourceRoot":"","sources":["../../../src/definitions/index.ts"],"names":[],"mappings":";;;AAAA,yDAA0B;AAC1B,uDAAwB;AACxB,sDAAuB"}
 >>>>>>> 3b703902ad58baefe357ba76da943e3e6cd1e8a5
+<<<<<<< HEAD
+>>>>>>> feature/PBI-10_registrasi_pembuka_antrian_api
+=======
 =======
 {"version":3,"file":"index.js","sourceRoot":"","sources":["../../../src/definitions/index.ts"],"names":[],"mappings":";;;AAAA,yDAA0B;AAC1B,uDAAwB;AACxB,sDAAuB;AACvB,sDAAuB"}
 >>>>>>> ef3c317b3026d7a75da57342fcca12270440ece5
+>>>>>>> 1c1d1d4f291b6865754c79fbd3ddb717bed6d147
