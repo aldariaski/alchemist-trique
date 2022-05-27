@@ -62,6 +62,13 @@ declare namespace IAntrianController {
     interface IAmbilNomorAntrianController {
         queueId: string;
     }
+
+    interface IPostChangeAntrianRequest {
+        name: string;
+        description: string;
+        loket: string;
+        schedule: IAntrian.IJadwalAntrian;
+    }
 }
 
 export { IAntrianController, IAntrian };

@@ -84,6 +84,22 @@ const AntrianService = {
             functions.logger.log(error)
             throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
         }
+    },
+    changeAntrian: async (
+        data: IAntrianController.IPostChangeAntrianRequest, idAntrian: string) => {
+        try {
+            const newAntrian = await admin.firestore()
+            .collection(FirestoreCollections.QUEUES)
+            .doc(idAntrian).update(data)
+            return newAntrian
+        } catch (error) {
+            console.log(error);
+            functions.logger.log(error)
+            if (error instanceof ApiError) {
+                throw new ApiError(httpStatus.BAD_REQUEST, error.message, true)
+            }
+            throw new ApiError(httpStatus.BAD_REQUEST, "Bad Request", true)
+        }
     }
 }
 export { AntrianService }
